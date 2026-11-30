@@ -1,10 +1,9 @@
 """Mutable candidate training script for steve_mlx Karpathy-style autoresearch.
 
-Candidate 1:
-- Dynamic batch padding (pad to max sequence length in batch rather than 64)
-- Bias-corrected AdamW with linear warmup (5%) + cosine decay (2e-3 -> 1e-4)
-- Global gradient norm clipping (1.0)
-- Value-weighted (3x non-EOS vs 1x EOS) and depth-weighted ([0.25..1.0]) loss
+Starts from the baseline ResearchModel architecture (prelude, shared recurrent
+core, coda, quality controller, masked-diffusion objective, optional untrained
+image/audio feature adapters) and trains for a fixed wall-clock budget defined
+in prepare.py (60s local default, configurable via AUTORESEARCH_TIME_BUDGET=300).
 """
 
 from __future__ import annotations
@@ -14,7 +13,6 @@ from dataclasses import asdict, dataclass
 import gc
 import hashlib
 import json
-import math
 from pathlib import Path
 import random
 import sys
@@ -33,12 +31,8 @@ from data import EOS, MASK, PAD, SEP, encode  # noqa: E402
 # Candidate Hyperparameters & Architecture (mutable in subsequent trials)
 # ---------------------------------------------------------------------------
 BATCH_SIZE = 32
-PEAK_LR = 2e-3
-MIN_LR = 1e-4
-WARMUP_FRAC = 0.05
+LEARNING_RATE = 5e-4
 WEIGHT_DECAY = 0.01
-GRAD_CLIP = 1.0
-VALUE_LOSS_WEIGHT = 3.0
 
 
 @dataclass
@@ -118,70 +112,39 @@ class ResearchModel(nn.Module):
 
 
 def make_batch(rows: list[dict], c: Config, rng: random.Random):
-    encoded = []
-    max_seq = 0
+    ids, labels, masks = [], [], []
     for row in rows:
         prompt, target = encode(row["prompt"]) + [SEP], encode(row["answer"]) + [EOS]
-        max_seq = max(max_seq, len(prompt) + len(target))
-        encoded.append((prompt, target))
-    if max_seq > c.max_length:
-        raise ValueError("Training example exceeds context")
-
-    ids, labels, masks, weights = [], [], [], []
-    for prompt, target in encoded:
         rate = rng.uniform(0.15, 1.0)
         selected = [rng.random() < rate for _ in target]
         selected[rng.randrange(len(target))] = True
         corrupted = [MASK if hide else token for token, hide in zip(target, selected)]
-        pad = max_seq - len(prompt) - len(target)
-        tok_weights = [
-            (VALUE_LOSS_WEIGHT if tok != EOS else 1.0) if hide else 0.0
-            for tok, hide in zip(target, selected)
-        ]
+        pad = c.max_length - len(prompt) - len(target)
         ids.append(prompt + corrupted + [PAD] * pad)
         labels.append([PAD] * len(prompt) + target + [PAD] * pad)
         masks.append([0] * len(prompt) + list(map(int, selected)) + [0] * pad)
-        weights.append([0.0] * len(prompt) + tok_weights + [0.0] * pad)
-    return (
-        mx.array(ids),
-        mx.array(labels),
-        mx.array(masks, dtype=mx.float32),
-        mx.array(weights, dtype=mx.float32),
-    )
+    return mx.array(ids), mx.array(labels), mx.array(masks, dtype=mx.float32)
 
 
-def loss_fn(model: ResearchModel, ids, labels, mask, weights):
+def loss_fn(model: ResearchModel, ids, labels, mask):
     outputs, quality = model(ids)
-    n_loops = len(outputs)
-    depth_weights = [(d + 1) for d in range(n_loops)]
-    w_sum = sum(depth_weights)
-    w_norm = [w / w_sum for w in depth_weights]
-    weight_sum = mx.maximum(weights.sum(), 1.0)
-    mask_row_sum = mx.maximum(mask.sum(axis=1), 1.0)
     total = mx.array(0.0)
-    for dw, logits, q in zip(w_norm, outputs, quality):
+    count = mx.maximum(mask.sum(), 1)
+    for logits, q in zip(outputs, quality):
         token_loss = nn.losses.cross_entropy(logits, labels, reduction="none")
         accuracy = mx.stop_gradient(
-            ((mx.argmax(logits, axis=-1) == labels) * mask).sum(axis=1) / mask_row_sum
+            ((mx.argmax(logits, axis=-1) == labels) * mask).sum(axis=1)
+            / mx.maximum(mask.sum(axis=1), 1)
         )
-        ce = (token_loss * weights).sum() / weight_sum
-        total = total + dw * (ce + 0.1 * mx.mean((q - accuracy) ** 2))
-    return total
-
-
-def lr_schedule(progress: float) -> float:
-    p = min(max(progress, 0.0), 1.0)
-    if p < WARMUP_FRAC:
-        return PEAK_LR * max(0.05, p / WARMUP_FRAC)
-    cosine_p = (p - WARMUP_FRAC) / max(1.0 - WARMUP_FRAC, 1e-8)
-    return MIN_LR + 0.5 * (PEAK_LR - MIN_LR) * (1.0 + math.cos(math.pi * cosine_p))
+        total = total + (token_loss * mask).sum() / count + 0.1 * mx.mean((q - accuracy) ** 2)
+    return total / len(outputs)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Autoresearch candidate trainer")
     parser.add_argument("--seed", type=int, default=prepare.DEFAULT_SEED)
     parser.add_argument("--trial-id", default="manual")
-    parser.add_argument("--hypothesis", default="candidate_1")
+    parser.add_argument("--hypothesis", default="baseline")
     parser.add_argument("--save-checkpoint", default=None)
     parser.add_argument("--eval-only", default=None, help="Load checkpoint and run evaluation only")
     parser.add_argument("--eval-sealed-test", action="store_true")
@@ -234,9 +197,7 @@ def main():
     assert num_params < prepare.MAX_PARAMS, f"Parameter cap exceeded: {num_params} >= {prepare.MAX_PARAMS}"
 
     train_rows = splits["train"]
-    optimizer = optim.AdamW(
-        learning_rate=PEAK_LR, weight_decay=WEIGHT_DECAY, bias_correction=True
-    )
+    optimizer = optim.AdamW(learning_rate=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
     grad_fn = nn.value_and_grad(model, loss_fn)
 
     budget = prepare.DEFAULT_TIME_BUDGET
@@ -249,10 +210,8 @@ def main():
     while True:
         t0 = time.time()
         batch_rows = rng.choices(train_rows, k=BATCH_SIZE)
-        x, y, mask, weights = make_batch(batch_rows, cfg, rng)
-        optimizer.learning_rate = lr_schedule(total_training_time / budget)
-        loss, grads = grad_fn(model, x, y, mask, weights)
-        grads, _ = optim.clip_grad_norm(grads, GRAD_CLIP)
+        x, y, mask = make_batch(batch_rows, cfg, rng)
+        loss, grads = grad_fn(model, x, y, mask)
         optimizer.update(model, grads)
         mx.eval(model.parameters(), optimizer.state, loss)
         t1 = time.time()
@@ -291,6 +250,7 @@ def main():
 
     gc.enable()
     gc.collect()
+    t_train_end = time.time()
 
     if args.save_checkpoint:
         ckpt_dir = Path(args.save_checkpoint)

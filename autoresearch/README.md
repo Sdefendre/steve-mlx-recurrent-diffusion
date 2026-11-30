@@ -15,6 +15,7 @@ AUTORESEARCH_TIME_BUDGET=300 /opt/homebrew/bin/python3.11 autoresearch/train.py 
 ## Files
 
 - `prepare.py`: Frozen data split (`train=100k`, `val=1000`, `sealed_test=1000`), time-budget constants, and immutable `evaluate_candidate` (`val_value_nll`, `exact_match`, `in_prompt_value_rate`, `val_eos_acc`).
-- `train.py`: Mutable candidate model/optimizer/objective (must stay `<1M` params and preserve recurrent core, controller, and masked-token diffusion).
+- `train.py`: Retained conservative baseline (`3079d75`) for accuracy-constrained use.
+- `candidates/trial_01_opt_obj.py`: Preserved Trial 1 bundle (NLL/throughput/VRAM improvement with failed 3-seed `val_exact_match` confirmation; not promoted).
 - `program.md`: Autonomous hill-climbing protocol and guardrails.
-- `results.tsv` & `logs/`: Append-only experiment ledger, diffs, and per-trial JSON metrics.
+- `results.tsv` & `logs/`: Append-only experiment ledger, diffs, and per-trial/confirmation JSON metrics.

@@ -103,6 +103,9 @@ shape flow, not image/audio understanding.
 - `data.py`: byte tokenizer, synthetic task and durable explicit memory.
 - `test_data.py`: portable checks without importing MLX.
 - `benchmark.py`: reproducible disjoint evaluation (`N=500`), depth/threshold sweeps, calibration, and functional checks.
+- `autoresearch/`: bounded Karpathy-style MLX hill-climb (`prepare.py`, `train.py`, `program.md`, `results.tsv`, `logs/`), credited to [`karpathy/autoresearch`](https://github.com/karpathy/autoresearch/commit/228791fb499afffb54b46200aca536f79142f117) and [`trevin-creator/autoresearch-mlx`](https://github.com/trevin-creator/autoresearch-mlx/commit/766a25ff22afa799efd8d0aa450a4348e4749df2).
+- `colab/`: separately validated PyTorch port and Google Colab notebook (not MLX on NVIDIA).
+- `RESEARCH_DIRECTIONS.md`: future research directions including JGAR (Jacobian-Guided Adaptive Recurrence; untested hypothesis).
 - `requirements.txt`: runtime dependencies.
 - `EXPERIMENT_REPORT.md`: full technical report, architecture mapping, and measured Apple M4 Pro results.
 - `VALIDATION.md`: build-session sandbox failure record and native Metal verification summary.
@@ -138,8 +141,20 @@ All 3k/6k trained runs learned prompt-digit filtering (`94.2%–100.0%`), beatin
 `12.5%` chance, **but none exceeded the `25.0%` in-prompt random baseline on
 `final_test` (`p >= 0.118`)**. The 2,000-row 6k run memorized the training pool
 (`0.658` vs `0.244`), whereas 20,000 rows eliminated overfitting without yet
-inducing key-value binding within 6,000 steps. See [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md)
-for full details.
+inducing key-value binding within 6,000 steps.
+
+A subsequent bounded Karpathy-style `autoresearch/` hill climb (60s local budget,
+configurable to 300s via `AUTORESEARCH_TIME_BUDGET=300`) saw Trial 1's unablated
+optimization/objective bundle cut masked-value NLL on an untouched sealed test
+set (`N=1,000`, `seed=62003`) from `1.7360 ± 0.0561` to `1.4012 ± 0.0060` nats
+(`100%` in-prompt rate, `ln(4) = 1.3863` entropy floor) with `~2.3x` step
+throughput and lower VRAM (`496 -> 197 MB`). However, on 3-seed confirmation
+(`seeds 7, 17, 27`), `val_exact_match` regressed on 2/3 seeds (`0.2523 -> 0.2387`)
+and `sealed_exact_match` (`0.2363 ± 0.0263` vs `0.2293 ± 0.0081`) showed no
+demonstrated key-value binding above `25.0%`. Under the accuracy guardrail, the
+conservative baseline (`autoresearch/train.py`) is retained and Trial 1 is
+preserved separately in [`autoresearch/candidates/trial_01_opt_obj.py`](autoresearch/candidates/trial_01_opt_obj.py).
+See [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md) for full details.
 
 Attention scales quadratically with total context; recurrent depth multiplies
 compute. Start small. The project does not set a memory cap or run a background
