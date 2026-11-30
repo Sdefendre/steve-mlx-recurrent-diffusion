@@ -1,0 +1,152 @@
+# Steve's recurrent diffusion experiment on MLX
+
+A tiny, custom, randomly initialized research model for Apple Silicon. This is
+an implementation of the mechanisms in the proposed diagram, not a pretrained
+chatbot or evidence that the combined architecture improves intelligence.
+Default dimensions give fewer than one million parameters. No model download,
+API service, or personal-data collection is involved.
+
+## Run on your Mac
+
+Use Terminal from this folder. Python 3.10+ is recommended for a new environment.
+If your existing Python already has MLX and NumPy, skip the installation steps.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python run.py smoke
+python run.py train --steps 200 --out checkpoints/tiny
+python run.py evaluate --checkpoint checkpoints/tiny --count 50
+python run.py generate 'a=2 b=4 c=1 d=3; b=?' --checkpoint checkpoints/tiny
+python run.py generate 'a=2 b=4 c=1 d=3; b=?' --checkpoint checkpoints/tiny --adaptive
+```
+
+The example task is associative recall: read four key/value facts and answer a
+query. Chance among eight possible values is 12.5%; this implementation has not
+established a trained score. Two output bytes allow a value plus EOS. 200 steps
+is a starting experiment, not a promise of convergence. The model does not
+understand open-ended English after training on this toy task.
+
+`smoke` exercises gradients, one optimizer update, multimodal adapter shapes,
+decoding completion, and a checkpoint round trip. `evaluate` reports fixed-depth
+and adaptive-depth accuracy and actual loop counts on another random seed.
+A quality predictor needs calibration before adaptive halting can be trusted.
+
+## What corresponds to the diagram
+
+| Proposed component | Implementation | Current limitation |
+| --- | --- | --- |
+| Multimodal perception | Byte embeddings plus projected image patches and audio feature frames | No pretrained perception; adapters require paired training |
+| Transformer attention | Bidirectional prelude/core/coda transformer blocks | Small fixed context; no KV cache |
+| Recurrent reasoning | Reuse the exact same core weights for several latent-state updates | Computation recurrence is implemented; reasoning gains are unproven |
+| Metacognitive controller | Neural quality head trained against masked-token accuracy at each depth | Estimates token correctness, not self-awareness; no compute-cost optimization |
+| Persistent memory | Explicit SQLite episodic writes and lexical retrieval into the prompt | External, query-dependent retrieval; no neural memory claim |
+| Experience learning | Continue weight training from a checkpoint on new prompt/answer examples | Explicit supervised updates; no autonomous lifelong learning or forgetting protection |
+| Diffusion decoder | Mask corruption training and confidence-based parallel unmasking | Simple discrete masked diffusion; no speed advantage demonstrated |
+
+The decoder is a linear vocabulary head applied to recurrent states during
+multiple denoising passes. It is not a separately pretrained diffusion model
+attached to an existing LLM. Every denoising pass runs the recurrent backbone.
+Only masked target positions contribute to the denoising loss; visible prompt
+bytes stay fixed. Corrupted targets include EOS so variable-length answers can
+be learned. All recurrent depths receive prediction and controller supervision.
+
+## Memory and experience
+
+```sh
+python run.py remember 'Steve likes blue.' --memory memory.sqlite
+```
+
+Memory survives process restarts. `generate --memory memory.sqlite` prepends
+matching records. The checkpoint must have been trained on similarly formatted
+prompts to make productive use of those records. The tiny default context may
+need increasing at training time for memory-augmented prompts.
+
+Create a JSONL file with one example per line:
+
+```json
+{"prompt":"Steve likes blue. What color does Steve like?","answer":"blue"}
+{"prompt":"a=3 b=7; b=?","answer":"7"}
+```
+
+Then continue training (choose an output directory different from the original):
+
+```sh
+python run.py train --resume checkpoints/tiny --data experiences.jsonl --steps 100 --out checkpoints/experienced
+```
+
+This loads weights and configuration, with a fresh optimizer. To reduce
+forgetting, mix old training examples into the new JSONL. No automatic replay is
+implemented. A new model with `--context 256` is preferable for longer examples;
+existing positional embeddings cannot simply be resized through this CLI.
+
+## Experimental modality inputs
+
+At generation time, `--image-features patches.npy` accepts a finite float array
+of shape `[patches, 48]`: for example flattened 4x4 RGB patches normalized to
+[0,1]. `--audio-features frames.npy` accepts `[frames, 32]` externally computed
+features, such as log-mel bins. Both streams are projected into the same latent
+space before text and participate in attention. Their combined token count,
+text and output must fit the context limit.
+
+The Python model API accepts these same streams while training. The included
+text-only JSONL trainer does not load paired modality arrays, so it does not
+train useful image/audio perception. Raw image/audio preprocessing and paired
+multimodal training are future work. These inputs demonstrate interfaces and
+shape flow, not image/audio understanding.
+
+## Files
+
+- `model.py`: native MLX architecture, shared recurrence and learned controller.
+- `run.py`: training, evaluation, iterative unmasking and smoke check.
+- `data.py`: byte tokenizer, synthetic task and durable explicit memory.
+- `test_data.py`: portable checks without importing MLX.
+- `benchmark.py`: reproducible disjoint evaluation (`N=500`), depth/threshold sweeps, calibration, and functional checks.
+- `requirements.txt`: runtime dependencies.
+- `EXPERIMENT_REPORT.md`: full technical report, architecture mapping, and measured Apple M4 Pro results.
+- `VALIDATION.md`: build-session sandbox failure record and native Metal verification summary.
+- `results/` and `checkpoints/`: raw training/evaluation logs, structured JSON outputs, and small (`2.6 MiB`) safetensors checkpoints.
+
+## Validation and measured baseline results (Apple M4 Pro)
+
+```sh
+python3 -m unittest discover -s . -v
+python run.py smoke
+python benchmark.py
+```
+
+Native Metal execution, gradient training, checkpoint round-trip (`0.0` diff),
+SQLite episodic persistence, `--resume` fine-tuning, and multimodal CLI shape
+flow are verified on Apple M4 Pro (`mlx 0.30.3`, Python `3.11.18`). Default model
+size (`width=128, context=64, loops=4`) is **679,557** parameters.
+
+On an untouched disjoint held-out test set (`N=500`, `seed=20261130`), **12.5%**
+is 8-way global chance (`1/8`) and **25.0%** is the stronger baseline of picking
+one of the 4 digits present in the prompt (`1/4`) without key-value binding:
+
+| Model / Run | Steps / Data | Train Fit (`N=500`) | Held-out `final_test` (`N=500`, 95% CI) | In-Prompt Rate |
+| --- | --- | ---: | ---: | ---: |
+| Untrained (`loops=4`) | 0 | 0.000 | 0.000 `[0.000, 0.008]` | 0.0% |
+| `tiny_200` (`lr=3e-4`) | 200 / 2k | 0.148 | 0.146 `[0.118, 0.180]` | 58.8% |
+| `recurrent_l4` (`lr=1e-3`) | 3,000 / 2k | 0.290 | 0.274 `[0.237, 0.315]` | 94.2% |
+| `recurrent_l4_6k` (`lr=5e-4`) | 6,000 / 2k | 0.658 | 0.244 `[0.208, 0.284]` | 96.8% |
+| `recurrent_l4_6k_20k` (`lr=5e-4`) | 6,000 / 20k | 0.250 | 0.258 `[0.222, 0.298]` | 97.2% |
+| `baseline_l1_20k` (`loops=1`) | 6,000 / 20k | 0.248 | 0.226 `[0.192, 0.265]` | 100.0% |
+
+All 3k/6k trained runs learned prompt-digit filtering (`94.2%–100.0%`), beating
+`12.5%` chance, **but none exceeded the `25.0%` in-prompt random baseline on
+`final_test` (`p >= 0.118`)**. The 2,000-row 6k run memorized the training pool
+(`0.658` vs `0.244`), whereas 20,000 rows eliminated overfitting without yet
+inducing key-value binding within 6,000 steps. See [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md)
+for full details.
+
+Attention scales quadratically with total context; recurrent depth multiplies
+compute. Start small. The project does not set a memory cap or run a background
+training process. Stop training with Ctrl-C; checkpoints are saved at completion.
+
+Research inspirations: [Huginn](https://arxiv.org/abs/2502.05171),
+[Titans](https://arxiv.org/abs/2501.00663),
+[PonderNet](https://arxiv.org/abs/2107.05407), and
+[MMaDA](https://arxiv.org/abs/2505.15809). This is an independent simplified
+experiment, not a reproduction of their trained models.

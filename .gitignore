@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.sqlite
+*.sqlite3
+*.db
+*.npy
+.env
+*.key
+*.pem
+ANTIGRAVITY_RESULT.json
+AUTORESEARCH_RESULT.json
+autoresearch/run.log
+tmp_verify/

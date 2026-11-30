@@ -1,0 +1,2 @@
+{"adaptive": false, "exact_match": 0.1, "mean_loops": 4.0}
+{"adaptive": true, "exact_match": 0.1, "mean_loops": 4.0}

@@ -1,0 +1,53 @@
+{
+  "os": "Darwin",
+  "os_release": "27.3.0",
+  "macos_product_version": "27.3",
+  "macos_build_version": "26C5047e",
+  "machine": "arm64",
+  "cpu_brand": "Apple M4 Pro",
+  "memory_bytes": 25769803776,
+  "memory_gb": 24.0,
+  "python_executable": "/opt/homebrew/opt/python@3.11/bin/python3.11",
+  "python_version": "3.11.18",
+  "mlx_version": "0.30.3",
+  "numpy_version": "2.2.6",
+  "default_device": "Device(gpu, 0)",
+  "metal_available": true,
+  "metal_device_info": {
+    "resource_limit": 499000,
+    "max_buffer_length": 14302248960,
+    "architecture": "applegpu_g16s",
+    "memory_size": 25769803776,
+    "max_recommended_working_set_size": 19069665280,
+    "device_name": "Apple M4 Pro"
+  },
+  "system_python3_9_note": {
+    "python_version": "3.9.6",
+    "mlx_version": "0.29.3",
+    "numpy_version": "2.0.2"
+  },
+  "default_model_config": {
+    "width": 128,
+    "heads": 4,
+    "max_length": 64,
+    "loops": 4,
+    "vocab": 260,
+    "patch_size": 48,
+    "audio_features": 32
+  },
+  "default_model_parameters": 679557,
+  "default_model_parameters_by_module": {
+    "tokens": 33280,
+    "positions": 8192,
+    "modality": 384,
+    "image_adapter": 6272,
+    "audio_adapter": 4224,
+    "prelude": 197760,
+    "core": 197760,
+    "coda": 197760,
+    "norm": 256,
+    "output": 33540,
+    "controller": 129
+  },
+  "smoke_model_parameters": 58981
+}

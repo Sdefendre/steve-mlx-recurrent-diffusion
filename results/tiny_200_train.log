@@ -1,0 +1,13 @@
+{"step": 1, "loss": 5.5983428955078125}
+{"step": 20, "loss": 1.008265495300293}
+{"step": 40, "loss": 1.285992980003357}
+{"step": 60, "loss": 1.1123079061508179}
+{"step": 80, "loss": 1.099339485168457}
+{"step": 100, "loss": 0.9339812397956848}
+{"step": 120, "loss": 0.9313506484031677}
+{"step": 140, "loss": 1.037214756011963}
+{"step": 160, "loss": 0.7035127878189087}
+{"step": 180, "loss": 1.2747904062271118}
+{"step": 200, "loss": 0.9776708483695984}
+Saved checkpoint: checkpoints/tiny_200
+Resume updates weights from experiences; optimizer starts fresh.
