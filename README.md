@@ -1,10 +1,19 @@
 # Steve's recurrent diffusion experiment on MLX
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Backend: Apple Silicon MLX + PyTorch Port](https://img.shields.io/badge/Backend-MLX%20%2B%20PyTorch%20Port-orange.svg)](colab/)
+[![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 A tiny, custom, randomly initialized research model for Apple Silicon. This is
 an implementation of the mechanisms in the proposed diagram, not a pretrained
 chatbot or evidence that the combined architecture improves intelligence.
 Default dimensions give fewer than one million parameters. No model download,
 API service, or personal-data collection is involved.
+
+> **Open-Source Research Invitation:** This repository is open source under the
+> [MIT License](LICENSE). Negative results, single-factor ablations, and
+> breakthroughs on the `25%` associative-recall plateau are all welcome — see
+> [CONTRIBUTING.md](CONTRIBUTING.md) for open problems and verification rules.
 
 ## Run on your Mac
 
@@ -165,3 +174,19 @@ Research inspirations: [Huginn](https://arxiv.org/abs/2502.05171),
 [PonderNet](https://arxiv.org/abs/2107.05407), and
 [MMaDA](https://arxiv.org/abs/2505.15809). This is an independent simplified
 experiment, not a reproduction of their trained models.
+
+## Contributing & Open Problems
+
+Contributions, replications, ablations, and new research directions are warmly
+encouraged! Key open challenges include:
+
+- Breaking the `25.0%` (`ln(4) = 1.3863` nats) key-value binding plateau under
+  `<1M` parameters while preserving shared recurrence, controller, and diffusion.
+- Single-factor ablations of Trial 1's unablated bundle in
+  [`autoresearch/candidates/trial_01_opt_obj.py`](autoresearch/candidates/trial_01_opt_obj.py).
+- Multi-hop associative recall (`loops=4` vs `loops=1`) and host-sync-free
+  adaptive halting.
+- Testing JGAR ([`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md)), paired
+  multimodal adapters, and GPU runs on [`colab/`](colab/).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE) to get started.
