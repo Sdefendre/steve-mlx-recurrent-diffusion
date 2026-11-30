@@ -1,0 +1,5 @@
+{"step": 1000, "train_loss_ema": 0.00076, "val_em": 0.273, "val_value_nll": 6.98833, "val_in_prompt": 1.0, "pairs": 1, "t": 21.0}
+{"step": 2000, "train_loss_ema": 0.39357, "val_em": 0.221, "val_value_nll": 2.79425, "val_in_prompt": 1.0, "pairs": 2, "t": 44.9}
+{"step": 3000, "train_loss_ema": 0.38262, "val_em": 0.262, "val_value_nll": 2.96362, "val_in_prompt": 1.0, "pairs": 2, "t": 68.4}
+{"step": 4000, "train_loss_ema": 0.368, "val_em": 0.244, "val_value_nll": 3.08519, "val_in_prompt": 1.0, "pairs": 2, "t": 91.8}
+{"step": 5000, "train_loss_ema": 0.37548, "val_em": 0.241, "val_value_nll": 3.1113, "val_in_prompt": 1.0, "pairs": 2, "t": 115.5}

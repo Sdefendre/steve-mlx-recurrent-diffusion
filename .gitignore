@@ -14,3 +14,11 @@ ANTIGRAVITY_RESULT.json
 AUTORESEARCH_RESULT.json
 autoresearch/run.log
 tmp_verify/
+# binding study: keep only the sealed-test-evaluated checkpoints
+binding/checkpoints/*
+!binding/checkpoints/R1_curric+rope_s7/
+!binding/checkpoints/R1_curric+rope_s17/
+!binding/checkpoints/R1_curric+rope_s27/
+!binding/checkpoints/A1_long20k_s7/
+!binding/checkpoints/A1_long20k_s17/
+!binding/checkpoints/A1_long20k_s27/

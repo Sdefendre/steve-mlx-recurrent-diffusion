@@ -1,0 +1,28 @@
+{
+  "pos": "rope",
+  "args": {
+    "run_id": "R1_curric+rope_s7",
+    "group": "R2",
+    "factor": "S1 + RoPE (no abs positions)",
+    "seed": 7,
+    "steps": 20000,
+    "batch": 32,
+    "lr": 0.0005,
+    "min_lr": 0.0,
+    "schedule": "const",
+    "warmup": 0,
+    "wd": 0.01,
+    "bias_correction": false,
+    "clip": 0.0,
+    "loss": "masked",
+    "curriculum": "1:1000,2:5000,4",
+    "fresh": false,
+    "loops": 4,
+    "width": 128,
+    "heads": 4,
+    "pos": "rope",
+    "pos_offset": 0,
+    "eval_every": 1000,
+    "eval_sealed_test": false
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "split_meta": {
+    "train_seed": 42001,
+    "train_size": 100000,
+    "train_unique_prompts": 99580,
+    "val_seed": 52002,
+    "val_size": 1000,
+    "sealed_test_seed": 62003,
+    "sealed_test_size": 1000,
+    "archival_forbidden_unique_prompts": 20832,
+    "overlap_val_vs_train": 0,
+    "overlap_sealed_vs_train": 0,
+    "overlap_sealed_vs_val": 0,
+    "overlap_all_vs_archival": 0
+  },
+  "train": {
+    "n": 100000,
+    "prompt_length_hist": {
+      "20": 100000
+    },
+    "malformed_rows": 0,
+    "query_pair_index_hist": {
+      "0": 25114,
+      "1": 24972,
+      "2": 24890,
+      "3": 25024
+    },
+    "answer_digit_hist": {
+      "1": 12382,
+      "2": 12501,
+      "3": 12500,
+      "4": 12586,
+      "5": 12502,
+      "6": 12427,
+      "7": 12647,
+      "8": 12455
+    },
+    "query_independent_strategy_em": {
+      "always_pair_0": 0.2511,
+      "always_pair_1": 0.2497,
+      "always_pair_2": 0.2489,
+      "always_pair_3": 0.2502,
+      "max_digit_in_prompt": 0.2509,
+      "min_digit_in_prompt": 0.2486,
+      "uniform_in_prompt": 0.2474,
+      "oracle_binding": 1.0
+    }
+  },
+  "val": {
+    "n": 1000,
+    "prompt_length_hist": {
+      "20": 1000
+    },
+    "malformed_rows": 0,
+    "query_pair_index_hist": {
+      "0": 235,
+      "1": 250,
+      "2": 264,
+      "3": 251
+    },
+    "answer_digit_hist": {
+      "1": 125,
+      "2": 122,
+      "3": 132,
+      "4": 112,
+      "5": 139,
+      "6": 138,
+      "7": 100,
+      "8": 132
+    },
+    "query_independent_strategy_em": {
+      "always_pair_0": 0.235,
+      "always_pair_1": 0.25,
+      "always_pair_2": 0.264,
+      "always_pair_3": 0.251,
+      "max_digit_in_prompt": 0.252,
+      "min_digit_in_prompt": 0.262,
+      "uniform_in_prompt": 0.231,
+      "oracle_binding": 1.0
+    }
+  },
+  "make_batch": {
+    "rows": 4000,
+    "misaligned": 0,
+    "supervised_but_visible (label leak)": 0,
+    "frac_rows_value_supervised": 0.7905,
+    "frac_rows_eos_supervised": 0.7825
+  }
+}

@@ -1,0 +1,21 @@
+{"step": 1000, "train_loss_ema": 1.00032, "val_em": 0.179, "val_value_nll": 2.00803, "val_in_prompt": 0.778, "pairs": 4, "t": 15.1}
+{"step": 2000, "train_loss_ema": 0.97464, "val_em": 0.205, "val_value_nll": 1.91067, "val_in_prompt": 0.942, "pairs": 4, "t": 30.0}
+{"step": 3000, "train_loss_ema": 0.92432, "val_em": 0.216, "val_value_nll": 1.8451, "val_in_prompt": 0.988, "pairs": 4, "t": 44.7}
+{"step": 4000, "train_loss_ema": 0.92403, "val_em": 0.212, "val_value_nll": 1.8271, "val_in_prompt": 0.907, "pairs": 4, "t": 59.5}
+{"step": 5000, "train_loss_ema": 0.89984, "val_em": 0.227, "val_value_nll": 1.78841, "val_in_prompt": 0.987, "pairs": 4, "t": 74.3}
+{"step": 6000, "train_loss_ema": 0.87013, "val_em": 0.229, "val_value_nll": 1.71882, "val_in_prompt": 0.988, "pairs": 4, "t": 89.4}
+{"step": 7000, "train_loss_ema": 0.863, "val_em": 0.225, "val_value_nll": 1.72506, "val_in_prompt": 0.97, "pairs": 4, "t": 104.5}
+{"step": 8000, "train_loss_ema": 0.81181, "val_em": 0.229, "val_value_nll": 1.615, "val_in_prompt": 1.0, "pairs": 4, "t": 120.1}
+{"step": 9000, "train_loss_ema": 0.88743, "val_em": 0.245, "val_value_nll": 1.62556, "val_in_prompt": 1.0, "pairs": 4, "t": 135.6}
+{"step": 10000, "train_loss_ema": 0.8185, "val_em": 0.259, "val_value_nll": 1.59951, "val_in_prompt": 0.983, "pairs": 4, "t": 151.1}
+{"step": 11000, "train_loss_ema": 0.79748, "val_em": 0.244, "val_value_nll": 1.59904, "val_in_prompt": 1.0, "pairs": 4, "t": 169.5}
+{"step": 12000, "train_loss_ema": 0.81415, "val_em": 0.236, "val_value_nll": 1.64063, "val_in_prompt": 1.0, "pairs": 4, "t": 186.0}
+{"step": 13000, "train_loss_ema": 0.79476, "val_em": 0.243, "val_value_nll": 1.56911, "val_in_prompt": 0.982, "pairs": 4, "t": 201.5}
+{"step": 14000, "train_loss_ema": 0.79101, "val_em": 0.246, "val_value_nll": 1.55667, "val_in_prompt": 1.0, "pairs": 4, "t": 216.9}
+{"step": 15000, "train_loss_ema": 0.78281, "val_em": 0.225, "val_value_nll": 1.56515, "val_in_prompt": 1.0, "pairs": 4, "t": 236.9}
+{"step": 16000, "train_loss_ema": 0.78317, "val_em": 0.266, "val_value_nll": 1.5466, "val_in_prompt": 1.0, "pairs": 4, "t": 265.3}
+{"step": 17000, "train_loss_ema": 0.80229, "val_em": 0.267, "val_value_nll": 1.55836, "val_in_prompt": 1.0, "pairs": 4, "t": 281.5}
+{"step": 18000, "train_loss_ema": 0.78193, "val_em": 0.233, "val_value_nll": 1.55071, "val_in_prompt": 1.0, "pairs": 4, "t": 297.6}
+{"step": 19000, "train_loss_ema": 0.7745, "val_em": 0.242, "val_value_nll": 1.57494, "val_in_prompt": 1.0, "pairs": 4, "t": 312.4}
+{"step": 20000, "train_loss_ema": 0.78003, "val_em": 0.231, "val_value_nll": 1.54713, "val_in_prompt": 1.0, "pairs": 4, "t": 327.3}
+RESULT {"run_id": "P2_rope_s17", "status": "ok", "num_params": 671365, "val_em": 0.231, "val_value_nll": 1.547126, "val_in_prompt": 1.0, "train_seconds": 327.3, "sealed": null}
