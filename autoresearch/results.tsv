@@ -1,0 +1,1 @@
+trial_id	commit	train_sha256	prepare_sha256	seed	budget_s	train_s	steps	params	peak_mem_gb	val_value_nll	val_exact_match	val_in_prompt_rate	val_eos_acc	status	description
