@@ -1,1 +1,2 @@
 trial_id	commit	train_sha256	prepare_sha256	seed	budget_s	train_s	steps	params	peak_mem_gb	val_value_nll	val_exact_match	val_in_prompt_rate	val_eos_acc	status	description
+trial_00_baseline	3079d75	2602061ae59c	aad470b3c074	7	60.0	60.0	1847	679557	0.48	1.719200	0.236000	0.999000	1.000000	keep	baseline: ResearchModel w=128 loops=4 AdamW lr=5e-4 pad=64
