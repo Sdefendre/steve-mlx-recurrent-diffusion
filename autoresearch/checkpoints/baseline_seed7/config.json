@@ -1,0 +1,9 @@
+{
+  "width": 128,
+  "heads": 4,
+  "max_length": 64,
+  "loops": 4,
+  "vocab": 260,
+  "patch_size": 48,
+  "audio_features": 32
+}

@@ -2,7 +2,7 @@
 
 **Date:** November 30, 2026  
 **Repository / Project:** `steve_mlx` (`<1M` parameter research prototype on Apple Silicon / MLX)  
-**Primary Result Summary:** Native Metal GPU execution, gradient training, checkpoint round-trip, SQLite episodic persistence, `--resume` fine-tuning, and multimodal tensor flow all work as engineered. On the synthetic associative-recall task (`11,289,600` possible prompts), extended training learns to extract digits present in the prompt (`94.2%–100.0%` in-prompt value rate vs `12.5%` 8-way chance), **but does not generalize key-value binding above the `25.0%` in-prompt random baseline** on an untouched disjoint `N=500` test set (`0.258` `[0.222, 0.298]` for 4-loop recurrent vs `0.226` `[0.192, 0.265]` for 1-loop baseline; `p = 0.356` vs 25%).
+**Primary Result Summary:** Native Metal GPU execution, gradient training, checkpoint round-trip, SQLite episodic persistence, `--resume` fine-tuning, and multimodal tensor flow all work as engineered. On the synthetic associative-recall task (`11,289,600` possible prompts), extended training learns to extract digits present in the prompt (`94.2%–100.0%` in-prompt value rate vs `50.0%` expected when guessing uniformly over all eight values), **but does not generalize key-value binding above the `25.0%` in-prompt random baseline** on an untouched disjoint `N=500` test set (`0.258` `[0.222, 0.298]` for 4-loop recurrent vs `0.226` `[0.192, 0.265]` for 1-loop baseline; `p = 0.356` vs 25%).
 
 ---
 
@@ -95,8 +95,8 @@ All 6 runs used `width=128`, `context=64`, `seed=7`, totaling **721.35 seconds (
 | `recurrent_l4` | `2k` | 3,000 | 32 | 4 | `1e-3` | 102.49 | `5.6952 -> 0.9716` (`0.7628`) | `9c5ce55589bc...` | [`recurrent_l4_train.log`](results/recurrent_l4_train.log) |
 | `recurrent_l4_lr5e4` | `2k` | 3,000 | 32 | 4 | `5e-4` | 100.17 | `5.6952 -> 0.7009` (`0.5676`) | `40cb75bab7c8...` | [`recurrent_l4_lr5e4_train.log`](results/recurrent_l4_lr5e4_train.log) |
 | `recurrent_l4_6k` | `2k` | 6,000 | 32 | 4 | `5e-4` | 224.75 | `5.6952 -> 0.2837` (`0.2837`) | `2d01f310edc2...` | [`recurrent_l4_6k_train.log`](results/recurrent_l4_6k_train.log) |
-| `recurrent_l4_6k_20k` | `20k` | 6,000 | 32 | 4 | `5e-4` | 209.83 | `5.6952 -> 0.7426` (`0.6630`) | `40a927f7e480...` | [`recurrent_l4_6k_20k_train.log`](results/recurrent_l4_6k_20k_train.log) |
-| `baseline_l1_20k` | `20k` | 6,000 | 32 | 1 | `5e-4` | 81.48 | `5.6987 -> 0.6355` (`0.5596`) | `ee0871ac682b...` | [`baseline_l1_20k_train.log`](results/baseline_l1_20k_train.log) |
+| `recurrent_l4_6k_20k` | `20k` | 6,000 | 32 | 4 | `5e-4` | 209.83 | `5.5931 -> 0.7426` (`0.6231`) | `40a927f7e480...` | [`recurrent_l4_6k_20k_train.log`](results/recurrent_l4_6k_20k_train.log) |
+| `baseline_l1_20k` | `20k` | 6,000 | 32 | 1 | `5e-4` | 81.48 | `5.6354 -> 0.6355` (`0.5596`) | `ee0871ac682b...` | [`baseline_l1_20k_train.log`](results/baseline_l1_20k_train.log) |
 
 Each checkpoint `weights.safetensors` is `2,722,498` bytes (~2.60 MiB). Full SHA-256 hashes and metadata are recorded in [`results/training_runs.json`](results/training_runs.json).
 
@@ -256,3 +256,75 @@ This explains adaptive halting behavior:
 1. **Verify induction-head emergence on synthetic associative recall:** Add LR warmup + cosine decay, disable or lower `weight_decay` on embeddings/norms, and train on streaming `synthetic()` batches (never repeating a small 2,000-row pool) to confirm whether key-value binding groks to `>95%` held-out accuracy.
 2. **Re-benchmark `loops=1` vs `loops=4` post-convergence:** Test harder multi-hop associative recall (e.g. 2-hop pointer chasing `a=b b=3; a=?`) where 1 transformer layer is structurally bottlenecked compared to 4 recurrent passes.
 3. **Decouple `q` sync:** Batch-evaluate or move halting checks outside inner-step host sync when `threshold > 0`, and supervise `q` against non-`EOS` token accuracy or exact-sequence match rather than `EOS`-inflated averages.
+
+---
+
+## 9. Karpathy-Style Autoresearch Hill Climb
+
+Following the initial baseline study above, we implemented and ran a bounded autonomous hill climb in [`autoresearch/`](autoresearch/) on branch `autoresearch/2026-11-30`.
+
+### 9.1 Upstream Attribution & Budget Deviation
+- **Upstream `karpathy/autoresearch`:** <https://github.com/karpathy/autoresearch/commit/228791fb499afffb54b46200aca536f79142f117>
+- **Upstream Apple Silicon port `trevin-creator/autoresearch-mlx`:** <https://github.com/trevin-creator/autoresearch-mlx/commit/766a25ff22afa799efd8d0aa450a4348e4749df2>
+- **60s vs 300s deviation:** Upstream uses a 300-second (5-minute) per-trial wall-clock budget for ~50M-parameter GPT models. Because `steve_mlx` has `<1M` parameters (`657k–716k`) on Apple M4 Pro, we used a **60.0-second** steady-state training budget per trial (`DEFAULT_TIME_BUDGET`, excluding `STARTUP_EXCLUDE_STEPS=1` shader compilation step). Upstream 300s parity is directly reproducible via:
+  ```sh
+  AUTORESEARCH_TIME_BUDGET=300 /opt/homebrew/bin/python3.11 autoresearch/train.py --seed 7
+  ```
+
+### 9.2 Frozen Evaluation Harness & Disjoint Splits
+- **Immutable harness:** [`autoresearch/prepare.py`](autoresearch/prepare.py) (`SHA-256: aad470b3c074917e5c7e7c700d686cfb130d2d7267358cb4007738d5e7245784`, verified identical across every trial and confirmation run).
+- **Archival exclusion:** Archival `final_test` (`seed=20261130`), `pilot_pool` (`seed=92831`), and `train_pool_20k` (`seed=7`) are excluded from all autoresearch splits (`0` overlap).
+- **Fresh splits:** `train` (`100,000` rows, `seed=42001`), `val` (`1,000` rows, `seed=52002`), and `sealed_test` (`1,000` rows, `seed=62003`), with `0` prompt overlap between any pair.
+- **Primary optimization target (`val_value_nll`):** Mean cross-entropy (nats) on the masked answer VALUE position only when given `[prompt, SEP, MASK, MASK]`, **explicitly excluding the trivial `EOS` token** (`ln(8) = 2.0794` for 8-way uniform, `ln(4) = 1.3863` for 4-way in-prompt uniform).
+- **Guardrails:** `val_eos_acc >= 0.99`, `val_exact_match` (secondary metric, 2-step masked diffusion), `<1,000,000` parameters, and no symbolic lookup or label leakage.
+
+### 9.3 Sequential Hill-Climb Trials (`seed=7`, 60.0s each)
+
+Note: Each candidate modified multiple coupled factors simultaneously and is reported as an **unablated bundle**; individual factor contributions within a kept bundle cannot be isolated without single-factor ablations.
+
+| Trial | Commit | Params | Steps (60s) | Peak Mem (GB) | `val_value_nll` | `val_exact_match` | `val_in_prompt_rate` | `val_eos_acc` | Status | Candidate Bundle Description |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `trial_00_baseline` | `3079d75` | 679,557 | 1,847 | 0.48 | 1.719200 | 0.236 | 0.999 | 1.000 | **keep** | Baseline `ResearchModel` (`w=128, loops=4, AdamW lr=5e-4, pad=64`) |
+| `trial_01_opt_obj` | `4b58605` | 679,557 | 3,264 | 0.19 | **1.395957** | **0.269** | 1.000 | 1.000 | **keep** | **Bundle:** dynamic unpadded batching + bias-corrected cosine AdamW (`2e-3 -> 1e-4`, 5% warmup) + grad clip `1.0` + 3x value & depth-weighted loss |
+| `trial_02_reinject_qknorm` | `1d4fea6` | 716,421 | 2,340 | 0.20 | 1.411202 | 0.247 | 1.000 | 1.000 | **discard** | **Bundle (on Trial 1):** prelude input reinjection + per-depth embeddings + per-head QK-LayerNorm (28% slower step rate, worse NLL; reverted `train.py` to Trial 1) |
+| `trial_03_rope_swiglu_gate` | `5051971` | 657,029 | 3,262 | 0.19 | 1.396849 | 0.268 | 1.000 | 1.000 | **discard** | **Bundle (on Trial 1):** `nn.RoPE` attention + `SwiGLU(320)` FFN + learnable recurrent residual gate (no NLL improvement over Trial 1; reverted `train.py` to Trial 1) |
+
+Full ledger and diffs: [`autoresearch/results.tsv`](autoresearch/results.tsv) and [`autoresearch/logs/`](autoresearch/logs/).
+
+### 9.4 Three-Seed Confirmation, Guardrail Verdict, & Untouched Sealed Final-Test (`N=1,000`, `seed=62003`)
+
+After Trial 1 (`f415072`) improved single-seed `val_value_nll` on `seed=7`, both the baseline (`3079d75`) and Trial 1 bundle (`f415072`) were evaluated across 3 seeds (`7, 17, 27`) and scored once on `sealed_test` (`N=1,000`):
+
+| Config | Seed | Steps (60s) | `val_value_nll` | `val_exact_match` | `sealed_value_nll` | `sealed_exact_match` (95% Wilson CI) | `sealed_in_prompt_rate` | `p` vs `25%` | `sealed_eos_acc` |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| Baseline (`3079d75`) | 7 | 1,847 | 1.7192 | 0.236 | 1.7198 | 0.234 `[0.209, 0.261]` | 1.000 | 0.886 | 1.000 |
+| Baseline (`3079d75`) | 17 | 1,693 | 1.7841 | 0.259 | 1.7984 | 0.234 `[0.209, 0.261]` | 0.928 | 0.886 | 1.000 |
+| Baseline (`3079d75`) | 27 | 1,364 | 1.6447 | 0.262 | 1.6897 | 0.220 `[0.195, 0.247]` | 1.000 | 0.988 | 1.000 |
+| **Baseline 3-seed mean ± SD** | — | — | **1.7160 ± 0.0698** | **0.2523 ± 0.0142** | **1.7360 ± 0.0561** | **0.2293 ± 0.0081** | **0.976** | — | **1.000** |
+| Trial 1 Bundle (`f415072`) | 7 | 3,229 | 1.3994 | 0.266 | 1.4052 | 0.252 `[0.226, 0.280]` | 1.000 | 0.454 | 1.000 |
+| Trial 1 Bundle (`f415072`) | 17 | 3,751 | 1.4014 | 0.230 | 1.3942 | 0.251 `[0.225, 0.279]` | 1.000 | 0.483 | 1.000 |
+| Trial 1 Bundle (`f415072`) | 27 | 4,496 | 1.4036 | 0.220 | 1.4041 | 0.206 `[0.182, 0.232]` | 1.000 | 1.000 | 1.000 |
+| **Trial 1 3-seed mean ± SD** | — | — | **1.4015 ± 0.0021** | **0.2387 ± 0.0242** | **1.4012 ± 0.0060** | **0.2363 ± 0.0263** | **1.000** | — | **1.000** |
+
+**Guardrail Verdict (No Unqualified Promotion):**
+- Under the declared `val_exact_match` must-not-regress guardrail, **Trial 1 failed multi-seed exact-match confirmation**: `val_exact_match` regressed on 2 of 3 seeds (`0.259 -> 0.230` on seed 17; `0.262 -> 0.220` on seed 27) and in 3-seed mean (`0.252333 -> 0.238667`).
+- Accordingly, the **conservative baseline (`3079d75`) is retained** in [`autoresearch/train.py`](autoresearch/train.py) for accuracy-constrained use.
+- The Trial 1 bundle is preserved separately in [`autoresearch/candidates/trial_01_opt_obj.py`](autoresearch/candidates/trial_01_opt_obj.py) and [`autoresearch/checkpoints/trial_01_candidate_seed7`](autoresearch/checkpoints/trial_01_candidate_seed7) as a verified **NLL and efficiency improvement with failed exact-match confirmation**.
+
+**Sealed-test depth sweep (`seed=7`, `N=1,000`):**
+- `baseline_seed7` (`val_value_nll_by_depth = [1.705, 1.708, 1.713, 1.720]`): `d=1: 0.240`, `d=2: 0.235`, `d=3: 0.235`, `d=4: 0.234`, `d=6: 0.214`, `d=8: 0.218` (latency `1.99 -> 4.59 ms`).
+- `trial_01_candidate_seed7` (`val_value_nll_by_depth = [1.416, 1.404, 1.404, 1.405]`): `d=1: 0.232`, `d=2: 0.250`, `d=3: 0.248`, `d=4: 0.252`, `d=6: 0.248`, `d=8: 0.246` (latency `2.54 -> 4.14 ms`).
+- **Adaptive halting (`threshold=0.8`):** `mean_loops = 4.0` on every seed for both baseline and candidate (no early exit triggered because calibrated value confidence stayed below `0.8`).
+
+**Honest Interpretation & Toy-Task Limitations:**
+1. **What genuinely improved:** The Trial 1 optimization/objective bundle reproducibly cut masked-value NLL by **`-0.3348` nats** on `sealed_test` (`1.7360 -> 1.4012`), slashed seed-to-seed NLL variance (`0.0561 -> 0.0060`), raised 60s throughput (`1.4k–1.8k -> 3.2k–4.5k` steps), cut peak memory (`496 -> 197 MB`), and locked onto `100.0%` valid in-prompt digit predictions (`ln(4) = 1.3863` nats) across all 3 seeds.
+2. **What did NOT improve:** Multi-seed `val_exact_match` regressed (`0.2523 -> 0.2387`), and `sealed_exact_match` (`0.2363 ± 0.0263` vs `0.2293 ± 0.0081`) showed **no demonstrated key-value binding above the `25.0%` 4-way in-prompt random baseline** (`p >= 0.454`). Trials 2 and 3 failed to break below `ln(4)`.
+3. **Toy-task ceiling:** Because 4-pair associative recall has `11.29M` states with no intermediate supervision or curriculum, models quickly learn the `4`-candidate set filter (`ln(4)` plateau) and require a sharper learning signal or longer compute budget (`AUTORESEARCH_TIME_BUDGET=300` or multi-seed GPU runs) to break the symmetry between the 4 in-prompt values.
+
+---
+
+## 10. Future Research Directions & Portable Colab Backend
+
+- **Jacobian-Guided Adaptive Recurrence (JGAR):** Documented in [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) strictly as a **future research hypothesis** (not an established result, not a claimed novel contribution, and not tested experimentally in this session).
+- **Google Colab PyTorch Port:** A separately validated PyTorch port and notebook are provided in [`colab/`](colab/) (see [`colab/COLAB_STATUS.md`](colab/COLAB_STATUS.md)). Locally, PyTorch CPU behavioral tests (`2/2`) and a 3-update end-to-end smoke check passed; a Google Drive notebook upload was rejected by automatic approval review (user approval requested and pending; no alternate upload attempted), and **no Google cloud / Colab GPU training has occurred**. This is a separate PyTorch implementation, **not** MLX running on NVIDIA GPUs.
+

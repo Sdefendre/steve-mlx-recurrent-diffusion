@@ -1,0 +1,10 @@
+trial_id	commit	train_sha256	prepare_sha256	seed	budget_s	train_s	steps	params	peak_mem_gb	val_value_nll	val_exact_match	val_in_prompt_rate	val_eos_acc	status	description
+trial_00_baseline	3079d75	2602061ae59c	aad470b3c074	7	60.0	60.0	1847	679557	0.48	1.719200	0.236000	0.999000	1.000000	keep	baseline: ResearchModel w=128 loops=4 AdamW lr=5e-4 pad=64
+trial_01_opt_obj	4b58605	0afcc5e44129	aad470b3c074	7	60.0	60.0	3264	679557	0.19	1.395957	0.269000	1.000000	1.000000	keep	unpadded batch + bias-corrected cosine AdamW + grad clip + 3x value & depth-weighted loss
+trial_02_reinject_qknorm	1d4fea6	8ccd6915393c	aad470b3c074	7	60.0	60.0	2340	716421	0.20	1.411202	0.247000	1.000000	1.000000	discard	bundle: prelude reinjection + depth_embed + QK-LayerNorm (slower step rate, worse NLL)
+trial_03_rope_swiglu_gate	5051971	8c32e80f8e7f	aad470b3c074	7	60.0	60.0	3262	657029	0.19	1.396849	0.268000	1.000000	1.000000	discard	bundle: RoPE + SwiGLU(320) + learnable core residual gate (tied/slightly worse NLL than Trial 1)
+confirm_baseline_seed17	3079d75	2602061ae59c	aad470b3c074	17	60.0	60.0	1693	679557	0.48	1.784106	0.259000	0.939000	1.000000	confirm_baseline	baseline confirmation seed=17
+confirm_baseline_seed27	3079d75	2602061ae59c	aad470b3c074	27	60.0	60.0	1364	679557	0.48	1.644669	0.262000	1.000000	1.000000	confirm_baseline	baseline confirmation seed=27
+confirm_winner_seed7	f415072	0afcc5e44129	aad470b3c074	7	60.0	60.0	3229	679557	0.19	1.399404	0.266000	1.000000	1.000000	confirm_fail_em	trial_01 bundle confirmation seed=7
+confirm_winner_seed17	f415072	0afcc5e44129	aad470b3c074	17	60.0	60.0	3751	679557	0.19	1.401366	0.230000	1.000000	1.000000	confirm_fail_em	trial_01 bundle confirmation seed=17 (val_EM regressed vs baseline)
+confirm_winner_seed27	f415072	0afcc5e44129	aad470b3c074	27	60.0	60.0	4496	679557	0.19	1.403633	0.220000	1.000000	1.000000	confirm_fail_em	trial_01 bundle confirmation seed=27 (val_EM regressed vs baseline)

@@ -48,3 +48,27 @@ with `mlx 0.29.3` also confirmed Metal access natively outside the sandbox).
 - Paired multimodal training/understanding, open-ended English behavior, or memory-conditioned prompt training.
 
 See [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md) for complete methodology, tables, raw sample outputs, and analysis.
+
+---
+
+## 3. Bounded Karpathy-Style Autoresearch Hill Climb (November 30, 2026)
+
+Implemented in [`autoresearch/`](autoresearch/) on branch `autoresearch/2026-11-30` (credited to `karpathy/autoresearch@228791fb` and `trevin-creator/autoresearch-mlx@766a25ff`), using a 60.0s local budget (`AUTORESEARCH_TIME_BUDGET=300` for upstream 5-min parity) and frozen `autoresearch/prepare.py` (`SHA-256: aad470b3c074917e5c7e7c700d686cfb130d2d7267358cb4007738d5e7245784`).
+
+### Verified
+- **Immutable splits (`0` overlap):** `train=100,000` (`seed=42001`), `val=1,000` (`seed=52002`), `sealed_test=1,000` (`seed=62003`), disjoint from all archival splits (`7`, `92831`, `20261130`).
+- **4 sequential 60s trials (`seed=7`):**
+  - `trial_00_baseline` (`keep`): `val_value_nll=1.719200`, `val_exact_match=0.236`, `1,847` steps.
+  - `trial_01_opt_obj` (`keep`, unablated bundle: unpadded batch + cosine bias-corrected AdamW + grad clip + 3x value/depth-weighted loss): `val_value_nll=1.395957`, `val_exact_match=0.269`, `3,264` steps, `197.3 MB` peak VRAM.
+  - `trial_02_reinject_qknorm` (`discard`, reverted): `val_value_nll=1.411202`, `val_exact_match=0.247`, `2,340` steps.
+  - `trial_03_rope_swiglu_gate` (`discard`, reverted): `val_value_nll=1.396849`, `val_exact_match=0.268`, `3,262` steps.
+- **3-seed confirmation (`seeds 7, 17, 27`) on untouched `sealed_test` (`N=1,000`):**
+  - Baseline `sealed_value_nll`: `1.7360 ± 0.0561`, `val_exact_match`: `0.2523 ± 0.0142` (`0.236, 0.259, 0.262`), `sealed_exact_match`: `0.2293 ± 0.0081`.
+  - Trial 1 bundle `sealed_value_nll`: `1.4012 ± 0.0060` (`-0.3348` nats, `1.000` in-prompt rate, `1.000` EOS acc), `val_exact_match`: `0.2387 ± 0.0242` (`0.266, 0.230, 0.220`), `sealed_exact_match`: `0.2363 ± 0.0263` (no significant gain over `25.0%` in-prompt random baseline).
+  - **Guardrail verdict:** Because `val_exact_match` regressed on 2/3 seeds (`17, 27`) and in mean (`0.2523 -> 0.2387`), Trial 1 failed exact-match confirmation and was **not** promoted; conservative baseline (`3079d75`) is retained in `autoresearch/train.py`, while Trial 1 is preserved separately under `autoresearch/candidates/trial_01_opt_obj.py`.
+- **Portable PyTorch Colab port (`colab/`) & JGAR (`RESEARCH_DIRECTIONS.md`):**
+  - PyTorch CPU behavioral tests (`2/2`) and a 3-update end-to-end smoke run passed locally; Google Drive upload was rejected by automatic approval review (user approval pending) and no Google cloud training has occurred.
+  - JGAR is documented strictly as an untested future research hypothesis.
+
+See [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md#9-karpathy-style-autoresearch-hill-climb) for complete tables, [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) for JGAR future directions, and [`colab/COLAB_STATUS.md`](colab/COLAB_STATUS.md) for the separately validated PyTorch Colab port.
+
