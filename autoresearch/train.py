@@ -1,10 +1,9 @@
 """Mutable candidate training script for steve_mlx Karpathy-style autoresearch.
 
-Candidate 1:
-- Dynamic batch padding (pad to max sequence length in batch rather than 64)
-- Bias-corrected AdamW with linear warmup (5%) + cosine decay (2e-3 -> 1e-4)
-- Global gradient norm clipping (1.0)
-- Value-weighted (3x non-EOS vs 1x EOS) and depth-weighted ([0.25..1.0]) loss
+Candidate 2 bundle (building on Trial 1 incumbent):
+- Huginn-style input reinjection from prelude output `e` at each recurrent step
+- Learned per-depth embedding (up to 16 loops)
+- Per-head QK-LayerNorm inside attention blocks
 """
 
 from __future__ import annotations
@@ -52,16 +51,40 @@ class Config:
     audio_features: int = 32
 
 
+class QKNormAttention(nn.Module):
+    def __init__(self, width: int, heads: int):
+        super().__init__()
+        self.heads = heads
+        self.head_dim = width // heads
+        self.q_proj = nn.Linear(width, width)
+        self.k_proj = nn.Linear(width, width)
+        self.v_proj = nn.Linear(width, width)
+        self.out_proj = nn.Linear(width, width)
+        self.q_norm = nn.LayerNorm(self.head_dim)
+        self.k_norm = nn.LayerNorm(self.head_dim)
+
+    def __call__(self, x, mask=None):
+        b, l, _ = x.shape
+        q = self.q_proj(x).reshape(b, l, self.heads, self.head_dim).transpose(0, 2, 1, 3)
+        k = self.k_proj(x).reshape(b, l, self.heads, self.head_dim).transpose(0, 2, 1, 3)
+        v = self.v_proj(x).reshape(b, l, self.heads, self.head_dim).transpose(0, 2, 1, 3)
+        q = self.q_norm(q)
+        k = self.k_norm(k)
+        scale = math.sqrt(1.0 / self.head_dim)
+        out = mx.fast.scaled_dot_product_attention(q, k, v, scale=scale, mask=mask)
+        return self.out_proj(out.transpose(0, 2, 1, 3).reshape(b, l, -1))
+
+
 class Block(nn.Module):
     def __init__(self, c: Config):
         super().__init__()
         self.norm1, self.norm2 = nn.LayerNorm(c.width), nn.LayerNorm(c.width)
-        self.attention = nn.MultiHeadAttention(c.width, c.heads)
+        self.attention = QKNormAttention(c.width, c.heads)
         self.up, self.down = nn.Linear(c.width, c.width * 4), nn.Linear(c.width * 4, c.width)
 
     def __call__(self, x, mask):
         z = self.norm1(x)
-        x = x + self.attention(z, z, z, mask=mask)
+        x = x + self.attention(z, mask=mask)
         return x + self.down(nn.gelu(self.up(self.norm2(x))))
 
 
@@ -75,6 +98,8 @@ class ResearchModel(nn.Module):
         self.image_adapter = nn.Linear(c.patch_size, c.width)
         self.audio_adapter = nn.Linear(c.audio_features, c.width)
         self.prelude, self.core, self.coda = Block(c), Block(c), Block(c)
+        self.reinject = nn.Linear(c.width * 2, c.width)
+        self.depth_embed = nn.Embedding(16, c.width)
         self.norm = nn.LayerNorm(c.width)
         self.output = nn.Linear(c.width, c.vocab)
         self.controller = nn.Linear(c.width, 1)
@@ -99,11 +124,15 @@ class ResearchModel(nn.Module):
         if prefix:
             valid = mx.concatenate([mx.ones((ids.shape[0], prefix), dtype=mx.bool_), valid], axis=1)
         attention_mask = mx.where(valid[:, None, None, :], 0.0, -1e9)
-        x = self.prelude(x, attention_mask)
+        e = self.prelude(x, attention_mask)
+        x = e
         outputs, quality = [], []
         answer = (ids == MASK).astype(mx.float32)
         for depth in range(total_loops):
-            x = self.core(x, attention_mask)
+            h = self.reinject(mx.concatenate([x, e], axis=-1)) + self.depth_embed(
+                mx.array(min(depth, 15))
+            )
+            x = self.core(h, attention_mask)
             z = self.norm(self.coda(x, attention_mask))[:, prefix:]
             logits = self.output(z)
             pooled = mx.sum(z * answer[..., None], axis=1) / mx.maximum(
@@ -181,7 +210,7 @@ def main():
     parser = argparse.ArgumentParser(description="Autoresearch candidate trainer")
     parser.add_argument("--seed", type=int, default=prepare.DEFAULT_SEED)
     parser.add_argument("--trial-id", default="manual")
-    parser.add_argument("--hypothesis", default="candidate_1")
+    parser.add_argument("--hypothesis", default="candidate_2")
     parser.add_argument("--save-checkpoint", default=None)
     parser.add_argument("--eval-only", default=None, help="Load checkpoint and run evaluation only")
     parser.add_argument("--eval-sealed-test", action="store_true")
