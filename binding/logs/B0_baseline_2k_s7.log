@@ -1,0 +1,5 @@
+{"step": 500, "train_loss_ema": 1.02522, "val_em": 0.182, "val_value_nll": 2.03088, "val_in_prompt": 0.784, "pairs": 4, "t": 8.5}
+{"step": 1000, "train_loss_ema": 0.93855, "val_em": 0.24, "val_value_nll": 1.85376, "val_in_prompt": 0.988, "pairs": 4, "t": 16.8}
+{"step": 1500, "train_loss_ema": 0.88878, "val_em": 0.232, "val_value_nll": 1.78594, "val_in_prompt": 0.998, "pairs": 4, "t": 25.2}
+{"step": 2000, "train_loss_ema": 0.89225, "val_em": 0.25, "val_value_nll": 1.75496, "val_in_prompt": 1.0, "pairs": 4, "t": 33.7}
+RESULT {"run_id": "B0_baseline_2k_s7", "status": "ok", "num_params": 679557, "val_em": 0.25, "val_value_nll": 1.75496, "val_in_prompt": 1.0, "train_seconds": 33.7, "sealed": null}

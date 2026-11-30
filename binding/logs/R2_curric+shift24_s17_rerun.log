@@ -1,0 +1,21 @@
+{"step": 1000, "train_loss_ema": 0.00077, "val_em": 0.0, "val_value_nll": 6.58012, "val_in_prompt": 0.001, "pairs": 1, "t": 23.4}
+{"step": 2000, "train_loss_ema": 0.39241, "val_em": 0.261, "val_value_nll": 2.6966, "val_in_prompt": 1.0, "pairs": 2, "t": 46.8}
+{"step": 3000, "train_loss_ema": 0.3807, "val_em": 0.277, "val_value_nll": 3.00095, "val_in_prompt": 1.0, "pairs": 2, "t": 70.2}
+{"step": 4000, "train_loss_ema": 0.3675, "val_em": 0.253, "val_value_nll": 2.91678, "val_in_prompt": 1.0, "pairs": 2, "t": 93.7}
+{"step": 5000, "train_loss_ema": 0.37636, "val_em": 0.262, "val_value_nll": 3.07455, "val_in_prompt": 0.992, "pairs": 2, "t": 117.1}
+{"step": 6000, "train_loss_ema": 0.74379, "val_em": 0.235, "val_value_nll": 1.46255, "val_in_prompt": 1.0, "pairs": 4, "t": 145.6}
+{"step": 7000, "train_loss_ema": 0.71128, "val_em": 0.242, "val_value_nll": 1.42232, "val_in_prompt": 1.0, "pairs": 4, "t": 173.8}
+{"step": 8000, "train_loss_ema": 0.71003, "val_em": 0.245, "val_value_nll": 1.41874, "val_in_prompt": 1.0, "pairs": 4, "t": 202.4}
+{"step": 9000, "train_loss_ema": 0.76002, "val_em": 0.273, "val_value_nll": 1.4519, "val_in_prompt": 1.0, "pairs": 4, "t": 230.7}
+{"step": 10000, "train_loss_ema": 0.70311, "val_em": 0.24, "val_value_nll": 1.41909, "val_in_prompt": 1.0, "pairs": 4, "t": 259.1}
+{"step": 11000, "train_loss_ema": 0.71222, "val_em": 0.222, "val_value_nll": 1.42111, "val_in_prompt": 1.0, "pairs": 4, "t": 287.3}
+{"step": 12000, "train_loss_ema": 0.71223, "val_em": 0.253, "val_value_nll": 1.42274, "val_in_prompt": 1.0, "pairs": 4, "t": 315.6}
+{"step": 13000, "train_loss_ema": 0.71165, "val_em": 0.24, "val_value_nll": 1.4122, "val_in_prompt": 1.0, "pairs": 4, "t": 345.1}
+{"step": 14000, "train_loss_ema": 0.71793, "val_em": 0.256, "val_value_nll": 1.40695, "val_in_prompt": 1.0, "pairs": 4, "t": 374.2}
+{"step": 15000, "train_loss_ema": 0.70593, "val_em": 0.255, "val_value_nll": 1.41137, "val_in_prompt": 1.0, "pairs": 4, "t": 402.6}
+{"step": 16000, "train_loss_ema": 0.71338, "val_em": 0.229, "val_value_nll": 1.4124, "val_in_prompt": 1.0, "pairs": 4, "t": 431.0}
+{"step": 17000, "train_loss_ema": 0.72367, "val_em": 0.258, "val_value_nll": 1.40512, "val_in_prompt": 1.0, "pairs": 4, "t": 459.2}
+{"step": 18000, "train_loss_ema": 0.71134, "val_em": 0.239, "val_value_nll": 1.43898, "val_in_prompt": 1.0, "pairs": 4, "t": 487.4}
+{"step": 19000, "train_loss_ema": 0.71793, "val_em": 0.26, "val_value_nll": 1.40119, "val_in_prompt": 1.0, "pairs": 4, "t": 515.6}
+{"step": 20000, "train_loss_ema": 0.71014, "val_em": 0.233, "val_value_nll": 1.41749, "val_in_prompt": 1.0, "pairs": 4, "t": 543.9}
+RESULT {"run_id": "R2_curric+shift24_s17_rerun", "status": "ok", "num_params": 679557, "val_em": 0.233, "val_value_nll": 1.41749, "val_in_prompt": 1.0, "train_seconds": 543.9, "sealed": null}

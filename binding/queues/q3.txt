@@ -1,0 +1,9 @@
+--run-id R2_curric+shift24_s17_rerun --group R2 --factor "S1 + train-time random left shift 0..24" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --pos-offset 24 --seed 17
+--run-id R3_curric3stage_s17 --group R2 --factor "S1 with extra 3-pair stage: 1(<1k)->2(<5k)->3(<9k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --seed 17
+--run-id R1_curric+rope_s27 --group R2 --factor "S1 + RoPE (no abs positions)" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --pos rope --seed 27
+--run-id R3_curric3stage_s27 --group R2 --factor "S1 with extra 3-pair stage: 1(<1k)->2(<5k)->3(<9k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --seed 27
+--run-id C1_curric3stage+rope_s7 --group C --factor "combo: 3-stage curriculum + RoPE" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --pos rope --seed 7
+--run-id C1_curric3stage+rope_s17 --group C --factor "combo: 3-stage curriculum + RoPE" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --pos rope --seed 17
+--run-id C1_curric3stage+rope_s27 --group C --factor "combo: 3-stage curriculum + RoPE" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --pos rope --seed 27
+--run-id P2_rope_s17 --group B2 --factor "RoPE instead of learned abs positions" --steps 20000 --eval-every 1000 --pos rope --seed 17
+--run-id P2_rope_s27 --group B2 --factor "RoPE instead of learned abs positions" --steps 20000 --eval-every 1000 --pos rope --seed 27

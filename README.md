@@ -12,7 +12,7 @@ API service, or personal-data collection is involved.
 
 > **Open-Source Research Invitation:** This repository is open source under the
 > [MIT License](LICENSE). Negative results, single-factor ablations, and
-> breakthroughs on the `25%` associative-recall plateau are all welcome — see
+> further ablations of the associative-recall binding result are all welcome — see
 > [CONTRIBUTING.md](CONTRIBUTING.md) for open problems and verification rules.
 
 ## Run on your Mac
@@ -113,6 +113,7 @@ shape flow, not image/audio understanding.
 - `test_data.py`: portable checks without importing MLX.
 - `benchmark.py`: reproducible disjoint evaluation (`N=500`), depth/threshold sweeps, calibration, and functional checks.
 - `autoresearch/`: bounded Karpathy-style MLX hill-climb (`prepare.py`, `train.py`, `program.md`, `results.tsv`, `logs/`), credited to [`karpathy/autoresearch`](https://github.com/karpathy/autoresearch/commit/228791fb499afffb54b46200aca536f79142f117) and [`trevin-creator/autoresearch-mlx`](https://github.com/trevin-creator/autoresearch-mlx/commit/766a25ff22afa799efd8d0aa450a4348e4749df2).
+- `binding/`: key→value binding study (diagnosis, single-factor experiments, results table, sealed-test evaluation; `REPORT.md`).
 - `colab/`: separately validated PyTorch port and Google Colab notebook (not MLX on NVIDIA).
 - `RESEARCH_DIRECTIONS.md`: future research directions including JGAR (Jacobian-Guided Adaptive Recurrence; untested hypothesis).
 - `requirements.txt`: runtime dependencies.
@@ -165,6 +166,15 @@ conservative baseline (`autoresearch/train.py`) is retained and Trial 1 is
 preserved separately in [`autoresearch/candidates/trial_01_opt_obj.py`](autoresearch/candidates/trial_01_opt_obj.py).
 See [`EXPERIMENT_REPORT.md`](EXPERIMENT_REPORT.md) for full details.
 
+**Plateau broken ([`binding/REPORT.md`](binding/REPORT.md)).** A diagnosis showed the 25% models ignore the query,
+and that with learned absolute positions binding is learned one slot at a time. The fix, still under 1M params, keeps
+the shared recurrent core, controller and diffusion decoding. It adds a pair-count curriculum (1 → 2 → 4 pairs)
+plus RoPE in place of the learned absolute position table, and trains 20k steps (671,365 params). It reaches
+sealed-test EM **0.993 / 1.000 / 0.999** on seeds 7/17/27 (mean 0.9973 ± 0.0038, pooled 95% Wilson CI
+[0.9947, 0.9986]). The unchanged baseline trained for the same 20k steps on the same seeds reaches 0.460 / 0.267 / 0.234.
+Neither change works alone: RoPE alone stayed at about 25% on 3/3 seeds, and the curriculum alone gave 0.47–0.99 val EM.
+Every run, including failures, is in [`binding/results/RESULTS_TABLE.md`](binding/results/RESULTS_TABLE.md).
+
 Attention scales quadratically with total context; recurrent depth multiplies
 compute. Start small. The project does not set a memory cap or run a background
 training process. Stop training with Ctrl-C; checkpoints are saved at completion.
@@ -180,8 +190,9 @@ experiment, not a reproduction of their trained models.
 Contributions, replications, ablations, and new research directions are warmly
 encouraged! Key open challenges include:
 
-- Breaking the `25.0%` (`ln(4) = 1.3863` nats) key-value binding plateau under
-  `<1M` parameters while preserving shared recurrence, controller, and diffusion.
+- ~~Breaking the `25.0%` key-value binding plateau~~: done in [`binding/`](binding/REPORT.md)
+  (curriculum + RoPE). Open follow-ups: binding without a curriculum, more pairs, and
+  multi-hop tasks where `loops=4` vs `loops=1` can actually separate.
 - Single-factor ablations of Trial 1's unablated bundle in
   [`autoresearch/candidates/trial_01_opt_obj.py`](autoresearch/candidates/trial_01_opt_obj.py).
 - Multi-hop associative recall (`loops=4` vs `loops=1`) and host-sync-free

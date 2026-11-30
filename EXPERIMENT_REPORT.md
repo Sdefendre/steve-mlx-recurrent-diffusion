@@ -2,6 +2,7 @@
 
 **Date:** November 30, 2026  
 **Repository / Project:** `steve_mlx` (`<1M` parameter research prototype on Apple Silicon / MLX)  
+**Update (binding study, [`binding/REPORT.md`](binding/REPORT.md)):** the 25% plateau is broken. Curriculum on pair count + RoPE (671,365 params, 20k steps) reaches sealed-test EM **0.9973 ± 0.0038** (seeds 7/17/27, pooled 95% CI [0.9947, 0.9986]). The unchanged baseline at the same 20k steps on the same seeds scores 0.320 ± 0.122. See §11. The summary below describes the earlier sessions.  
 **Primary Result Summary:** Native Metal GPU execution, gradient training, checkpoint round-trip, SQLite episodic persistence, `--resume` fine-tuning, and multimodal tensor flow all work as engineered. On the synthetic associative-recall task (`11,289,600` possible prompts), extended training learns to extract digits present in the prompt (`94.2%–100.0%` in-prompt value rate vs `50.0%` expected when guessing uniformly over all eight values), **but does not generalize key-value binding above the `25.0%` in-prompt random baseline** on an untouched disjoint `N=500` test set (`0.258` `[0.222, 0.298]` for 4-loop recurrent vs `0.226` `[0.192, 0.265]` for 1-loop baseline; `p = 0.356` vs 25%).
 
 ---
@@ -327,4 +328,15 @@ After Trial 1 (`f415072`) improved single-seed `val_value_nll` on `seed=7`, both
 
 - **Jacobian-Guided Adaptive Recurrence (JGAR):** Documented in [`RESEARCH_DIRECTIONS.md`](RESEARCH_DIRECTIONS.md) strictly as a **future research hypothesis** (not an established result, not a claimed novel contribution, and not tested experimentally in this session).
 - **Google Colab PyTorch Port:** A separately validated PyTorch port and notebook are provided in [`colab/`](colab/) (see [`colab/COLAB_STATUS.md`](colab/COLAB_STATUS.md)). Locally, PyTorch CPU behavioral tests (`2/2`) and a 3-update end-to-end smoke check passed; a Google Drive notebook upload was rejected by automatic approval review (user approval requested and pending; no alternate upload attempted), and **no Google cloud / Colab GPU training has occurred**. This is a separate PyTorch implementation, **not** MLX running on NVIDIA GPUs.
+
+---
+
+## 11. Breaking the 25% Plateau: Key→Value Binding Study (`binding/`)
+
+Full write-up: [`binding/REPORT.md`](binding/REPORT.md). Pre-tuning diagnosis: [`binding/DIAGNOSIS.md`](binding/DIAGNOSIS.md). Every run, including failures: [`binding/results/RESULTS_TABLE.md`](binding/results/RESULTS_TABLE.md).
+
+- **Diagnosis (val).** The 25% models ignore the query. Swapping the query key leaves the prediction unchanged on 91.5–99% of prompts, and p(true)/p(in-prompt) is 0.244–0.252. There is no position shortcut and no pipeline or masking bug. The 25% bar is tight: every query-independent strategy scores about 25%. Note that the task has **4** pairs; "8-way" refers to the value alphabet.
+- **Single-factor results (val, 20k steps).** Longer training alone escapes on 1 of 3 seeds (0.487 / 0.249 / 0.236). With absolute positions, binding is learned one slot at a time. The curriculum (1 → 2 → 4 pairs) escapes on 3 of 3 seeds but stays slot-specific (0.746 / 0.473 / 0.993). RoPE alone never escapes (0.251 / 0.231 / 0.238). **Curriculum + RoPE: 0.998 / 1.000 / 1.000.** None of these left the plateau on seed 7: lr 1e-3, cosine/warmup, wd 0.1, fresh data, value-only loss, batch 64, 8 loops, AdamW bias correction, train-time position shifts.
+- **Sealed test (N=1,000 per seed, evaluated once after selection).** Curriculum + RoPE: **0.993 / 1.000 / 0.999**, mean **0.9973 ± 0.0038**. Baseline at the same 20k steps: 0.460 / 0.267 / 0.234. Original 60 s baseline: 0.2293 ± 0.0081.
+- **Recurrence.** A single loop already gives 0.997–1.000 val EM for the final model, so the recurrent core's depth is not what solves this 1-hop task. Separating depth needs a multi-hop task.
 

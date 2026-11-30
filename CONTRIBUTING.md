@@ -32,8 +32,8 @@ python3 -m unittest discover -s colab -p "test_*.py" -v
 
 ## Open Problems & High-Impact Ways to Contribute
 
-1. **Break the `25.0%` (`ln(4) = 1.3863` nats) key-value binding plateau:**
-   - Currently, `<1M`-parameter models learn `100%` in-prompt digit extraction (`94%–100%` vs `12.5%` 8-way chance), but do not exceed the `25.0%` 4-way in-prompt random baseline on held-out associative recall.
+1. **Extend the key-value binding result:**
+   - The `25.0%` plateau was broken in [`binding/REPORT.md`](binding/REPORT.md): curriculum on pair count + RoPE reaches sealed-test EM `0.9973 ± 0.0038` (seeds 7/17/27). Neither change works alone. Open questions: binding without a curriculum, scaling to more pairs, and *why* RoPE alone never escapes.
    - Valid contributions must stay `<1,000,000` parameters and preserve the shared recurrent transformer core, per-depth quality controller, and masked-token diffusion decoder.
 2. **Single-factor ablations of Trial 1:**
    - [`autoresearch/candidates/trial_01_opt_obj.py`](autoresearch/candidates/trial_01_opt_obj.py) bundled four changes (unpadded batching, bias-corrected cosine AdamW, gradient clipping, and 3x value/depth-weighted loss) that improved `sealed_value_nll` (`1.7360 -> 1.4012` nats) and throughput (`~2.3x`) while failing the 3-seed `val_exact_match` guardrail. Isolating which individual factor helps or hurts would be a great PR.

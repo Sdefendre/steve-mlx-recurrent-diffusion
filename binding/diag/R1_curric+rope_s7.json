@@ -1,0 +1,345 @@
+{
+  "ckpt": "binding/checkpoints/R1_curric+rope_s7",
+  "num_params": 671365,
+  "split": "val",
+  "n": 1000,
+  "fast_eval": {
+    "em": 0.998,
+    "in_prompt": 1.0,
+    "value_nll": 0.016795979022979735
+  },
+  "acc_by_query_pair_index": {
+    "0": 1.0,
+    "1": 0.992,
+    "2": 1.0,
+    "3": 1.0
+  },
+  "n_by_query_pair_index": {
+    "0": 235,
+    "1": 250,
+    "2": 264,
+    "3": 251
+  },
+  "predicted_value_pair_index_hist": {
+    "1": 248,
+    "3": 251,
+    "2": 264,
+    "0": 237
+  },
+  "p_pred_pair_index_eq_query_index": 0.998,
+  "query_swap": {
+    "n_prompts": 400,
+    "frac_prediction_invariant_to_query": 0.0,
+    "distinct_predictions_over_4_queries_hist": {
+      "4": 391,
+      "3": 9
+    },
+    "em_over_all_4_queries": 0.9938
+  },
+  "value_prob_mass": {
+    "mean_p_true": 0.9934,
+    "mean_p_in_prompt_values": 0.9979,
+    "mean_p_all_8_digits": 1.0,
+    "p_true_given_in_prompt": 0.9955
+  },
+  "val_eos_nll": 1e-06,
+  "attention_from_value_mask": [
+    {
+      "stage": "prelude",
+      "heads": {
+        "h0": {
+          "true_value": 0.1677,
+          "mean_other_value": 0.1665,
+          "true_key": 0.0025,
+          "mean_other_key": 0.0099,
+          "query_key": 0.0
+        },
+        "h1": {
+          "true_value": 0.2616,
+          "mean_other_value": 0.1991,
+          "true_key": 0.0001,
+          "mean_other_key": 0.0001,
+          "query_key": 0.0
+        },
+        "h2": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.0
+        },
+        "h3": {
+          "true_value": 0.2093,
+          "mean_other_value": 0.2438,
+          "true_key": 0.0182,
+          "mean_other_key": 0.0118,
+          "query_key": 0.0
+        }
+      }
+    },
+    {
+      "stage": "core@1",
+      "heads": {
+        "h0": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.1991,
+          "mean_other_key": 0.0039,
+          "query_key": 0.2495
+        },
+        "h1": {
+          "true_value": 0.0108,
+          "mean_other_value": 0.0094,
+          "true_key": 0.0007,
+          "mean_other_key": 0.0017,
+          "query_key": 0.0002
+        },
+        "h2": {
+          "true_value": 0.0087,
+          "mean_other_value": 0.0108,
+          "true_key": 0.0065,
+          "mean_other_key": 0.0035,
+          "query_key": 0.0161
+        },
+        "h3": {
+          "true_value": 0.0018,
+          "mean_other_value": 0.0007,
+          "true_key": 0.1937,
+          "mean_other_key": 0.0031,
+          "query_key": 0.2465
+        }
+      }
+    },
+    {
+      "stage": "coda@1",
+      "heads": {
+        "h0": {
+          "true_value": 0.0104,
+          "mean_other_value": 0.0135,
+          "true_key": 0.0,
+          "mean_other_key": 0.0001,
+          "query_key": 0.2462
+        },
+        "h1": {
+          "true_value": 0.0091,
+          "mean_other_value": 0.0052,
+          "true_key": 0.0004,
+          "mean_other_key": 0.0002,
+          "query_key": 0.1656
+        },
+        "h2": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.2461
+        },
+        "h3": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.0008,
+          "mean_other_key": 0.0,
+          "query_key": 0.243
+        }
+      }
+    },
+    {
+      "stage": "core@2",
+      "heads": {
+        "h0": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.1964,
+          "mean_other_key": 0.0,
+          "query_key": 0.247
+        },
+        "h1": {
+          "true_value": 0.0102,
+          "mean_other_value": 0.0319,
+          "true_key": 0.0008,
+          "mean_other_key": 0.0076,
+          "query_key": 0.0109
+        },
+        "h2": {
+          "true_value": 0.0057,
+          "mean_other_value": 0.008,
+          "true_key": 0.0162,
+          "mean_other_key": 0.004,
+          "query_key": 0.0184
+        },
+        "h3": {
+          "true_value": 0.0025,
+          "mean_other_value": 0.0008,
+          "true_key": 0.0962,
+          "mean_other_key": 0.0002,
+          "query_key": 0.2455
+        }
+      }
+    },
+    {
+      "stage": "coda@2",
+      "heads": {
+        "h0": {
+          "true_value": 0.0048,
+          "mean_other_value": 0.008,
+          "true_key": 0.0,
+          "mean_other_key": 0.0001,
+          "query_key": 0.2466
+        },
+        "h1": {
+          "true_value": 0.0114,
+          "mean_other_value": 0.0062,
+          "true_key": 0.0002,
+          "mean_other_key": 0.0004,
+          "query_key": 0.1539
+        },
+        "h2": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.2461
+        },
+        "h3": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.246
+        }
+      }
+    },
+    {
+      "stage": "core@3",
+      "heads": {
+        "h0": {
+          "true_value": 0.0018,
+          "mean_other_value": 0.0008,
+          "true_key": 0.1839,
+          "mean_other_key": 0.0014,
+          "query_key": 0.2395
+        },
+        "h1": {
+          "true_value": 0.0087,
+          "mean_other_value": 0.036,
+          "true_key": 0.0021,
+          "mean_other_key": 0.0123,
+          "query_key": 0.0134
+        },
+        "h2": {
+          "true_value": 0.008,
+          "mean_other_value": 0.0127,
+          "true_key": 0.0248,
+          "mean_other_key": 0.0057,
+          "query_key": 0.0053
+        },
+        "h3": {
+          "true_value": 0.0035,
+          "mean_other_value": 0.0058,
+          "true_key": 0.0569,
+          "mean_other_key": 0.0005,
+          "query_key": 0.2411
+        }
+      }
+    },
+    {
+      "stage": "coda@3",
+      "heads": {
+        "h0": {
+          "true_value": 0.0018,
+          "mean_other_value": 0.006,
+          "true_key": 0.0,
+          "mean_other_key": 0.0001,
+          "query_key": 0.2475
+        },
+        "h1": {
+          "true_value": 0.0135,
+          "mean_other_value": 0.0069,
+          "true_key": 0.0001,
+          "mean_other_key": 0.0005,
+          "query_key": 0.1439
+        },
+        "h2": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.2453
+        },
+        "h3": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0001,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.245
+        }
+      }
+    },
+    {
+      "stage": "core@4",
+      "heads": {
+        "h0": {
+          "true_value": 0.0102,
+          "mean_other_value": 0.0036,
+          "true_key": 0.1364,
+          "mean_other_key": 0.0079,
+          "query_key": 0.2134
+        },
+        "h1": {
+          "true_value": 0.0091,
+          "mean_other_value": 0.0359,
+          "true_key": 0.0041,
+          "mean_other_key": 0.0161,
+          "query_key": 0.0181
+        },
+        "h2": {
+          "true_value": 0.0092,
+          "mean_other_value": 0.0181,
+          "true_key": 0.0291,
+          "mean_other_key": 0.0101,
+          "query_key": 0.0024
+        },
+        "h3": {
+          "true_value": 0.0033,
+          "mean_other_value": 0.0098,
+          "true_key": 0.0156,
+          "mean_other_key": 0.0014,
+          "query_key": 0.2369
+        }
+      }
+    },
+    {
+      "stage": "coda@4",
+      "heads": {
+        "h0": {
+          "true_value": 0.0011,
+          "mean_other_value": 0.0057,
+          "true_key": 0.0,
+          "mean_other_key": 0.0002,
+          "query_key": 0.2496
+        },
+        "h1": {
+          "true_value": 0.0156,
+          "mean_other_value": 0.0077,
+          "true_key": 0.0001,
+          "mean_other_key": 0.0008,
+          "query_key": 0.137
+        },
+        "h2": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.244
+        },
+        "h3": {
+          "true_value": 0.0,
+          "mean_other_value": 0.0002,
+          "true_key": 0.0,
+          "mean_other_key": 0.0,
+          "query_key": 0.2434
+        }
+      }
+    }
+  ]
+}

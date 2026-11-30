@@ -1,0 +1,32 @@
+# Batch 1: single factors vs A1_long20k_s7 (baseline @ 20k steps), seed 7, 1k eval cadence
+--run-id A1_long20k_s17 --group A --factor "steps=20000 (seed 17)" --steps 20000 --eval-every 1000 --seed 17
+--run-id S1_curric_s7 --group B1 --factor "curriculum pairs 1(<1k)->2(<5k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4
+--run-id S2_lr1e3_s7 --group B1 --factor "lr=1e-3" --steps 20000 --eval-every 1000 --lr 1e-3
+--run-id S3_cosine_s7 --group B1 --factor "warmup 1k + cosine decay" --steps 20000 --eval-every 1000 --warmup 1000 --schedule cosine
+--run-id S4_wd0.1_s7 --group B1 --factor "weight_decay=0.1" --steps 20000 --eval-every 1000 --wd 0.1
+--run-id S5_fresh_s7 --group B1 --factor "fresh data each step" --steps 20000 --eval-every 1000 --fresh
+--run-id S6_valueonly_s7 --group B1 --factor "loss on value token only" --steps 20000 --eval-every 1000 --loss value_only
+--run-id S7_batch64_s7 --group B1 --factor "batch=64" --steps 20000 --eval-every 1000 --batch 64
+--run-id S8_loops8_s7 --group B1 --factor "loops=8" --steps 20000 --eval-every 1000 --loops 8
+--run-id S9_biascorr_s7 --group B1 --factor "AdamW bias_correction=True" --steps 20000 --eval-every 1000 --bias-correction
+--run-id P1_posoffset40_s7 --group B1 --factor "train-time random left shift 0..40 (abs pos)" --steps 20000 --eval-every 1000 --pos-offset 40
+--run-id P2_rope_s7 --group B1 --factor "RoPE instead of learned abs positions" --steps 20000 --eval-every 1000 --pos rope
+# Batch 2: replicate the batch-1 winner (curriculum) and the baseline on more seeds
+--run-id A1_long20k_s27 --group A --factor "steps=20000 (seed 27)" --steps 20000 --eval-every 1000 --seed 27
+--run-id S1_curric_s17 --group B2 --factor "curriculum pairs 1(<1k)->2(<5k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --seed 17
+--run-id S1_curric_s27 --group B2 --factor "curriculum pairs 1(<1k)->2(<5k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --seed 27
+# Round 2: single factors on top of the curriculum incumbent (S1), seeds 7 and 17
+--run-id R1_curric+rope_s7 --group R2 --factor "S1 + RoPE (no abs positions)" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --pos rope
+--run-id R2_curric+shift24_s7 --group R2 --factor "S1 + train-time random left shift 0..24" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --pos-offset 24
+--run-id R3_curric3stage_s7 --group R2 --factor "S1 with extra 3-pair stage: 1(<1k)->2(<5k)->3(<9k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4
+--run-id R1_curric+rope_s17 --group R2 --factor "S1 + RoPE (no abs positions)" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --pos rope --seed 17
+--run-id R2_curric+shift24_s17 --group R2 --factor "S1 + train-time random left shift 0..24" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --pos-offset 24 --seed 17
+--run-id R3_curric3stage_s17 --group R2 --factor "S1 with extra 3-pair stage: 1(<1k)->2(<5k)->3(<9k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --seed 17
+--run-id R1_curric+rope_s27 --group R2 --factor "S1 + RoPE (no abs positions)" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,4 --pos rope --seed 27
+--run-id R3_curric3stage_s27 --group R2 --factor "S1 with extra 3-pair stage: 1(<1k)->2(<5k)->3(<9k)->4" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --seed 27
+# Combination of round-2 winners: 3-stage curriculum + RoPE
+--run-id C1_curric3stage+rope_s7 --group C --factor "combo: 3-stage curriculum + RoPE" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --pos rope --seed 7
+--run-id C1_curric3stage+rope_s17 --group C --factor "combo: 3-stage curriculum + RoPE" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --pos rope --seed 17
+--run-id C1_curric3stage+rope_s27 --group C --factor "combo: 3-stage curriculum + RoPE" --steps 20000 --eval-every 1000 --curriculum 1:1000,2:5000,3:9000,4 --pos rope --seed 27
+--run-id P2_rope_s17 --group B2 --factor "RoPE instead of learned abs positions" --steps 20000 --eval-every 1000 --pos rope --seed 17
+--run-id P2_rope_s27 --group B2 --factor "RoPE instead of learned abs positions" --steps 20000 --eval-every 1000 --pos rope --seed 27
