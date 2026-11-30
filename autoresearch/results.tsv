@@ -2,3 +2,4 @@ trial_id	commit	train_sha256	prepare_sha256	seed	budget_s	train_s	steps	params	p
 trial_00_baseline	3079d75	2602061ae59c	aad470b3c074	7	60.0	60.0	1847	679557	0.48	1.719200	0.236000	0.999000	1.000000	keep	baseline: ResearchModel w=128 loops=4 AdamW lr=5e-4 pad=64
 trial_01_opt_obj	4b58605	0afcc5e44129	aad470b3c074	7	60.0	60.0	3264	679557	0.19	1.395957	0.269000	1.000000	1.000000	keep	unpadded batch + bias-corrected cosine AdamW + grad clip + 3x value & depth-weighted loss
 trial_02_reinject_qknorm	1d4fea6	8ccd6915393c	aad470b3c074	7	60.0	60.0	2340	716421	0.20	1.411202	0.247000	1.000000	1.000000	discard	bundle: prelude reinjection + depth_embed + QK-LayerNorm (slower step rate, worse NLL)
+trial_03_rope_swiglu_gate	5051971	8c32e80f8e7f	aad470b3c074	7	60.0	60.0	3262	657029	0.19	1.396849	0.268000	1.000000	1.000000	discard	bundle: RoPE + SwiGLU(320) + learnable core residual gate (tied/slightly worse NLL than Trial 1)

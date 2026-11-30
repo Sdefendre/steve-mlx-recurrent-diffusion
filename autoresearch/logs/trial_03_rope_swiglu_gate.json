@@ -1,0 +1,95 @@
+{
+  "trial_id": "trial_03_rope_swiglu_gate",
+  "hypothesis": "Bundle: RoPE attention + SwiGLU(320) FFN + learnable recurrent residual gate (on top of Trial 1)",
+  "seed": 7,
+  "budget_seconds": 60.0,
+  "training_seconds": 60.0062,
+  "compile_seconds": 0.6284,
+  "total_seconds": 69.0125,
+  "peak_vram_mb": 196.287,
+  "peak_mem_gb": 0.1917,
+  "num_steps": 3262,
+  "num_params": 657029,
+  "final_smooth_loss": 1.065141,
+  "train_sha256": "8c32e80f8e7f60b56ae5694764fb6904db52c3cf972510c0ae05cdcdf76ff596",
+  "prepare_sha256": "aad470b3c074917e5c7e7c700d686cfb130d2d7267358cb4007738d5e7245784",
+  "splits": {
+    "train_seed": 42001,
+    "train_size": 100000,
+    "train_unique_prompts": 99580,
+    "val_seed": 52002,
+    "val_size": 1000,
+    "sealed_test_seed": 62003,
+    "sealed_test_size": 1000,
+    "archival_forbidden_unique_prompts": 20832,
+    "overlap_val_vs_train": 0,
+    "overlap_sealed_vs_train": 0,
+    "overlap_sealed_vs_val": 0,
+    "overlap_all_vs_archival": 0
+  },
+  "val": {
+    "split": "val",
+    "n": 1000,
+    "val_value_nll": 1.396849,
+    "val_value_nll_by_depth": [
+      1.39776,
+      1.395462,
+      1.39604,
+      1.396849
+    ],
+    "val_eos_acc": 1.0,
+    "fixed": {
+      "n": 1000,
+      "correct": 268,
+      "exact_match": 0.268,
+      "binomial_se": 0.014006,
+      "wilson_ci_95": [
+        0.241474,
+        0.296301
+      ],
+      "in_prompt_value_count": 1000,
+      "in_prompt_value_rate": 1.0,
+      "in_prompt_value_wilson_ci_95": [
+        0.996173,
+        1.0
+      ],
+      "exact_binomial_p_vs_25pct": 0.10126574723291389,
+      "exact_binomial_p_vs_12_5pct": 4.2352629763339305e-34,
+      "mean_loops": 4.0,
+      "min_loops": 4,
+      "max_loops": 4,
+      "mean_latency_ms": 3.2406,
+      "p50_latency_ms": 2.9835,
+      "p95_latency_ms": 4.8669,
+      "total_time_s": 3.246,
+      "mean_predicted_quality": 0.431973
+    },
+    "adaptive_t0.8": {
+      "n": 1000,
+      "correct": 268,
+      "exact_match": 0.268,
+      "binomial_se": 0.014006,
+      "wilson_ci_95": [
+        0.241474,
+        0.296301
+      ],
+      "in_prompt_value_count": 1000,
+      "in_prompt_value_rate": 1.0,
+      "in_prompt_value_wilson_ci_95": [
+        0.996173,
+        1.0
+      ],
+      "exact_binomial_p_vs_25pct": 0.10126574723291389,
+      "exact_binomial_p_vs_12_5pct": 4.2352629763339305e-34,
+      "mean_loops": 4.0,
+      "min_loops": 4,
+      "max_loops": 4,
+      "mean_latency_ms": 4.6092,
+      "p50_latency_ms": 4.2987,
+      "p95_latency_ms": 6.3723,
+      "total_time_s": 4.6142,
+      "mean_predicted_quality": 0.431973
+    }
+  },
+  "sealed_test": null
+}
