@@ -148,3 +148,9 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 142 | `B1_N24_alph26_60k_s27` | R4-B1 | N=24 alphabet 26: gated 1,2,4,8,16,24 @0.9 + replay 0.5 (60k) | 671365 | 27 | 60000 | 0.974 | [0.962, 0.982] | 0.127 | 1.000 |  | 2507 | ok |
 | 143 | `A4gpu_detembed_3000_s7_a` | R4-A4 | determinism confirm: GPU det-embed 3000 steps (repeat a) | 671365 | 7 | 3000 | 0.267 | [0.241, 0.295] | 1.454 | 1.000 |  | 47 | ok |
 | 144 | `A4gpu_detembed_3000_s7_b` | R4-A4 | determinism confirm: GPU det-embed 3000 steps (repeat b) | 671365 | 7 | 3000 | 0.267 | [0.241, 0.295] | 1.454 | 1.000 |  | 42 | ok |
+| 145 | `A5detemb_s7_a` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat a) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 146 | `A5detemb_s17_a` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat a) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 170 | ok |
+| 147 | `A5detemb_s27_a` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat a) | 671365 | 27 | 12000 | 0.977 | [0.966, 0.985] | 0.070 | 1.000 |  | 168 | ok |
+| 148 | `A5detemb_s7_b` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat b) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 149 | `A5detemb_s17_b` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat b) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 170 | ok |
+| 150 | `A5detemb_s27_b` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat b) | 671365 | 27 | 12000 | 0.977 | [0.966, 0.985] | 0.070 | 1.000 |  | 169 | ok |

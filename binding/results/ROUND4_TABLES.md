@@ -14,13 +14,19 @@
 | A2b replay + lr 1e-4 | not run | | | | | | | | |
 | A3 replay + clip 1.0 | `A3clip_s7_r1` | 7 | 671365 | 1.000 | [0.996, 1.000] | yes | 8000 | 198 | 1.00 / 94.0 / 0.37 |
 | A3 replay + clip 1.0 | `A3clip_s17_r1` | 17 | 671365 | 0.261 | [0.235, 0.289] | no | — | 199 | 0.96 / 28.1 / 0.38 |
-| A5 (POST-HOC) replay + det-embed | not run | | | | | | | | |
+| A5 (POST-HOC) replay + det-embed | `A5detemb_s7_a` | 7 | 671365 | 1.000 | [0.996, 1.000] | yes | 4000 | 169 | — |
+| A5 (POST-HOC) replay + det-embed | `A5detemb_s17_a` | 17 | 671365 | 1.000 | [0.996, 1.000] | yes | 4000 | 170 | — |
+| A5 (POST-HOC) replay + det-embed | `A5detemb_s27_a` | 27 | 671365 | 0.977 | [0.966, 0.985] | yes | 9000 | 168 | — |
+| A5 (POST-HOC) replay + det-embed | `A5detemb_s7_b` | 7 | 671365 | 1.000 | [0.996, 1.000] | yes | 4000 | 169 | — |
+| A5 (POST-HOC) replay + det-embed | `A5detemb_s17_b` | 17 | 671365 | 1.000 | [0.996, 1.000] | yes | 4000 | 170 | — |
+| A5 (POST-HOC) replay + det-embed | `A5detemb_s27_b` | 27 | 671365 | 0.977 | [0.966, 0.985] | yes | 9000 | 169 | — |
 
 | arm | escapes / runs completed | stopped early? |
 | --- | ---: | --- |
 | A1 replay + warmup/cosine | 0/1 | yes (first non-escape) |
 | A2 replay + lr 2.5e-4 | 1/2 | yes (first non-escape) |
 | A3 replay + clip 1.0 | 1/2 | yes (first non-escape) |
+| A5 (POST-HOC) replay + det-embed | 6/6 | no |
 
 Reference (round 3): replay 0.5 @12k = 7/9; plain proportional curriculum = 4/9; warmup+cosine (no replay) = 3/9.
 
@@ -36,6 +42,9 @@ Reference (round 3): replay 0.5 @12k = 7/9; plain proportional curriculum = 4/9;
 | det-attn | gpu | 300 | 7 | True | **False** | step index 2 | 5.8 / 4.6 |
 | det-embed + det-attn | gpu | 300 | 7 | True | **True** | none | 4.4 / 4.4 |
 | det-embed | gpu | 3000 | 7 | True | **True** | none | 47.4 / 42.2 |
+| det-embed | gpu | 12000 | 7 | True | **True** | none | 169.2 / 169.4 |
+| det-embed | gpu | 12000 | 17 | True | **True** | none | 169.6 / 169.7 |
+| det-embed | gpu | 12000 | 27 | True | **True** | none | 168.5 / 168.8 |
 
 ## B. Long lists: val grids (final step)
 
