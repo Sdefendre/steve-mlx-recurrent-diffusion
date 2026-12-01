@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", default=[7, 17, 27])
     ap.add_argument("--also", default="")
     ap.add_argument("--out", default="sealed_scale.json")
+    ap.add_argument("--ckpts", default="", help="comma list of checkpoint dir names in --seeds order (overrides PREFIX_s<seed>, e.g. for *_rerun)")
     args = ap.parse_args()
     extra = [(a, int(n)) for a, n in (x.split(":") for x in args.also.split(",") if x)]
     out = {"split": "sealed_test", "decoder": "binding fast_eval (== prepare.generate_answer)", "groups": []}
@@ -48,11 +49,12 @@ def main():
         n = int(n)
         per_seed, cross = [], []
         for s in args.seeds:
-            ck = HERE / "checkpoints" / f"{prefix}_s{s}"
+            names = [c for c in args.ckpts.split(",") if c]
+            ck = HERE / "checkpoints" / (names[args.seeds.index(s)] if names else f"{prefix}_s{s}")
             m = models.load(ck)
             nparams = sum(v.size for _, v in tree_flatten(m.parameters()))
             c = cell(m, n, a)
-            per_seed.append({"seed": s, "num_params": nparams, **c})
+            per_seed.append({"seed": s, "checkpoint": ck.name, "num_params": nparams, **c})
             for ea, en in extra:
                 cross.append({"seed": s, "alphabet": ea, "n_pairs": en, **cell(m, en, ea)})
             print(prefix, s, json.dumps(per_seed[-1]), flush=True)

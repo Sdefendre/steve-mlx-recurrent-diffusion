@@ -332,7 +332,7 @@ def main():
     ap.add_argument("--heads", type=int, default=4)
     ap.add_argument("--pos", choices=["abs", "rope"], default="abs")
     ap.add_argument("--pos-offset", type=int, default=0, help="train-time random left PAD shift (abs positions)")
-    ap.add_argument("--alphabet", choices=["8", "16"], default="8", help="key/value alphabet (binding/tasks.py)")
+    ap.add_argument("--alphabet", choices=sorted(tasks.ALPHABETS), default="8", help="key/value alphabet (binding/tasks.py)")
     ap.add_argument("--max-length", type=int, default=64, help="config max_length (params only matter for --pos abs)")
     ap.add_argument("--eval-ns", default="4", help="comma list of pair counts evaluated on val during training")
     ap.add_argument("--target-n", type=int, default=0, help="pair count used as the headline val metric (default: max eval-n)")
