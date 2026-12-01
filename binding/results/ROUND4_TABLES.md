@@ -35,6 +35,7 @@ Reference (round 3): replay 0.5 @12k = 7/9; plain proportional curriculum = 4/9;
 | det-embed | gpu | 300 | 7 | True | **True** | none | 4.7 / 5.0 |
 | det-attn | gpu | 300 | 7 | True | **False** | step index 2 | 5.8 / 4.6 |
 | det-embed + det-attn | gpu | 300 | 7 | True | **True** | none | 4.4 / 4.4 |
+| det-embed | gpu | 3000 | 7 | True | **True** | none | 47.4 / 42.2 |
 
 ## B. Long lists: val grids (final step)
 

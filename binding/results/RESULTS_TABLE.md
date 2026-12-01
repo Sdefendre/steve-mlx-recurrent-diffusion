@@ -146,3 +146,5 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 140 | `A4gpu_detboth_300_s7_b` | R4-A4 | determinism: GPU 300 steps, detboth (repeat b) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 4 | ok |
 | 141 | `B1_N24_alph26_60k_s17` | R4-B1 | N=24 alphabet 26: gated 1,2,4,8,16,24 @0.9 + replay 0.5 (60k) | 671365 | 17 | 60000 | 0.922 | [0.904, 0.937] | 0.195 | 0.999 |  | 3533 | ok |
 | 142 | `B1_N24_alph26_60k_s27` | R4-B1 | N=24 alphabet 26: gated 1,2,4,8,16,24 @0.9 + replay 0.5 (60k) | 671365 | 27 | 60000 | 0.974 | [0.962, 0.982] | 0.127 | 1.000 |  | 2507 | ok |
+| 143 | `A4gpu_detembed_3000_s7_a` | R4-A4 | determinism confirm: GPU det-embed 3000 steps (repeat a) | 671365 | 7 | 3000 | 0.267 | [0.241, 0.295] | 1.454 | 1.000 |  | 47 | ok |
+| 144 | `A4gpu_detembed_3000_s7_b` | R4-A4 | determinism confirm: GPU det-embed 3000 steps (repeat b) | 671365 | 7 | 3000 | 0.267 | [0.241, 0.295] | 1.454 | 1.000 |  | 42 | ok |
