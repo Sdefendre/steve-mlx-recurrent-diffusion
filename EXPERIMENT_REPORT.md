@@ -340,3 +340,12 @@ Full write-up: [`binding/REPORT.md`](binding/REPORT.md). Pre-tuning diagnosis: [
 - **Sealed test (N=1,000 per seed, evaluated once after selection).** Curriculum + RoPE: **0.993 / 1.000 / 0.999**, mean **0.9973 ± 0.0038**. Baseline at the same 20k steps: 0.460 / 0.267 / 0.234. Original 60 s baseline: 0.2293 ± 0.0081.
 - **Recurrence.** A single loop already gives 0.997–1.000 val EM for the final model, so the recurrent core's depth is not what solves this 1-hop task. Separating depth needs a multi-hop task.
 
+## 12. Scale-up, Length Generalization and Compute Efficiency (`binding/SCALE_REPORT.md`)
+
+Full write-up: [`binding/SCALE_REPORT.md`](binding/SCALE_REPORT.md). Per-seed tables: [`binding/results/SCALE_EFFICIENCY_TABLES.md`](binding/results/SCALE_EFFICIENCY_TABLES.md).
+
+- **Generalized task ([`binding/tasks.py`](binding/tasks.py)).** N-pair prompts are 4N+4 bytes, with an explicit alphabet rule: `a–h`/`1–8` for N ≤ 8, and `a–p`/`0–9A–F` for N = 16. The in-prompt baseline is 1/N. New disjoint val/sealed splits exist for each N.
+- **Zero-shot (sealed), 4-pair model.** N=6: 0.207 / 0.641 / 0.595 (baseline 0.167). N=8: 0.160 / 0.482 / 0.471 (0.125). N=16 with an unseen alphabet: 0.061 / 0.102 / 0.123 (0.0625). Partial, seed-dependent length transfer; the vocabulary shift alone breaks it.
+- **Trained, accuracy-gated curriculum (sealed).** 8 pairs: **1.000 / 1.000 / 1.000**. 16 pairs: **1.000 / 1.000 / 0.867** (2/3 seeds ≥ 0.90 at 60k steps). The fixed-schedule pilot and mixed-length training failed at 8 pairs, and warm start worked on 2/3 seeds.
+- **Compute.** The smallest budget with 3/3 plateau escape (val EM ≥ 0.9) is **20k steps** (~276 s). 8k–16k steps escape on 9/15 runs; ≤ 3k never escapes.
+

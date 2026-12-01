@@ -1,0 +1,6 @@
+--run-id G08k_s7 --group E --factor "budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 8000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 7
+--run-id G08k_s17 --group E --factor "budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 8000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 17
+--run-id G08k_s27 --group E --factor "budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 8000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 27
+--run-id G12k_s7 --group E --factor "budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 12000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 7
+--run-id G12k_s17 --group E --factor "budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 12000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 17
+--run-id G12k_s27 --group E --factor "budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 12000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 27

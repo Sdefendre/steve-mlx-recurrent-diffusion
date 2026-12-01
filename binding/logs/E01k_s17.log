@@ -1,0 +1,3 @@
+{"step": 500, "train_loss_ema": 0.78852, "val_em": 0.245, "val_value_nll": 1.56325, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.245}, "t": 7.4}
+{"step": 1000, "train_loss_ema": 0.75097, "val_em": 0.252, "val_value_nll": 1.48122, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.252}, "t": 16.1}
+RESULT {"run_id": "E01k_s17", "status": "ok", "num_params": 671365, "val_em": 0.252, "val_value_nll": 1.481222, "val_in_prompt": 1.0, "train_seconds": 15.7, "sealed": null}

@@ -1,0 +1,16 @@
+# Compute-efficiency: 16k budget (added post-hoc, see PREREG)
+--run-id E16k_s7 --group E --factor "budget 16k (prop. curriculum) [added post-hoc]" --steps 16000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E16k_s17 --group E --factor "budget 16k (prop. curriculum) [added post-hoc]" --steps 16000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E16k_s27 --group E --factor "budget 16k (prop. curriculum) [added post-hoc]" --steps 16000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
+# 8 pairs, warm start: R1 4-pair model (same seed) -> train directly on 8 pairs, 10k steps
+--run-id N8_warm_s7 --group N8 --factor "8 pairs: warm start from R1_s7 (20k steps @4 pairs), then 8 pairs" --steps 10000 --eval-every 1000 --curriculum 8 --pos rope --eval-ns 4,6,8 --target-n 8 --init-from binding/checkpoints/R1_curric+rope_s7 --seed 7
+--run-id N8_warm_s17 --group N8 --factor "8 pairs: warm start from R1_s17 (20k steps @4 pairs), then 8 pairs" --steps 10000 --eval-every 1000 --curriculum 8 --pos rope --eval-ns 4,6,8 --target-n 8 --init-from binding/checkpoints/R1_curric+rope_s17 --seed 17
+--run-id N8_warm_s27 --group N8 --factor "8 pairs: warm start from R1_s27 (20k steps @4 pairs), then 8 pairs" --steps 10000 --eval-every 1000 --curriculum 8 --pos rope --eval-ns 4,6,8 --target-n 8 --init-from binding/checkpoints/R1_curric+rope_s27 --seed 27
+# 8 pairs from scratch, accuracy-gated curriculum 1->2->4->8 (probe EM >= 0.9 on fresh train-distribution rows)
+--run-id N8_gated_40k_s7 --group N8 --factor "8 pairs from scratch: gated curriculum 1,2,4,8 @0.9" --steps 40000 --eval-every 2000 --curriculum 1,2,4,8 --gate 0.9 --pos rope --eval-ns 4,6,8 --target-n 8 --seed 7
+--run-id N8_gated_40k_s17 --group N8 --factor "8 pairs from scratch: gated curriculum 1,2,4,8 @0.9" --steps 40000 --eval-every 2000 --curriculum 1,2,4,8 --gate 0.9 --pos rope --eval-ns 4,6,8 --target-n 8 --seed 17
+--run-id N8_gated_40k_s27 --group N8 --factor "8 pairs from scratch: gated curriculum 1,2,4,8 @0.9" --steps 40000 --eval-every 2000 --curriculum 1,2,4,8 --gate 0.9 --pos rope --eval-ns 4,6,8 --target-n 8 --seed 27
+# 8 pairs from scratch, mixed-length training (N ~ U{1..8} per row)
+--run-id N8_mix_40k_s7 --group N8 --factor "8 pairs from scratch: mixed-length rows N~U{1..8}" --steps 40000 --eval-every 2000 --mix-ns 1,2,3,4,5,6,7,8 --pos rope --eval-ns 4,6,8 --target-n 8 --seed 7
+--run-id N8_mix_40k_s17 --group N8 --factor "8 pairs from scratch: mixed-length rows N~U{1..8}" --steps 40000 --eval-every 2000 --mix-ns 1,2,3,4,5,6,7,8 --pos rope --eval-ns 4,6,8 --target-n 8 --seed 17
+--run-id N8_mix_40k_s27 --group N8 --factor "8 pairs from scratch: mixed-length rows N~U{1..8}" --steps 40000 --eval-every 2000 --mix-ns 1,2,3,4,5,6,7,8 --pos rope --eval-ns 4,6,8 --target-n 8 --seed 27

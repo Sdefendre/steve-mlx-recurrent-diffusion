@@ -36,3 +36,46 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 30 | `C1_curric3stage+rope_s27` | C | combo: 3-stage curriculum + RoPE | 671365 | 27 | 20000 | 0.998 | [0.993, 0.999] | 0.006 | 1.000 |  | 273 | ok |
 | 31 | `P2_rope_s17` | B2 | RoPE instead of learned abs positions | 671365 | 17 | 20000 | 0.231 | [0.206, 0.258] | 1.547 | 1.000 |  | 327 | ok |
 | 32 | `P2_rope_s27` | B2 | RoPE instead of learned abs positions | 671365 | 27 | 20000 | 0.238 | [0.213, 0.265] | 1.414 | 1.000 |  | 297 | ok |
+| 33 | `smoke_n8_rope` | smoke | smoke: 8-pair path | 671365 | 7 | 300 | 0.113 | [0.095, 0.134] | 2.113 | 1.000 |  | 6 | ok |
+| 34 | `smoke_n16_rope` | smoke | smoke: 16-pair path | 671365 | 7 | 300 | 0.060 | [0.047, 0.076] | 2.807 | 1.000 |  | 9 | ok |
+| 35 | `E01k_s7` | E | budget 1k (prop. curriculum) | 671365 | 7 | 1000 | 0.244 | [0.218, 0.272] | 1.580 | 1.000 |  | 20 | ok |
+| 36 | `E01k_s17` | E | budget 1k (prop. curriculum) | 671365 | 17 | 1000 | 0.252 | [0.226, 0.280] | 1.481 | 1.000 |  | 16 | ok |
+| 37 | `E01k_s27` | E | budget 1k (prop. curriculum) | 671365 | 27 | 1000 | 0.264 | [0.238, 0.292] | 1.549 | 1.000 |  | 17 | ok |
+| 38 | `E02k_s7` | E | budget 2k (prop. curriculum) | 671365 | 7 | 2000 | 0.259 | [0.233, 0.287] | 1.470 | 1.000 |  | 29 | ok |
+| 39 | `E02k_s17` | E | budget 2k (prop. curriculum) | 671365 | 17 | 2000 | 0.259 | [0.233, 0.287] | 1.463 | 1.000 |  | 28 | ok |
+| 40 | `E02k_s27` | E | budget 2k (prop. curriculum) | 671365 | 27 | 2000 | 0.263 | [0.237, 0.291] | 1.436 | 1.000 |  | 28 | ok |
+| 41 | `E03k_s7` | E | budget 3k (prop. curriculum) | 671365 | 7 | 3000 | 0.241 | [0.216, 0.268] | 1.424 | 1.000 |  | 43 | ok |
+| 42 | `E03k_s17` | E | budget 3k (prop. curriculum) | 671365 | 17 | 3000 | 0.241 | [0.216, 0.268] | 1.450 | 1.000 |  | 42 | ok |
+| 43 | `E03k_s27` | E | budget 3k (prop. curriculum) | 671365 | 27 | 3000 | 0.252 | [0.226, 0.280] | 1.461 | 1.000 |  | 42 | ok |
+| 44 | `E05k_s7` | E | budget 5k (prop. curriculum) | 671365 | 7 | 5000 | 0.837 | [0.813, 0.859] | 0.335 | 1.000 |  | 70 | ok |
+| 45 | `E05k_s17` | E | budget 5k (prop. curriculum) | 671365 | 17 | 5000 | 0.265 | [0.239, 0.293] | 1.415 | 1.000 |  | 76 | ok |
+| 46 | `E05k_s27` | E | budget 5k (prop. curriculum) | 671365 | 27 | 5000 | 0.251 | [0.225, 0.279] | 1.417 | 1.000 |  | 71 | ok |
+| 47 | `E08k_s7` | E | budget 8k (prop. curriculum) | 671365 | 7 | 8000 | 0.245 | [0.219, 0.273] | 1.407 | 1.000 |  | 113 | ok |
+| 48 | `E08k_s17` | E | budget 8k (prop. curriculum) | 671365 | 17 | 8000 | 1.000 | [0.996, 1.000] | 0.001 | 1.000 |  | 148 | ok |
+| 49 | `E08k_s27` | E | budget 8k (prop. curriculum) | 671365 | 27 | 8000 | 0.249 | [0.223, 0.277] | 1.420 | 1.000 |  | 121 | ok |
+| 50 | `E12k_s7` | E | budget 12k (prop. curriculum) | 671365 | 7 | 12000 | 0.898 | [0.878, 0.915] | 0.215 | 1.000 |  | 208 | ok |
+| 51 | `E12k_s17` | E | budget 12k (prop. curriculum) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 188 | ok |
+| 52 | `E12k_s27` | E | budget 12k (prop. curriculum) | 671365 | 27 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 179 | ok |
+| 53 | `N8_curric+rope_40k_s7` | N8 | 8 pairs: R1 recipe, curriculum 1->2->4->8 (1k/5k/10k) | 671365 | 7 | 40000 | 0.119 | [0.100, 0.141] | 2.080 | 1.000 |  | 848 | ok |
+| 54 | `smoke_gate_init` | smoke | smoke: gated curriculum + warm start | 671365 | 7 | 300 | 0.234 | [0.209, 0.261] | 1.821 | 0.980 |  | 4 | ok |
+| 55 | `E16k_s7` | E | budget 16k (prop. curriculum) [added post-hoc] | 671365 | 7 | 16000 | 0.873 | [0.851, 0.892] | 0.208 | 1.000 |  | 224 | ok |
+| 56 | `E16k_s17` | E | budget 16k (prop. curriculum) [added post-hoc] | 671365 | 17 | 16000 | 0.951 | [0.936, 0.963] | 0.141 | 1.000 |  | 224 | ok |
+| 57 | `E16k_s27` | E | budget 16k (prop. curriculum) [added post-hoc] | 671365 | 27 | 16000 | 0.997 | [0.991, 0.999] | 0.007 | 1.000 |  | 224 | ok |
+| 58 | `N8_warm_s7` | N8 | 8 pairs: warm start from R1_s7 (20k steps @4 pairs), then 8 pairs | 671365 | 7 | 10000 | 0.291 | [0.264, 0.320] | 1.793 | 1.000 |  | 238 | ok |
+| 59 | `N8_warm_s17` | N8 | 8 pairs: warm start from R1_s17 (20k steps @4 pairs), then 8 pairs | 671365 | 17 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 239 | ok |
+| 60 | `N8_warm_s27` | N8 | 8 pairs: warm start from R1_s27 (20k steps @4 pairs), then 8 pairs | 671365 | 27 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 238 | ok |
+| 61 | `N8_gated_40k_s7` | N8 | 8 pairs from scratch: gated curriculum 1,2,4,8 @0.9 | 671365 | 7 | 40000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 890 | ok |
+| 62 | `N8_gated_40k_s17` | N8 | 8 pairs from scratch: gated curriculum 1,2,4,8 @0.9 | 671365 | 17 | 40000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 860 | ok |
+| 63 | `N8_gated_40k_s27` | N8 | 8 pairs from scratch: gated curriculum 1,2,4,8 @0.9 | 671365 | 27 | 40000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 838 | ok |
+| 64 | `N8_mix_40k_s7` | N8 | 8 pairs from scratch: mixed-length rows N~U{1..8} | 671365 | 7 | 40000 | 0.112 | [0.094, 0.133] | 2.086 | 1.000 |  | 944 | ok |
+| 65 | `N8_mix_40k_s17` | N8 | 8 pairs from scratch: mixed-length rows N~U{1..8} | 671365 | 17 | 40000 | 0.243 | [0.217, 0.271] | 1.795 | 1.000 |  | 933 | ok |
+| 66 | `N8_mix_40k_s27` | N8 | 8 pairs from scratch: mixed-length rows N~U{1..8} | 671365 | 27 | 40000 | 0.137 | [0.117, 0.160] | 2.081 | 1.000 |  | 926 | ok |
+| 67 | `N16_gated_60k_s7` | N16 | 16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9 | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2399 | ok |
+| 68 | `G08k_s7` | E | budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 7 | 8000 | 0.617 | [0.586, 0.647] | 0.785 | 1.000 |  | 105 | ok |
+| 69 | `G08k_s17` | E | budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 17 | 8000 | 1.000 | [0.996, 1.000] | 0.002 | 1.000 |  | 103 | ok |
+| 70 | `G08k_s27` | E | budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 27 | 8000 | 0.953 | [0.938, 0.964] | 0.132 | 1.000 |  | 104 | ok |
+| 71 | `G12k_s7` | E | budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 7 | 12000 | 0.983 | [0.973, 0.989] | 0.080 | 0.997 |  | 153 | ok |
+| 72 | `G12k_s17` | E | budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 17 | 12000 | 0.602 | [0.571, 0.632] | 0.660 | 1.000 |  | 146 | ok |
+| 73 | `G12k_s27` | E | budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 27 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 158 | ok |
+| 74 | `N16_gated_60k_s17` | N16 | 16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9 | 671365 | 17 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 1405 | ok |
+| 75 | `N16_gated_60k_s27` | N16 | 16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9 | 671365 | 27 | 60000 | 0.870 | [0.848, 0.889] | 0.223 | 1.000 |  | 1610 | ok |

@@ -1,0 +1,15 @@
+{"gate": {"step": 500, "from": 1, "to": 2, "probe_em": 1.0}}
+{"step": 1000, "train_loss_ema": 0.40101, "val_em": 0.242, "val_value_nll": 2.35282, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.242}, "t": 9.8}
+{"step": 2000, "train_loss_ema": 0.37657, "val_em": 0.239, "val_value_nll": 2.48339, "val_in_prompt": 0.998, "pairs": 2, "val_em_by_n": {"4": 0.239}, "t": 20.6}
+{"step": 3000, "train_loss_ema": 0.18818, "val_em": 0.314, "val_value_nll": 2.70648, "val_in_prompt": 0.998, "pairs": 2, "val_em_by_n": {"4": 0.314}, "t": 31.4}
+{"gate": {"step": 3750, "from": 2, "to": 4, "probe_em": 0.918}}
+{"step": 4000, "train_loss_ema": 0.76369, "val_em": 0.333, "val_value_nll": 1.49334, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.333}, "t": 43.1}
+{"step": 5000, "train_loss_ema": 0.1863, "val_em": 0.891, "val_value_nll": 0.30414, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.891}, "t": 57.8}
+{"step": 6000, "train_loss_ema": 0.00111, "val_em": 1.0, "val_value_nll": 0.00169, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 72.5}
+{"step": 7000, "train_loss_ema": 0.0003, "val_em": 1.0, "val_value_nll": 0.00056, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 87.2}
+{"step": 8000, "train_loss_ema": 0.00016, "val_em": 1.0, "val_value_nll": 0.00031, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 101.9}
+{"step": 9000, "train_loss_ema": 0.0001, "val_em": 1.0, "val_value_nll": 0.00019, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 116.6}
+{"step": 10000, "train_loss_ema": 6e-05, "val_em": 1.0, "val_value_nll": 0.00012, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 131.3}
+{"step": 11000, "train_loss_ema": 4e-05, "val_em": 1.0, "val_value_nll": 7e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 146.1}
+{"step": 12000, "train_loss_ema": 2e-05, "val_em": 1.0, "val_value_nll": 5e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 160.8}
+RESULT {"run_id": "G12k_s27", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 4.6e-05, "val_in_prompt": 1.0, "train_seconds": 158.3, "sealed": null}

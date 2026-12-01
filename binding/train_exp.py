@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import EOS, MASK, PAD, SEP, encode, fast_eval, prepare  # noqa: E402
 import train as baseline_train  # autoresearch/train.py  # noqa: E402
 import models  # noqa: E402
+import tasks  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "results" / "runs.jsonl"
@@ -42,23 +43,21 @@ KEYS, VALS = "abcdefgh", "12345678"
 
 
 # ---------------------------------------------------------------- data
-def make_row(rng: random.Random, n_pairs: int) -> dict:
-    letters = rng.sample(list(KEYS), n_pairs)
-    values = rng.sample(list(VALS), n_pairs)
-    key = rng.choice(letters)
-    facts = " ".join(k + "=" + v for k, v in zip(letters, values))
-    return {"prompt": facts + "; " + key + "=?", "answer": values[letters.index(key)]}
+def make_row(rng: random.Random, n_pairs: int, alphabet: str = "8") -> dict:
+    return tasks.make_row(rng, n_pairs, alphabet)  # identical draws to the original for alphabet "8"
 
 
 def parse_curriculum(spec: str | None, steps: int):
-    """'1:500,2:1500,4' -> pair count by step. Last stage has no end."""
+    """'1:500,2:1500,4' -> pair count by step. Last stage has no end.
+    Fractional ends ('1:0.05,2:0.25,4') are fractions of the step budget."""
     if not spec:
         return lambda step: 4
     stages = []
     for part in spec.split(","):
         if ":" in part:
             n, end = part.split(":")
-            stages.append((int(n), int(end)))
+            end = int(round(float(end) * steps)) if "." in end else int(end)
+            stages.append((int(n), end))
         else:
             stages.append((int(part), steps + 1))
 
@@ -110,7 +109,7 @@ def make_batch(rows, rng, loss_mode: str, offset_rng=None, max_offset: int = 0):
 
 # ---------------------------------------------------------------- main
 def build_model(args):
-    cfg = baseline_train.Config(width=args.width, heads=args.heads, loops=args.loops, max_length=64)
+    cfg = baseline_train.Config(width=args.width, heads=args.heads, loops=args.loops, max_length=args.max_length)
     model = models.build(args.pos, cfg)
     mx.eval(model.parameters())
     return cfg, model
@@ -131,18 +130,30 @@ def run(args):
     rng = random.Random(args.seed)
     mx.random.seed(args.seed)
     cfg, model = build_model(args)
+    if args.init_from:
+        # warm start (same variant/config); the init checkpoint's own steps are NOT counted in --steps
+        model.load_weights(str(Path(args.init_from) / "weights.safetensors"))
+        mx.eval(model.parameters())
     nparams = sum(v.size for _, v in tree_flatten(model.parameters()))
     assert nparams < prepare.MAX_PARAMS, nparams
 
     train_rows = splits["train"]
-    forbidden = None
+    # never train on ANY eval prompt (frozen 4-pair val/sealed/archival + every binding N-split)
+    forbidden = tasks.forbidden_prompts(tasks.EVAL_NS)
     if args.fresh:
-        # never train on val / sealed / archival prompts
-        forbidden = {r["prompt"] for r in splits["val"]} | {r["prompt"] for r in splits["sealed_test"]}
-        from data import synthetic
-        forbidden |= {r["prompt"] for r in synthetic(20000, 7)} | {r["prompt"] for r in synthetic(250, 92831)} | {r["prompt"] for r in synthetic(600, 20261130)}
         data_rng = random.Random(args.seed + 1_000_003)
+    eval_ns = [int(n) for n in args.eval_ns.split(",")]
+    target_n = args.target_n or max(eval_ns)
+    val_sets = {n: list(tasks.split("val", n, args.alphabet)) for n in eval_ns}
     pairs_at = parse_curriculum(args.curriculum, args.steps)
+    gate = None
+    mix_ns = [int(x) for x in args.mix_ns.split(",")] if args.mix_ns else None
+    if args.gate:
+        # accuracy-gated curriculum: --curriculum is a plain stage list "1,2,4,8"; advance to the next stage
+        # once EM on a fresh TRAIN-distribution probe (256 generated rows at the current N, never val) >= gate.
+        gate = {"stages": [int(x) for x in args.curriculum.split(",")], "i": 0, "since": 0, "transitions": []}
+        pairs_at = lambda step: gate["stages"][gate["i"]]  # noqa: E731
+        probe_rng = random.Random(args.seed + 3_000_017)
     offset_rng = random.Random(args.seed + 2_000_003)
 
     optimizer = optim.AdamW(learning_rate=args.lr, weight_decay=args.wd, bias_correction=args.bias_correction)
@@ -152,16 +163,25 @@ def run(args):
     smooth = 0.0
     model.train()
     t_train = time.time()
+    eval_seconds = 0.0
     for step in range(args.steps):
         n_pairs = pairs_at(step)
-        if n_pairs == 4 and not args.fresh:
+        if mix_ns:
+            # mixed-length training: every row draws its own pair count uniformly from --mix-ns
+            src = data_rng if args.fresh else rng
+            batch_rows = []
+            while len(batch_rows) < args.batch:
+                r = make_row(src, src.choice(mix_ns), args.alphabet)
+                if r["prompt"] not in forbidden:
+                    batch_rows.append(r)
+        elif n_pairs == 4 and args.alphabet == "8" and not args.fresh:
             batch_rows = rng.choices(train_rows, k=args.batch)
         else:
             src = data_rng if args.fresh else rng
             batch_rows = []
             while len(batch_rows) < args.batch:
-                r = make_row(src, n_pairs)
-                if forbidden is not None and n_pairs == 4 and r["prompt"] in forbidden:
+                r = make_row(src, n_pairs, args.alphabet)
+                if r["prompt"] in forbidden:
                     continue
                 batch_rows.append(r)
         x, y, m = make_batch(batch_rows, rng, args.loss, offset_rng, args.pos_offset)
@@ -175,16 +195,39 @@ def run(args):
         if not math.isfinite(lf) or lf > 100:
             raise RuntimeError(f"divergent loss {lf} at step {step}")
         smooth = 0.98 * smooth + 0.02 * lf
+        if gate is not None and gate["i"] < len(gate["stages"]) - 1:
+            gate["since"] += 1
+            if gate["since"] >= args.gate_min_steps and (step + 1) % args.gate_every == 0:
+                t_ev = time.time()
+                probe = []
+                while len(probe) < 256:
+                    r = make_row(probe_rng, n_pairs, args.alphabet)
+                    if r["prompt"] not in forbidden:
+                        probe.append(r)
+                model.eval()
+                pem = fast_eval(model, probe)["em"]
+                model.train()
+                eval_seconds += time.time() - t_ev
+                if pem >= args.gate:
+                    gate["transitions"].append({"step": step + 1, "from": n_pairs, "to": gate["stages"][gate["i"] + 1], "probe_em": round(pem, 3)})
+                    print(json.dumps({"gate": gate["transitions"][-1]}), flush=True)
+                    gate["i"] += 1
+                    gate["since"] = 0
         if (step + 1) % args.eval_every == 0 or step + 1 == args.steps:
+            t_ev = time.time()
             model.eval()
-            fe = fast_eval(model, val)
+            fes = {n: fast_eval(model, rows) for n, rows in val_sets.items()}
             model.train()
+            eval_seconds += time.time() - t_ev
+            fe = fes[target_n]
             curve.append({"step": step + 1, "train_loss_ema": round(smooth / (1 - 0.98 ** (step + 1)), 5),
                           "val_em": round(fe["em"], 4), "val_value_nll": round(fe["value_nll"], 5),
                           "val_in_prompt": round(fe["in_prompt"], 4), "pairs": n_pairs,
+                          "val_em_by_n": {str(n): round(v["em"], 4) for n, v in fes.items()},
                           "t": round(time.time() - t_train, 1)})
             print(json.dumps(curve[-1]), flush=True)
-    train_seconds = time.time() - t_train
+    loop_seconds = time.time() - t_train
+    train_seconds = loop_seconds - eval_seconds  # pure training time (periodic val evals excluded)
     model.eval()
     ckpt = HERE / "checkpoints" / args.run_id
     ckpt.mkdir(parents=True, exist_ok=True)
@@ -192,8 +235,25 @@ def run(args):
     (ckpt / "config.json").write_text(json.dumps(asdict(cfg), indent=2))
     (ckpt / "binding_meta.json").write_text(json.dumps({"pos": args.pos, "args": vars(args)}, indent=2))
 
-    # Official frozen harness on VAL (fixed-depth decoding is the headline EM).
-    vm = prepare.evaluate_candidate(model, val, "val", eval_depths=False)
+    # Per-N val (batched decoder, verified identical to prepare.generate_answer).
+    val_by_n = {}
+    for n, rows in val_sets.items():
+        fe = fast_eval(model, rows)
+        k = int(round(fe["em"] * len(rows)))
+        val_by_n[str(n)] = {"em": round(fe["em"], 4), "ci95": prepare._wilson_ci(k, len(rows)), "n": len(rows),
+                            "value_nll": round(fe["value_nll"], 5), "in_prompt": round(fe["in_prompt"], 4),
+                            **{f"baseline_{b}": round(v, 4) for b, v in tasks.baselines(n, args.alphabet).items()}}
+    if target_n == 4 and args.alphabet == "8":
+        # Official frozen harness on VAL (fixed-depth decoding is the headline EM).
+        vm = prepare.evaluate_candidate(model, val, "val", eval_depths=False)
+        head = {"val_em": vm["fixed"]["exact_match"], "val_em_ci95": vm["fixed"]["wilson_ci_95"],
+                "val_value_nll": vm["val_value_nll"], "val_in_prompt": vm["fixed"]["in_prompt_value_rate"],
+                "val_eos_acc": vm["val_eos_acc"], "val_adaptive_em": vm["adaptive_t0.8"]["exact_match"],
+                "val_harness": "prepare.evaluate_candidate"}
+    else:
+        t = val_by_n[str(target_n)]
+        head = {"val_em": t["em"], "val_em_ci95": t["ci95"], "val_value_nll": t["value_nll"],
+                "val_in_prompt": t["in_prompt"], "val_harness": f"binding fast_eval, N={target_n}, alphabet {args.alphabet}"}
     sealed = None
     if args.eval_sealed_test:
         sealed = prepare.evaluate_candidate(model, splits["sealed_test"], "sealed_test", eval_depths=False)
@@ -201,13 +261,14 @@ def run(args):
         "status": "ok",
         "num_params": nparams,
         "train_seconds": round(train_seconds, 1),
+        "loop_seconds_incl_periodic_eval": round(loop_seconds, 1),
         "wall_seconds": round(time.time() - t_start, 1),
-        "val_em": vm["fixed"]["exact_match"],
-        "val_em_ci95": vm["fixed"]["wilson_ci_95"],
-        "val_value_nll": vm["val_value_nll"],
-        "val_in_prompt": vm["fixed"]["in_prompt_value_rate"],
-        "val_eos_acc": vm["val_eos_acc"],
-        "val_adaptive_em": vm["adaptive_t0.8"]["exact_match"],
+        "target_n": target_n,
+        "gate_transitions": None if gate is None else gate["transitions"],
+        "final_stage_pairs": pairs_at(args.steps - 1),
+        "alphabet": args.alphabet,
+        **head,
+        "val_by_n": val_by_n,
         "sealed": None if sealed is None else {
             "em": sealed["fixed"]["exact_match"], "correct": sealed["fixed"]["correct"],
             "n": sealed["n"], "ci95": sealed["fixed"]["wilson_ci_95"],
@@ -243,6 +304,15 @@ def main():
     ap.add_argument("--heads", type=int, default=4)
     ap.add_argument("--pos", choices=["abs", "rope"], default="abs")
     ap.add_argument("--pos-offset", type=int, default=0, help="train-time random left PAD shift (abs positions)")
+    ap.add_argument("--alphabet", choices=["8", "16"], default="8", help="key/value alphabet (binding/tasks.py)")
+    ap.add_argument("--max-length", type=int, default=64, help="config max_length (params only matter for --pos abs)")
+    ap.add_argument("--eval-ns", default="4", help="comma list of pair counts evaluated on val during training")
+    ap.add_argument("--target-n", type=int, default=0, help="pair count used as the headline val metric (default: max eval-n)")
+    ap.add_argument("--gate", type=float, default=0.0, help="accuracy-gated curriculum threshold (0 = fixed schedule)")
+    ap.add_argument("--gate-every", type=int, default=250)
+    ap.add_argument("--gate-min-steps", type=int, default=500)
+    ap.add_argument("--mix-ns", default=None, help="mixed-length training: comma list of pair counts sampled per row (overrides --curriculum)")
+    ap.add_argument("--init-from", default=None, help="warm-start checkpoint dir")
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--eval-sealed-test", action="store_true")
     args = ap.parse_args()

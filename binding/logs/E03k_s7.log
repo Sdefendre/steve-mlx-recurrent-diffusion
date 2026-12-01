@@ -1,0 +1,7 @@
+{"step": 500, "train_loss_ema": 0.45586, "val_em": 0.237, "val_value_nll": 2.45774, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.237}, "t": 5.5}
+{"step": 1000, "train_loss_ema": 0.80336, "val_em": 0.242, "val_value_nll": 1.5555, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.242}, "t": 12.5}
+{"step": 1500, "train_loss_ema": 0.74708, "val_em": 0.26, "val_value_nll": 1.47543, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.26}, "t": 20.4}
+{"step": 2000, "train_loss_ema": 0.73311, "val_em": 0.244, "val_value_nll": 1.45655, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.244}, "t": 28.2}
+{"step": 2500, "train_loss_ema": 0.72668, "val_em": 0.234, "val_value_nll": 1.46462, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.234}, "t": 36.0}
+{"step": 3000, "train_loss_ema": 0.71288, "val_em": 0.241, "val_value_nll": 1.42403, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.241}, "t": 43.8}
+RESULT {"run_id": "E03k_s7", "status": "ok", "num_params": 671365, "val_em": 0.241, "val_value_nll": 1.424031, "val_in_prompt": 1.0, "train_seconds": 42.7, "sealed": null}
