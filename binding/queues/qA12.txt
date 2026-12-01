@@ -1,0 +1,19 @@
+# A1: warmup 500 + cosine to 0 (peak 5e-4); A2: replay 0.5
+--run-id A1_cos_s7_r1 --group A1 --factor "E12k + warmup500/cosine (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 7
+--run-id A1_cos_s7_r2 --group A1 --factor "E12k + warmup500/cosine (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 7
+--run-id A1_cos_s7_r3 --group A1 --factor "E12k + warmup500/cosine (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 7
+--run-id A1_cos_s17_r1 --group A1 --factor "E12k + warmup500/cosine (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 17
+--run-id A1_cos_s17_r2 --group A1 --factor "E12k + warmup500/cosine (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 17
+--run-id A1_cos_s17_r3 --group A1 --factor "E12k + warmup500/cosine (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 17
+--run-id A1_cos_s27_r1 --group A1 --factor "E12k + warmup500/cosine (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 27
+--run-id A1_cos_s27_r2 --group A1 --factor "E12k + warmup500/cosine (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 27
+--run-id A1_cos_s27_r3 --group A1 --factor "E12k + warmup500/cosine (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --warmup 500 --schedule cosine --seed 27
+--run-id A2_replay_s7_r1 --group A2 --factor "E12k + replay 0.5 (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7
+--run-id A2_replay_s7_r2 --group A2 --factor "E12k + replay 0.5 (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7
+--run-id A2_replay_s7_r3 --group A2 --factor "E12k + replay 0.5 (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7
+--run-id A2_replay_s17_r1 --group A2 --factor "E12k + replay 0.5 (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 17
+--run-id A2_replay_s17_r2 --group A2 --factor "E12k + replay 0.5 (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 17
+--run-id A2_replay_s17_r3 --group A2 --factor "E12k + replay 0.5 (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 17
+--run-id A2_replay_s27_r1 --group A2 --factor "E12k + replay 0.5 (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27
+--run-id A2_replay_s27_r2 --group A2 --factor "E12k + replay 0.5 (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27
+--run-id A2_replay_s27_r3 --group A2 --factor "E12k + replay 0.5 (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27
