@@ -29,9 +29,9 @@
 
 | family | N | seeds reaching 0.95 | median steps | median est. PFLOP | per-step FLOP ratio vs N=16 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| fixed curriculum 1->2->4 (R1, round 1) | 4 | 3/3 | 13000 | 0.095 | 0.31 |
-| prop. curriculum + replay 0.5 @12k (round 3, repeat 1) | 4 | 3/3 | 5000 | 0.039 | 0.31 |
-| gated 1,2,4,8 (round 2) | 8 | 3/3 | 10000 | 0.08 | 0.53 |
-| gated 1,2,4,8,16 (round 2) | 16 | 2/3 | 33000.0 | 0.42300000000000004 | 1.00 |
-| gated 1..16 + replay 0.5 (round 3) | 16 | 3/3 | 21000 | 0.334 | 1.00 |
-| gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1) | 24 | 3/3 | 18000 | 0.291 | 1.50 |
+| fixed curriculum 1->2->4 (R1, round 1) | 4 | 3/3 | 13,000 | 0.095 | 0.31 |
+| prop. curriculum + replay 0.5 @12k (round 3, repeat 1) | 4 | 3/3 | 5,000 | 0.039 | 0.31 |
+| gated 1,2,4,8 (round 2) | 8 | 3/3 | 10,000 | 0.080 | 0.53 |
+| gated 1,2,4,8,16 (round 2) | 16 | 2/3 | 33,000 | 0.423 | 1.00 |
+| gated 1..16 + replay 0.5 (round 3) | 16 | 3/3 | 21,000 | 0.334 | 1.00 |
+| gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1) | 24 | 3/3 | 18,000 | 0.291 | 1.50 |

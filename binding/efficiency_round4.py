@@ -145,8 +145,10 @@ def main():
         if not xs:
             continue
         hit = [x for x in xs if x["first_step_val_ge_0.95"] is not None]
-        out.append(f"| {label} | {n} | {len(hit)}/{len(xs)} | {med([x['first_step_val_ge_0.95'] for x in xs]) or '—'} | "
-                   f"{med([x['est_train_pflop_to_0.95'] for x in xs]) or '—'} | {3 * B * fwd_flops(seq_len(n)) / base:.2f} |")
+        ms = med([x['first_step_val_ge_0.95'] for x in xs])
+        mf = med([x['est_train_pflop_to_0.95'] for x in xs])
+        out.append(f"| {label} | {n} | {len(hit)}/{len(xs)} | {'—' if ms is None else f'{ms:,.0f}'} | "
+                   f"{'—' if mf is None else f'{mf:.3f}'} | {3 * B * fwd_flops(seq_len(n)) / base:.2f} |")
     (R / "EFFICIENCY_round4.md").write_text("\n".join(out) + "\n")
 
     # --- pure-python SVG: steps-to-0.95 and train seconds vs N, one marker per seed
