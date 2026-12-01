@@ -1,0 +1,1 @@
+--run-id Cpilot_N24_alph26_60k_s7_rerun --group C-pilot --factor "PILOT (seed 7, val only): N=24, alphabet 26 (a-z / A-Z), gated 1,2,4,8,16,24 @0.9 + replay 0.5, 60k" --steps 60000 --eval-every 3000 --curriculum 1,2,4,8,16,24 --gate 0.9 --replay 0.5 --pos rope --alphabet 26 --max-length 128 --eval-ns 4,8,16,24 --target-n 24 --seed 7

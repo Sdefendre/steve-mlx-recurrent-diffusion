@@ -1,0 +1,25 @@
+{"gate": {"step": 500, "from": 1, "to": 2, "probe_em": 1.0}}
+{"step": 3000, "train_loss_ema": 0.29837, "val_em": 0.054, "val_value_nll": 5.02771, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"2": 0.476, "4": 0.248, "6": 0.158, "8": 0.114, "12": 0.086, "16": 0.054}, "t": 33.9}
+{"gate": {"step": 6000, "from": 2, "to": 4, "probe_em": 0.906}}
+{"step": 6000, "train_loss_ema": 0.12009, "val_em": 0.061, "val_value_nll": 5.18926, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"2": 0.868, "4": 0.321, "6": 0.216, "8": 0.129, "12": 0.09, "16": 0.061}, "t": 69.0}
+{"step": 9000, "train_loss_ema": 0.38122, "val_em": 0.101, "val_value_nll": 4.55745, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 0.87, "4": 0.558, "6": 0.345, "8": 0.223, "12": 0.157, "16": 0.101}, "t": 116.8}
+{"step": 12000, "train_loss_ema": 0.18143, "val_em": 0.178, "val_value_nll": 4.33941, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 0.929, "4": 0.784, "6": 0.509, "8": 0.366, "12": 0.29, "16": 0.178}, "t": 164.7}
+{"step": 15000, "train_loss_ema": 0.1292, "val_em": 0.27, "val_value_nll": 4.23398, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 0.934, "4": 0.853, "6": 0.678, "8": 0.557, "12": 0.394, "16": 0.27}, "t": 212.9}
+{"gate": {"step": 16000, "from": 4, "to": 8, "probe_em": 0.902}}
+{"gate": {"step": 16750, "from": 8, "to": 16, "probe_em": 0.91}}
+{"step": 18000, "train_loss_ema": 0.15658, "val_em": 0.805, "val_value_nll": 0.44757, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 0.964, "4": 0.925, "6": 0.896, "8": 0.878, "12": 0.837, "16": 0.805}, "t": 305.8}
+{"step": 21000, "train_loss_ema": 0.1819, "val_em": 0.81, "val_value_nll": 0.39852, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 0.972, "4": 0.933, "6": 0.882, "8": 0.871, "12": 0.844, "16": 0.81}, "t": 445.6}
+{"step": 24000, "train_loss_ema": 0.00022, "val_em": 1.0, "val_value_nll": 0.00045, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 586.1}
+{"step": 27000, "train_loss_ema": 0.00041, "val_em": 0.999, "val_value_nll": 0.00148, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 0.999, "8": 1.0, "12": 0.999, "16": 0.999}, "t": 734.4}
+{"step": 30000, "train_loss_ema": 5e-05, "val_em": 1.0, "val_value_nll": 0.00012, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 869.2}
+{"step": 33000, "train_loss_ema": 1e-05, "val_em": 1.0, "val_value_nll": 3e-05, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 1002.2}
+{"step": 36000, "train_loss_ema": 0.0005, "val_em": 1.0, "val_value_nll": 0.00036, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 1136.5}
+{"step": 39000, "train_loss_ema": 0.05464, "val_em": 0.993, "val_value_nll": 0.02821, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 0.997, "4": 0.992, "6": 0.993, "8": 0.994, "12": 0.995, "16": 0.993}, "t": 1269.9}
+{"step": 42000, "train_loss_ema": 2e-05, "val_em": 1.0, "val_value_nll": 4e-05, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 1403.1}
+{"step": 45000, "train_loss_ema": 0.00011, "val_em": 1.0, "val_value_nll": 0.00025, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 1536.3}
+{"step": 48000, "train_loss_ema": 1e-05, "val_em": 1.0, "val_value_nll": 4e-05, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 1669.6}
+{"step": 51000, "train_loss_ema": 0.0, "val_em": 1.0, "val_value_nll": 1e-05, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 1802.7}
+{"step": 54000, "train_loss_ema": 0.00219, "val_em": 1.0, "val_value_nll": 0.00241, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 1935.9}
+{"step": 57000, "train_loss_ema": 1e-05, "val_em": 1.0, "val_value_nll": 4e-05, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 2070.0}
+{"step": 60000, "train_loss_ema": 0.0, "val_em": 1.0, "val_value_nll": 1e-05, "val_in_prompt": 1.0, "pairs": 16, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 2203.0}
+RESULT {"run_id": "Breplay_gated16_60k_s27", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 1e-05, "val_in_prompt": 1.0, "train_seconds": 2158.3, "sealed": null}

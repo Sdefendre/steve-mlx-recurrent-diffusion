@@ -1,0 +1,60 @@
+{
+  "split": "val",
+  "note": "off-grid N for the frozen B-replay final; not used for any decision",
+  "results": [
+    {
+      "seed": 7,
+      "n_pairs": 3,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 7,
+      "n_pairs": 5,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 7,
+      "n_pairs": 7,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 17,
+      "n_pairs": 3,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 17,
+      "n_pairs": 5,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 17,
+      "n_pairs": 7,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 27,
+      "n_pairs": 3,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 27,
+      "n_pairs": 5,
+      "alphabet": "16",
+      "em": 1.0
+    },
+    {
+      "seed": 27,
+      "n_pairs": 7,
+      "alphabet": "16",
+      "em": 1.0
+    }
+  ]
+}

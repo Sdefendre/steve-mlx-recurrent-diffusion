@@ -9,6 +9,7 @@ scored 0.2293 ± 0.0081. The in-prompt baseline is 25%. Neither ingredient works
 (3/3 seeds), and the curriculum alone was erratic (val EM 0.47–0.99).
 
 * Follow-up (8/16 pairs, zero-shot length generalization, minimum step budget): [`SCALE_REPORT.md`](SCALE_REPORT.md)
+* Round 3 (escape stochasticity, one model for all lengths, 16-pair robustness): [`ROUND3_REPORT.md`](ROUND3_REPORT.md)
 * Diagnosis written before any tuning: [`DIAGNOSIS.md`](DIAGNOSIS.md)
 * Every run, including smoke tests and failures: [`results/RESULTS_TABLE.md`](results/RESULTS_TABLE.md)
   (raw: [`results/runs.jsonl`](results/runs.jsonl), per-run logs with val curves: [`logs/`](logs/))

@@ -1,0 +1,3 @@
+--run-id A2_replay_s27_r1_rerun --group A2 --factor "E12k + replay 0.5 (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27
+--run-id A2_replay_s27_r2_rerun --group A2 --factor "E12k + replay 0.5 (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27
+--run-id A2_replay_s27_r3_rerun --group A2 --factor "E12k + replay 0.5 (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27

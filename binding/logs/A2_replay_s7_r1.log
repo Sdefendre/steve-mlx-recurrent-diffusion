@@ -1,0 +1,13 @@
+{"step": 1000, "train_loss_ema": 0.32872, "val_em": 0.245, "val_value_nll": 2.50001, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.245}, "t": 10.2}
+{"step": 2000, "train_loss_ema": 0.2595, "val_em": 0.275, "val_value_nll": 2.90925, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.275}, "t": 21.5}
+{"step": 3000, "train_loss_ema": 0.05508, "val_em": 0.27, "val_value_nll": 4.33132, "val_in_prompt": 0.936, "pairs": 2, "val_em_by_n": {"4": 0.27}, "t": 32.9}
+{"step": 4000, "train_loss_ema": 0.45517, "val_em": 0.524, "val_value_nll": 1.15532, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.524}, "t": 48.6}
+{"step": 5000, "train_loss_ema": 0.04753, "val_em": 0.966, "val_value_nll": 0.09142, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.966}, "t": 64.3}
+{"step": 6000, "train_loss_ema": 0.06111, "val_em": 0.953, "val_value_nll": 0.13584, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.953}, "t": 79.9}
+{"step": 7000, "train_loss_ema": 0.00055, "val_em": 1.0, "val_value_nll": 0.00074, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 95.4}
+{"step": 8000, "train_loss_ema": 0.00018, "val_em": 1.0, "val_value_nll": 0.00033, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 110.9}
+{"step": 9000, "train_loss_ema": 9e-05, "val_em": 1.0, "val_value_nll": 0.00017, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 126.5}
+{"step": 10000, "train_loss_ema": 5e-05, "val_em": 1.0, "val_value_nll": 0.0001, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 142.1}
+{"step": 11000, "train_loss_ema": 3e-05, "val_em": 1.0, "val_value_nll": 6e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 157.7}
+{"step": 12000, "train_loss_ema": 2e-05, "val_em": 1.0, "val_value_nll": 4e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 173.3}
+RESULT {"run_id": "A2_replay_s7_r1", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 3.9e-05, "val_in_prompt": 1.0, "train_seconds": 170.9, "sealed": null}

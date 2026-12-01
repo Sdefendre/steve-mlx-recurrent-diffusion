@@ -1,0 +1,13 @@
+{"step": 1000, "train_loss_ema": 0.33949, "val_em": 0.252, "val_value_nll": 2.34575, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.252}, "t": 10.7}
+{"step": 2000, "train_loss_ema": 0.10867, "val_em": 0.295, "val_value_nll": 2.86067, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.295}, "t": 22.4}
+{"step": 3000, "train_loss_ema": 0.00099, "val_em": 0.38, "val_value_nll": 2.9893, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.38}, "t": 34.2}
+{"step": 4000, "train_loss_ema": 0.01255, "val_em": 0.982, "val_value_nll": 0.05159, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.982}, "t": 50.1}
+{"step": 5000, "train_loss_ema": 0.00108, "val_em": 1.0, "val_value_nll": 0.00113, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 66.8}
+{"step": 6000, "train_loss_ema": 0.00019, "val_em": 1.0, "val_value_nll": 0.00038, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 83.9}
+{"step": 7000, "train_loss_ema": 9e-05, "val_em": 1.0, "val_value_nll": 0.00021, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 101.1}
+{"step": 8000, "train_loss_ema": 6e-05, "val_em": 1.0, "val_value_nll": 0.00013, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 116.3}
+{"step": 9000, "train_loss_ema": 4e-05, "val_em": 1.0, "val_value_nll": 8e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 131.5}
+{"step": 10000, "train_loss_ema": 2e-05, "val_em": 1.0, "val_value_nll": 5e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 146.8}
+{"step": 11000, "train_loss_ema": 1e-05, "val_em": 1.0, "val_value_nll": 3e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 162.1}
+{"step": 12000, "train_loss_ema": 1e-05, "val_em": 1.0, "val_value_nll": 2e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 177.3}
+RESULT {"run_id": "A2_replay_s17_r1", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 2e-05, "val_in_prompt": 1.0, "train_seconds": 174.9, "sealed": null}

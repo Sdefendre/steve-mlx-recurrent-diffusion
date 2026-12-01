@@ -79,3 +79,48 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 73 | `G12k_s27` | E | budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 27 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 158 | ok |
 | 74 | `N16_gated_60k_s17` | N16 | 16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9 | 671365 | 17 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 1405 | ok |
 | 75 | `N16_gated_60k_s27` | N16 | 16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9 | 671365 | 27 | 60000 | 0.870 | [0.848, 0.889] | 0.223 | 1.000 |  | 1610 | ok |
+| 76 | `D_gpu_300_s7_a` | D | determinism probe: 300 steps on gpu (repeat a) | 671365 | 7 | 300 | 0.253 | [0.227, 0.281] | 1.735 | 0.977 |  | 4 | ok |
+| 77 | `D_gpu_300_s7_b` | D | determinism probe: 300 steps on gpu (repeat b) | 671365 | 7 | 300 | 0.247 | [0.221, 0.275] | 1.748 | 0.994 |  | 4 | ok |
+| 78 | `D_cpu_300_s7_a` | D | determinism probe: 300 steps on cpu (repeat a) | 671365 | 7 | 300 | 0.236 | [0.211, 0.263] | 1.830 | 0.970 |  | 11 | ok |
+| 79 | `D_cpu_300_s7_b` | D | determinism probe: 300 steps on cpu (repeat b) | 671365 | 7 | 300 | 0.236 | [0.211, 0.263] | 1.830 | 0.970 |  | 12 | ok |
+| 80 | `A0_E12k_s7_r1` | A0 | E12k repeat 1 (GPU) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 81 | `A0_E12k_s7_r2` | A0 | E12k repeat 2 (GPU) | 671365 | 7 | 12000 | 0.413 | [0.383, 0.444] | 1.229 | 1.000 |  | 169 | ok |
+| 82 | `A0_E12k_s7_r3` | A0 | E12k repeat 3 (GPU) | 671365 | 7 | 12000 | 0.261 | [0.235, 0.289] | 1.401 | 1.000 |  | 167 | ok |
+| 83 | `A0_E12k_s17_r1` | A0 | E12k repeat 1 (GPU) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 84 | `A0_E12k_s17_r2` | A0 | E12k repeat 2 (GPU) | 671365 | 17 | 12000 | 0.998 | [0.993, 0.999] | 0.006 | 1.000 |  | 168 | ok |
+| 85 | `A0_E12k_s17_r3` | A0 | E12k repeat 3 (GPU) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 168 | ok |
+| 86 | `A0_E12k_s27_r1` | A0 | E12k repeat 1 (GPU) | 671365 | 27 | 12000 | 0.244 | [0.218, 0.272] | 1.409 | 1.000 |  | 168 | ok |
+| 87 | `A0_E12k_s27_r2` | A0 | E12k repeat 2 (GPU) | 671365 | 27 | 12000 | 0.264 | [0.238, 0.292] | 1.403 | 1.000 |  | 168 | ok |
+| 88 | `A0_E12k_s27_r3` | A0 | E12k repeat 3 (GPU) | 671365 | 27 | 12000 | 0.262 | [0.236, 0.290] | 1.420 | 0.993 |  | 169 | ok |
+| 89 | `A0cpu_E12k_s7_a` | A0 | E12k on CPU (determinism, repeat a) | 671365 | 7 | 12000 | 0.999 | [0.994, 1.000] | 0.004 | 1.000 |  | 444 | ok |
+| 90 | `A0cpu_E12k_s7_b` | A0 | E12k on CPU (determinism, repeat b) | 671365 | 7 | 12000 | 0.999 | [0.994, 1.000] | 0.004 | 1.000 |  | 439 | ok |
+| 91 | `A1_cos_s7_r1` | A1 | E12k + warmup500/cosine (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 92 | `A1_cos_s7_r2` | A1 | E12k + warmup500/cosine (repeat 2) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 93 | `A1_cos_s7_r3` | A1 | E12k + warmup500/cosine (repeat 3) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 168 | ok |
+| 94 | `A1_cos_s17_r1` | A1 | E12k + warmup500/cosine (repeat 1) | 671365 | 17 | 12000 | 0.240 | [0.215, 0.267] | 1.394 | 1.000 |  | 170 | ok |
+| 95 | `A1_cos_s17_r2` | A1 | E12k + warmup500/cosine (repeat 2) | 671365 | 17 | 12000 | 0.249 | [0.223, 0.277] | 1.394 | 1.000 |  | 176 | ok |
+| 96 | `A1_cos_s17_r3` | A1 | E12k + warmup500/cosine (repeat 3) | 671365 | 17 | 12000 | 0.240 | [0.215, 0.267] | 1.394 | 1.000 |  | 169 | ok |
+| 97 | `A1_cos_s27_r1` | A1 | E12k + warmup500/cosine (repeat 1) | 671365 | 27 | 12000 | 0.254 | [0.228, 0.282] | 1.393 | 1.000 |  | 169 | ok |
+| 98 | `A1_cos_s27_r2` | A1 | E12k + warmup500/cosine (repeat 2) | 671365 | 27 | 12000 | 0.253 | [0.227, 0.281] | 1.393 | 1.000 |  | 189 | ok |
+| 99 | `A1_cos_s27_r3` | A1 | E12k + warmup500/cosine (repeat 3) | 671365 | 27 | 12000 | 0.263 | [0.237, 0.291] | 1.394 | 1.000 |  | 169 | ok |
+| 100 | `A2_replay_s7_r1` | A2 | E12k + replay 0.5 (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 171 | ok |
+| 101 | `A2_replay_s7_r2` | A2 | E12k + replay 0.5 (repeat 2) | 671365 | 7 | 12000 | 0.995 | [0.988, 0.998] | 0.013 | 1.000 |  | 173 | ok |
+| 102 | `A2_replay_s7_r3` | A2 | E12k + replay 0.5 (repeat 3) | 671365 | 7 | 12000 | 0.244 | [0.218, 0.272] | 1.411 | 1.000 |  | 173 | ok |
+| 103 | `A2_replay_s17_r1` | A2 | E12k + replay 0.5 (repeat 1) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 175 | ok |
+| 104 | `A2_replay_s17_r2` | A2 | E12k + replay 0.5 (repeat 2) | 671365 | 17 | 12000 | 0.998 | [0.993, 0.999] | 0.014 | 1.000 |  | 171 | ok |
+| 105 | `A2_replay_s17_r3` | A2 | E12k + replay 0.5 (repeat 3) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.001 | 1.000 |  | 239 | ok |
+| 106 | `A2_replay_s27_r1` | A2 | E12k + replay 0.5 (repeat 1) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
+| 107 | `A2_replay_s27_r2` | A2 | E12k + replay 0.5 (repeat 2) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
+| 108 | `A2_replay_s27_r3` | A2 | E12k + replay 0.5 (repeat 3) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
+| 109 | `Bft_mix16_10k_s7` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s7 (10k) | 671365 | 7 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 805 | ok |
+| 110 | `Bft_mix16_10k_s17` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s17 (10k) | 671365 | 17 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 658 | ok |
+| 111 | `Bft_mix16_10k_s27` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s27 (10k) | 671365 | 27 | 10000 | 0.922 | [0.904, 0.937] | 0.169 | 1.000 |  | 458 | ok |
+| 112 | `A2_replay_s27_r1_rerun` | A2 | E12k + replay 0.5 (repeat 1) | 671365 | 27 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 162 | ok |
+| 113 | `A2_replay_s27_r2_rerun` | A2 | E12k + replay 0.5 (repeat 2) | 671365 | 27 | 12000 | 0.955 | [0.940, 0.966] | 0.126 | 1.000 |  | 162 | ok |
+| 114 | `A2_replay_s27_r3_rerun` | A2 | E12k + replay 0.5 (repeat 3) | 671365 | 27 | 12000 | 0.723 | [0.694, 0.750] | 0.559 | 1.000 |  | 162 | ok |
+| 115 | `Breplay_gated16_60k_s7` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2193 | ok |
+| 116 | `Breplay_gated16_60k_s17` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) |  | 17 | 60000 |  |  |  |  |  |  | **failed**: interrupted: the shared Mac rebooted at 11:41 while this run was at step ~42k/60 |
+| 117 | `Breplay_gated16_60k_s17_rerun` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) | 671365 | 17 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2770 | ok |
+| 118 | `Breplay_gated16_60k_s27` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) | 671365 | 27 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2158 | ok |
+| 119 | `Cpilot_N24_alph26_60k_s7` | C-pilot | PILOT N=24 alphabet 26 |  | 7 |  |  |  |  |  |  |  | **failed**: bug: train_exp.py --alphabet choices were hard-coded to {8,16}; argparse rejecte |
+| 120 | `Cpilot_N24_alph26_60k_s7_rerun` | C-pilot | PILOT (seed 7, val only): N=24, alphabet 26 (a-z / A-Z), gated 1,2,4,8,16,24 @0.9 + replay 0.5, 60k | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 3277 | ok |
