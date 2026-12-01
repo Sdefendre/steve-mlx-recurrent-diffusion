@@ -1,0 +1,9 @@
+--run-id G08k_s7 --group E --factor "budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 8000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 7
+--run-id G08k_s17 --group E --factor "budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 8000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 17
+--run-id G08k_s27 --group E --factor "budget 8k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 8000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 27
+--run-id G12k_s7 --group E --factor "budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 12000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 7
+--run-id G12k_s17 --group E --factor "budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 12000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 17
+--run-id G12k_s27 --group E --factor "budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc]" --steps 12000 --eval-every 1000 --curriculum 1,2,4 --gate 0.9 --pos rope --seed 27
+# 16 pairs from scratch, gated: replicate seeds 17, 27 (same 60k config as the s7 pilot)
+--run-id N16_gated_60k_s17 --group N16 --factor "16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9" --steps 60000 --eval-every 3000 --curriculum 1,2,4,8,16 --gate 0.9 --pos rope --alphabet 16 --max-length 128 --eval-ns 4,8,16 --target-n 16 --seed 17
+--run-id N16_gated_60k_s27 --group N16 --factor "16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9" --steps 60000 --eval-every 3000 --curriculum 1,2,4,8,16 --gate 0.9 --pos rope --alphabet 16 --max-length 128 --eval-ns 4,8,16 --target-n 16 --seed 27

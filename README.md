@@ -113,7 +113,7 @@ shape flow, not image/audio understanding.
 - `test_data.py`: portable checks without importing MLX.
 - `benchmark.py`: reproducible disjoint evaluation (`N=500`), depth/threshold sweeps, calibration, and functional checks.
 - `autoresearch/`: bounded Karpathy-style MLX hill-climb (`prepare.py`, `train.py`, `program.md`, `results.tsv`, `logs/`), credited to [`karpathy/autoresearch`](https://github.com/karpathy/autoresearch/commit/228791fb499afffb54b46200aca536f79142f117) and [`trevin-creator/autoresearch-mlx`](https://github.com/trevin-creator/autoresearch-mlx/commit/766a25ff22afa799efd8d0aa450a4348e4749df2).
-- `binding/`: key→value binding study (diagnosis, single-factor experiments, results table, sealed-test evaluation; `REPORT.md`).
+- `binding/`: key→value binding study (diagnosis, single-factor experiments, results table, sealed-test evaluation; `REPORT.md`), plus the scale-up, length-generalization and compute study (`SCALE_REPORT.md`, `tasks.py`).
 - `colab/`: separately validated PyTorch port and Google Colab notebook (not MLX on NVIDIA).
 - `RESEARCH_DIRECTIONS.md`: future research directions including JGAR (Jacobian-Guided Adaptive Recurrence; untested hypothesis).
 - `requirements.txt`: runtime dependencies.
@@ -174,6 +174,18 @@ sealed-test EM **0.993 / 1.000 / 0.999** on seeds 7/17/27 (mean 0.9973 ± 0.0038
 [0.9947, 0.9986]). The unchanged baseline trained for the same 20k steps on the same seeds reaches 0.460 / 0.267 / 0.234.
 Neither change works alone: RoPE alone stayed at about 25% on 3/3 seeds, and the curriculum alone gave 0.47–0.99 val EM.
 Every run, including failures, is in [`binding/results/RESULTS_TABLE.md`](binding/results/RESULTS_TABLE.md).
+
+**Scale-up, length generalization and compute ([`binding/SCALE_REPORT.md`](binding/SCALE_REPORT.md)).**
+All numbers are sealed test, seeds 7/17/27, at 671,365 params.
+
+* **8 pairs:** an accuracy-gated curriculum (1→2→4→8; a stage advances only when a fresh training probe reaches 90%)
+  reaches **1.000 / 1.000 / 1.000**. The in-prompt baseline is 1/8.
+* **16 pairs** (alphabet `a–p` / `0–9A–F`; baseline 1/16): **1.000 / 1.000 / 0.867** within 60k steps. That is 2 of 3 seeds
+  over the 0.90 bar.
+* **Zero-shot:** the 4-pair model scores 0.207 / 0.641 / 0.595 at 6 pairs and 0.160 / 0.482 / 0.471 at 8 pairs. That is partial
+  and seed-dependent. At 16 pairs with an unseen alphabet it is near chance.
+* **Compute:** the smallest budget that escaped the plateau on all 3 seeds (val EM ≥ 0.9) is **20k steps (~4.6 min)**.
+  8k–16k escape on only 1–2 of 3 seeds, and ≤ 3k (including the old 60 s budget) never escapes.
 
 Attention scales quadratically with total context; recurrent depth multiplies
 compute. Start small. The project does not set a memory cap or run a background

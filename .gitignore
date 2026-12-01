@@ -22,3 +22,9 @@ binding/checkpoints/*
 !binding/checkpoints/A1_long20k_s7/
 !binding/checkpoints/A1_long20k_s17/
 !binding/checkpoints/A1_long20k_s27/
+!binding/checkpoints/N8_gated_40k_s7/
+!binding/checkpoints/N8_gated_40k_s17/
+!binding/checkpoints/N8_gated_40k_s27/
+!binding/checkpoints/N16_gated_60k_s7/
+!binding/checkpoints/N16_gated_60k_s17/
+!binding/checkpoints/N16_gated_60k_s27/

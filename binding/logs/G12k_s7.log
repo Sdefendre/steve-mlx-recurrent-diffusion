@@ -1,0 +1,15 @@
+{"gate": {"step": 500, "from": 1, "to": 2, "probe_em": 1.0}}
+{"step": 1000, "train_loss_ema": 0.43989, "val_em": 0.231, "val_value_nll": 2.61432, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.231}, "t": 9.9}
+{"step": 2000, "train_loss_ema": 0.38093, "val_em": 0.244, "val_value_nll": 2.91644, "val_in_prompt": 0.97, "pairs": 2, "val_em_by_n": {"4": 0.244}, "t": 20.7}
+{"step": 3000, "train_loss_ema": 0.3743, "val_em": 0.216, "val_value_nll": 2.99229, "val_in_prompt": 0.959, "pairs": 2, "val_em_by_n": {"4": 0.216}, "t": 31.6}
+{"step": 4000, "train_loss_ema": 0.30208, "val_em": 0.281, "val_value_nll": 3.24221, "val_in_prompt": 0.976, "pairs": 2, "val_em_by_n": {"4": 0.281}, "t": 42.3}
+{"step": 5000, "train_loss_ema": 0.11512, "val_em": 0.329, "val_value_nll": 3.72216, "val_in_prompt": 0.989, "pairs": 2, "val_em_by_n": {"4": 0.329}, "t": 53.1}
+{"gate": {"step": 5250, "from": 2, "to": 4, "probe_em": 0.957}}
+{"step": 6000, "train_loss_ema": 0.71259, "val_em": 0.411, "val_value_nll": 1.38182, "val_in_prompt": 0.991, "pairs": 4, "val_em_by_n": {"4": 0.411}, "t": 66.9}
+{"step": 7000, "train_loss_ema": 0.34849, "val_em": 0.7, "val_value_nll": 0.67596, "val_in_prompt": 0.997, "pairs": 4, "val_em_by_n": {"4": 0.7}, "t": 81.7}
+{"step": 8000, "train_loss_ema": 0.17769, "val_em": 0.86, "val_value_nll": 0.31902, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.86}, "t": 96.4}
+{"step": 9000, "train_loss_ema": 0.06302, "val_em": 0.963, "val_value_nll": 0.10445, "val_in_prompt": 0.997, "pairs": 4, "val_em_by_n": {"4": 0.963}, "t": 111.1}
+{"step": 10000, "train_loss_ema": 0.0258, "val_em": 0.998, "val_value_nll": 0.0158, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.998}, "t": 125.9}
+{"step": 11000, "train_loss_ema": 0.01821, "val_em": 0.986, "val_value_nll": 0.03575, "val_in_prompt": 0.997, "pairs": 4, "val_em_by_n": {"4": 0.986}, "t": 140.6}
+{"step": 12000, "train_loss_ema": 0.06698, "val_em": 0.983, "val_value_nll": 0.0801, "val_in_prompt": 0.997, "pairs": 4, "val_em_by_n": {"4": 0.983}, "t": 155.4}
+RESULT {"run_id": "G12k_s7", "status": "ok", "num_params": 671365, "val_em": 0.983, "val_value_nll": 0.080096, "val_in_prompt": 0.997, "train_seconds": 152.7, "sealed": null}

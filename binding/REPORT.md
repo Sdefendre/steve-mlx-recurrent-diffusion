@@ -8,6 +8,7 @@ same 20k steps on the same seeds scores **0.320 ± 0.122** (pooled CI [0.304, 0.
 scored 0.2293 ± 0.0081. The in-prompt baseline is 25%. Neither ingredient works alone: RoPE alone never left the plateau
 (3/3 seeds), and the curriculum alone was erratic (val EM 0.47–0.99).
 
+* Follow-up (8/16 pairs, zero-shot length generalization, minimum step budget): [`SCALE_REPORT.md`](SCALE_REPORT.md)
 * Diagnosis written before any tuning: [`DIAGNOSIS.md`](DIAGNOSIS.md)
 * Every run, including smoke tests and failures: [`results/RESULTS_TABLE.md`](results/RESULTS_TABLE.md)
   (raw: [`results/runs.jsonl`](results/runs.jsonl), per-run logs with val curves: [`logs/`](logs/))

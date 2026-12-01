@@ -1,0 +1,26 @@
+# Compute-efficiency sweep: R1 recipe with proportional curriculum at smaller budgets
+--run-id E01k_s7 --group E --factor "budget 1k (prop. curriculum)" --steps 1000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E01k_s17 --group E --factor "budget 1k (prop. curriculum)" --steps 1000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E01k_s27 --group E --factor "budget 1k (prop. curriculum)" --steps 1000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
+--run-id E02k_s7 --group E --factor "budget 2k (prop. curriculum)" --steps 2000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E02k_s17 --group E --factor "budget 2k (prop. curriculum)" --steps 2000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E02k_s27 --group E --factor "budget 2k (prop. curriculum)" --steps 2000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
+--run-id E03k_s7 --group E --factor "budget 3k (prop. curriculum)" --steps 3000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E03k_s17 --group E --factor "budget 3k (prop. curriculum)" --steps 3000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E03k_s27 --group E --factor "budget 3k (prop. curriculum)" --steps 3000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
+--run-id E05k_s7 --group E --factor "budget 5k (prop. curriculum)" --steps 5000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E05k_s17 --group E --factor "budget 5k (prop. curriculum)" --steps 5000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E05k_s27 --group E --factor "budget 5k (prop. curriculum)" --steps 5000 --eval-every 500 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
+--run-id E08k_s7 --group E --factor "budget 8k (prop. curriculum)" --steps 8000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E08k_s17 --group E --factor "budget 8k (prop. curriculum)" --steps 8000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E08k_s27 --group E --factor "budget 8k (prop. curriculum)" --steps 8000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
+--run-id E12k_s7 --group E --factor "budget 12k (prop. curriculum)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E12k_s17 --group E --factor "budget 12k (prop. curriculum)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E12k_s27 --group E --factor "budget 12k (prop. curriculum)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
+# Scale-up pilots (seed 7)
+--run-id N8_curric+rope_40k_s7 --group N8 --factor "8 pairs: R1 recipe, curriculum 1->2->4->8 (1k/5k/10k)" --steps 40000 --eval-every 2000 --curriculum 1:1000,2:5000,4:10000,8 --pos rope --eval-ns 4,6,8 --target-n 8 --seed 7
+--run-id N16_curric+rope_50k_s7 --group N16 --factor "16 pairs (alphabet 16): curriculum 1->2->4->8->16 (1k/5k/10k/20k)" --steps 50000 --eval-every 2500 --curriculum 1:1000,2:5000,4:10000,8:20000,16 --pos rope --alphabet 16 --max-length 128 --eval-ns 4,8,16 --target-n 16 --seed 7
+# Added after seeing 1k-8k (not in the pre-registered list): 16k budget to bracket the minimum between 12k and 20k
+--run-id E16k_s7 --group E --factor "budget 16k (prop. curriculum) [added post-hoc]" --steps 16000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 7
+--run-id E16k_s17 --group E --factor "budget 16k (prop. curriculum) [added post-hoc]" --steps 16000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 17
+--run-id E16k_s27 --group E --factor "budget 16k (prop. curriculum) [added post-hoc]" --steps 16000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --seed 27
