@@ -1,0 +1,1 @@
+--run-id Breplay_gated16_60k_s17 --group B-replay --factor "gated 1,2,4,8,16 @0.9 + replay 0.5 (60k)" --steps 60000 --eval-every 3000 --curriculum 1,2,4,8,16 --gate 0.9 --replay 0.5 --alphabet 16 --max-length 128 --eval-ns 2,4,6,8,12,16 --target-n 16 --pos rope --seed 17

@@ -1,0 +1,11 @@
+{"step": 1000, "train_loss_ema": 0.00026, "val_em": 1.0, "val_value_nll": 0.00022, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 92.3}
+{"step": 2000, "train_loss_ema": 5e-05, "val_em": 1.0, "val_value_nll": 8e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 235.7}
+{"step": 3000, "train_loss_ema": 2e-05, "val_em": 1.0, "val_value_nll": 5e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 341.7}
+{"step": 4000, "train_loss_ema": 2e-05, "val_em": 1.0, "val_value_nll": 3e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 419.5}
+{"step": 5000, "train_loss_ema": 1e-05, "val_em": 1.0, "val_value_nll": 2e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 481.2}
+{"step": 6000, "train_loss_ema": 1e-05, "val_em": 1.0, "val_value_nll": 1e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 535.6}
+{"step": 7000, "train_loss_ema": 0.0, "val_em": 1.0, "val_value_nll": 1e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 593.2}
+{"step": 8000, "train_loss_ema": 0.0, "val_em": 1.0, "val_value_nll": 1e-05, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 639.7}
+{"step": 9000, "train_loss_ema": 0.00286, "val_em": 0.983, "val_value_nll": 0.1792, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 0.994, "4": 0.992, "6": 0.989, "8": 0.996, "12": 0.984, "16": 0.983}, "t": 685.8}
+{"step": 10000, "train_loss_ema": 5e-05, "val_em": 1.0, "val_value_nll": 0.00011, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"2": 1.0, "4": 1.0, "6": 1.0, "8": 1.0, "12": 1.0, "16": 1.0}, "t": 733.4}
+RESULT {"run_id": "Bft_mix16_10k_s17", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.00011, "val_in_prompt": 1.0, "train_seconds": 658.2, "sealed": null}

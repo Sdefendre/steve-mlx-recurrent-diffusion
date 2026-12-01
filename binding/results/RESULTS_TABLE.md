@@ -112,3 +112,6 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 106 | `A2_replay_s27_r1` | A2 | E12k + replay 0.5 (repeat 1) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
 | 107 | `A2_replay_s27_r2` | A2 | E12k + replay 0.5 (repeat 2) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
 | 108 | `A2_replay_s27_r3` | A2 | E12k + replay 0.5 (repeat 3) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
+| 109 | `Bft_mix16_10k_s7` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s7 (10k) | 671365 | 7 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 805 | ok |
+| 110 | `Bft_mix16_10k_s17` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s17 (10k) | 671365 | 17 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 658 | ok |
+| 111 | `Bft_mix16_10k_s27` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s27 (10k) | 671365 | 27 | 10000 | 0.922 | [0.904, 0.937] | 0.169 | 1.000 |  | 458 | ok |
