@@ -349,3 +349,11 @@ Full write-up: [`binding/SCALE_REPORT.md`](binding/SCALE_REPORT.md). Per-seed ta
 - **Trained, accuracy-gated curriculum (sealed).** 8 pairs: **1.000 / 1.000 / 1.000**. 16 pairs: **1.000 / 1.000 / 0.867** (2/3 seeds ≥ 0.90 at 60k steps). The fixed-schedule pilot and mixed-length training failed at 8 pairs, and warm start worked on 2/3 seeds.
 - **Compute.** The smallest budget with 3/3 plateau escape (val EM ≥ 0.9) is **20k steps** (~276 s). 8k–16k steps escape on 9/15 runs; ≤ 3k never escapes.
 
+## 13. Round 3: Escape Stochasticity, One Model for All Lengths (`binding/ROUND3_REPORT.md`)
+
+Full write-up: [`binding/ROUND3_REPORT.md`](binding/ROUND3_REPORT.md). Tables: [`binding/results/ROUND3_TABLES.md`](binding/results/ROUND3_TABLES.md).
+
+- **Escape stochasticity.** The source is MLX GPU kernel nondeterminism. The data stream is identical across repeats, GPU weights diverge from the first update, and CPU runs are bit-identical. At 12k steps on 4 pairs, 3 GPU repeats × 3 seeds escape on: reference 4/9, warmup+cosine 3/9, replay 0.5 **7/9**. No lever reached the pre-registered 9/9.
+- **One model for all lengths.** Accuracy-gated curriculum 1,2,4,8,16 with replay 0.5 (alphabet 16, 60k steps, 671,365 params): **sealed EM 1.000 at every N ∈ {2,4,6,8,12,16} on seeds 7/17/27** (18,000/18,000). A mixed-length fine-tune of the round-2 16-pair models fixed seeds 7 and 17 but left seed 27 at 0.92 at N=16 (val).
+- **16-pair robustness.** 3/3 seeds at 1.000 (sealed) with the replay recipe, up from 2/3 in round 2.
+
