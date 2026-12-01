@@ -115,3 +115,6 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 109 | `Bft_mix16_10k_s7` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s7 (10k) | 671365 | 7 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 805 | ok |
 | 110 | `Bft_mix16_10k_s17` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s17 (10k) | 671365 | 17 | 10000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 658 | ok |
 | 111 | `Bft_mix16_10k_s27` | B-ft | mixed-length N~U{1..16} fine-tune of N16_gated_60k_s27 (10k) | 671365 | 27 | 10000 | 0.922 | [0.904, 0.937] | 0.169 | 1.000 |  | 458 | ok |
+| 112 | `A2_replay_s27_r1_rerun` | A2 | E12k + replay 0.5 (repeat 1) | 671365 | 27 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 162 | ok |
+| 113 | `A2_replay_s27_r2_rerun` | A2 | E12k + replay 0.5 (repeat 2) | 671365 | 27 | 12000 | 0.955 | [0.940, 0.966] | 0.126 | 1.000 |  | 162 | ok |
+| 114 | `A2_replay_s27_r3_rerun` | A2 | E12k + replay 0.5 (repeat 3) | 671365 | 27 | 12000 | 0.723 | [0.694, 0.750] | 0.559 | 1.000 |  | 162 | ok |

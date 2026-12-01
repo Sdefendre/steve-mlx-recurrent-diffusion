@@ -39,6 +39,9 @@ def main():
         for s in SEEDS:
             for rep in ("r1", "r2", "r3"):
                 r = by.get(f"{pre}_s{s}_{rep}")
+                if r and r.get("status") != "ok" and by.get(f"{pre}_s{s}_{rep}_rerun"):
+                    r = by[f"{pre}_s{s}_{rep}_rerun"]  # infra failure (disk full) -> rerun counts
+                    rep = rep + " (rerun)"
                 if not r:
                     continue
                 if r.get("status") != "ok":

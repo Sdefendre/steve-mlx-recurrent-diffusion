@@ -30,9 +30,9 @@ All EM are val (N=1,000 per cell) unless the section says sealed. Params are 671
 | A2 replay 0.5 | 17 | r1 | gpu | 1.000 | [0.996, 1.000] | yes | 4000 | 175 | 15135474 | 2e3dd41a |
 | A2 replay 0.5 | 17 | r2 | gpu | 0.998 | [0.993, 0.999] | yes | 7000 | 171 | 15135474 | 275289ae |
 | A2 replay 0.5 | 17 | r3 | gpu | 1.000 | [0.996, 1.000] | yes | 5000 | 239 | 15135474 | 94a35d0a |
-| A2 replay 0.5 | 27 | r1 | | failed | | | | | | |
-| A2 replay 0.5 | 27 | r2 | | failed | | | | | | |
-| A2 replay 0.5 | 27 | r3 | | failed | | | | | | |
+| A2 replay 0.5 | 27 | r1 (rerun) | gpu | 1.000 | [0.996, 1.000] | yes | 5000 | 162 | b26c687d | 1786538a |
+| A2 replay 0.5 | 27 | r2 (rerun) | gpu | 0.955 | [0.940, 0.966] | yes | 10000 | 162 | b26c687d | 70dd5c8d |
+| A2 replay 0.5 | 27 | r3 (rerun) | gpu | 0.723 | [0.694, 0.750] | no | — | 162 | b26c687d | ee951122 |
 | A0 reference on CPU | 7 | a | cpu | 0.999 | [0.994, 1.000] | yes | 8000 | 444 | 5591926a | d608a3f9 |
 | A0 reference on CPU | 7 | b | cpu | 0.999 | [0.994, 1.000] | yes | 8000 | 439 | 5591926a | d608a3f9 |
 
@@ -40,7 +40,7 @@ All EM are val (N=1,000 per cell) unless the section says sealed. Params are 671
 | --- | ---: | ---: | ---: |
 | A0 reference (E12k) | 4/9 | 0.244 | 0.605 |
 | A1 warmup+cosine | 3/9 | 0.240 | 0.500 |
-| A2 replay 0.5 | 5/6 | 0.244 | 0.873 |
+| A2 replay 0.5 | 7/9 | 0.244 | 0.879 |
 
 ## B/C. Per-N val grid (alphabet 16 unless noted)
 
