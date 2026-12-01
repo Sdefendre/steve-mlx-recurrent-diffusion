@@ -84,7 +84,7 @@ def main():
         extra_ns = [k for k in vb if int(k) not in GRID]
         tail = ("; also " + ", ".join(f"N={k}: {vb[k]['em']:.3f}" for k in extra_ns)) if extra_ns else ""
         out.append(f"| `{r['run_id']}` | {r['group']} | {r['config']['seed']} | {r['config']['steps']} | {r['train_seconds']:.0f} | "
-                   + " | ".join(cells) + f" | {mn:.3f} | {'yes' if r['config']['alphabet']=='16' and len(present)==len(GRID) and mn >= 0.95 else 'no'}{tail} |")
+                   + " | ".join(cells) + f" | {mn:.3f} | {('n/a (alphabet ' + r['config']['alphabet'] + ')') if r['config']['alphabet'] != '16' else ('yes' if len(present)==len(GRID) and mn >= 0.95 else 'no')}{tail} |")
 
     sp = R / "sealed_round3.json"
     if sp.exists():
