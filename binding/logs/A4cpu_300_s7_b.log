@@ -1,0 +1,2 @@
+{"step": 300, "train_loss_ema": 0.79477, "val_em": 0.256, "val_value_nll": 1.81276, "val_in_prompt": 0.998, "pairs": 4, "val_em_by_n": {"4": 0.256}, "t": 13.9}
+RESULT {"run_id": "A4cpu_300_s7_b", "status": "ok", "num_params": 671365, "val_em": 0.256, "val_value_nll": 1.812765, "val_in_prompt": 0.998, "train_seconds": 12.4, "sealed": null}

@@ -130,3 +130,17 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 124 | `A2lr25_s17_r1` | R4-A2lr25 | replay 0.5 + lr 2.5e-4 @12k (repeat 1) | 671365 | 17 | 12000 | 0.271 | [0.244, 0.299] | 1.401 | 1.000 |  | 188 | ok |
 | 125 | `A3clip_s7_r1` | R4-A3clip | replay 0.5 + grad clip 1.0 @12k (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.001 | 1.000 |  | 198 | ok |
 | 126 | `A3clip_s17_r1` | R4-A3clip | replay 0.5 + grad clip 1.0 @12k (repeat 1) | 671365 | 17 | 12000 | 0.261 | [0.235, 0.289] | 1.430 | 1.000 |  | 199 | ok |
+| 127 | `A4cpu_300_s7_a` | R4-A4 | determinism: CPU 300 steps (repeat a) | 671365 | 7 | 300 | 0.256 | [0.230, 0.284] | 1.813 | 0.998 |  | 13 | ok |
+| 128 | `A4cpu_300_s7_b` | R4-A4 | determinism: CPU 300 steps (repeat b) | 671365 | 7 | 300 | 0.256 | [0.230, 0.284] | 1.813 | 0.998 |  | 12 | ok |
+| 129 | `A4cpu_300_s17_a` | R4-A4 | determinism: CPU 300 steps (repeat a) | 671365 | 17 | 300 | 0.258 | [0.232, 0.286] | 1.705 | 0.982 |  | 12 | ok |
+| 130 | `A4cpu_300_s17_b` | R4-A4 | determinism: CPU 300 steps (repeat b) | 671365 | 17 | 300 | 0.258 | [0.232, 0.286] | 1.705 | 0.982 |  | 12 | ok |
+| 131 | `A4cpu_300_s27_a` | R4-A4 | determinism: CPU 300 steps (repeat a) | 671365 | 27 | 300 | 0.246 | [0.220, 0.274] | 1.817 | 0.978 |  | 13 | ok |
+| 132 | `A4cpu_300_s27_b` | R4-A4 | determinism: CPU 300 steps (repeat b) | 671365 | 27 | 300 | 0.246 | [0.220, 0.274] | 1.817 | 0.978 |  | 13 | ok |
+| 133 | `A4gpu_default_300_s7_a` | R4-A4 | determinism: GPU 300 steps, default (repeat a) | 671365 | 7 | 300 | 0.255 | [0.229, 0.283] | 1.838 | 1.000 |  | 5 | ok |
+| 134 | `A4gpu_default_300_s7_b` | R4-A4 | determinism: GPU 300 steps, default (repeat b) | 671365 | 7 | 300 | 0.254 | [0.228, 0.282] | 1.766 | 0.999 |  | 5 | ok |
+| 135 | `A4gpu_detembed_300_s7_a` | R4-A4 | determinism: GPU 300 steps, detembed (repeat a) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 5 | ok |
+| 136 | `A4gpu_detembed_300_s7_b` | R4-A4 | determinism: GPU 300 steps, detembed (repeat b) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 5 | ok |
+| 137 | `A4gpu_detattn_300_s7_a` | R4-A4 | determinism: GPU 300 steps, detattn (repeat a) | 671365 | 7 | 300 | 0.240 | [0.215, 0.267] | 1.808 | 0.999 |  | 6 | ok |
+| 138 | `A4gpu_detattn_300_s7_b` | R4-A4 | determinism: GPU 300 steps, detattn (repeat b) | 671365 | 7 | 300 | 0.270 | [0.243, 0.298] | 1.890 | 1.000 |  | 5 | ok |
+| 139 | `A4gpu_detboth_300_s7_a` | R4-A4 | determinism: GPU 300 steps, detboth (repeat a) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 4 | ok |
+| 140 | `A4gpu_detboth_300_s7_b` | R4-A4 | determinism: GPU 300 steps, detboth (repeat b) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 4 | ok |

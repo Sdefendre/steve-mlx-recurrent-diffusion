@@ -95,4 +95,7 @@
 `SELECTION_round4.md` is written and committed before any sealed evaluation. It applies the rules above mechanically.
 
 ## Post-hoc changes
-(none yet)
+* 16:08: A1, A2 and A3 each stopped early under the pre-registered rule. A1: 0/1. A2: 1/2. A3: 1/2. A2b was skipped because A2 escaped only 1 run before its first failure. **No pre-registered arm can reach 9/9.**
+* 16:08: in A4, two GPU variants were bit-identical across 2 × 300-step repeats: `--det-embed` alone, and `--det-embed --det-attn`. `--det-attn` alone and the default were not. Per the pre-registration, the confirmation (2 × 3,000 steps, `--det-embed`, seed 7) runs next.
+* 16:10, **POST-HOC (not pre-registered):** **A5** = replay 0.5 + `--det-embed` at 12k, seeds 7/17/27 × 2 repeats (6 runs, no early stop). It measures whether *deterministic* GPU training escapes on every seed, and whether the repeat hashes match at full length. A5 is reported as a post-hoc finding. It does **not** count as the pre-registered A success, and nothing from A5 gets sealed.
+* 16:10, ordering: the part-B driver was split. B1 (seeds 17, 27) was already running and continues unchanged. After it, the A4 confirmation and A5 run, then B2 (`binding/round4_chain2.sh`, `round4_B2.sh`). This keeps one training job at a time. A bug in the first split, which would have rerun B1, was caught and fixed before the chain reached it.
