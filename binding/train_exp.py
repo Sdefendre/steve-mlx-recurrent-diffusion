@@ -26,6 +26,9 @@ import traceback
 from dataclasses import asdict
 from pathlib import Path
 
+import hashlib
+
+import numpy as np
 import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
@@ -126,6 +129,8 @@ def lr_at(step, args):
 
 def run(args):
     t_start = time.time()
+    if args.device == "cpu":
+        mx.set_default_device(mx.cpu)
     splits = prepare.build_splits()
     rng = random.Random(args.seed)
     mx.random.seed(args.seed)
@@ -139,7 +144,7 @@ def run(args):
 
     train_rows = splits["train"]
     # never train on ANY eval prompt (frozen 4-pair val/sealed/archival + every binding N-split)
-    forbidden = tasks.forbidden_prompts(tasks.EVAL_NS)
+    forbidden = tasks.forbidden_prompts()
     if args.fresh:
         data_rng = random.Random(args.seed + 1_000_003)
     eval_ns = [int(n) for n in args.eval_ns.split(",")]
@@ -164,6 +169,8 @@ def run(args):
     model.train()
     t_train = time.time()
     eval_seconds = 0.0
+    batch_hash = hashlib.sha256()  # identical across repeats <=> identical data order + corruption
+    loss_head = []  # exact per-step losses for the first 50 steps (repeat-divergence check)
     for step in range(args.steps):
         n_pairs = pairs_at(step)
         if mix_ns:
@@ -172,6 +179,17 @@ def run(args):
             batch_rows = []
             while len(batch_rows) < args.batch:
                 r = make_row(src, src.choice(mix_ns), args.alphabet)
+                if r["prompt"] not in forbidden:
+                    batch_rows.append(r)
+        elif args.replay > 0 and n_pairs > 1:
+            # replay: each row is the current stage N w.p. 1-replay, else N ~ U{1..stage N}
+            batch_rows = []
+            while len(batch_rows) < args.batch:
+                n_row = rng.randint(1, n_pairs) if rng.random() < args.replay else n_pairs
+                if n_row == 4 and args.alphabet == "8" and not args.fresh:
+                    batch_rows.append(rng.choice(train_rows))  # same frozen 4-pair pool as the baseline
+                    continue
+                r = make_row(rng, n_row, args.alphabet)
                 if r["prompt"] not in forbidden:
                     batch_rows.append(r)
         elif n_pairs == 4 and args.alphabet == "8" and not args.fresh:
@@ -185,6 +203,7 @@ def run(args):
                     continue
                 batch_rows.append(r)
         x, y, m = make_batch(batch_rows, rng, args.loss, offset_rng, args.pos_offset)
+        batch_hash.update(np.array(x).tobytes())
         optimizer.learning_rate = lr_at(step, args)
         loss, grads = grad_fn(model, x, y, m)
         if args.clip:
@@ -195,6 +214,8 @@ def run(args):
         if not math.isfinite(lf) or lf > 100:
             raise RuntimeError(f"divergent loss {lf} at step {step}")
         smooth = 0.98 * smooth + 0.02 * lf
+        if step < 50:
+            loss_head.append(lf)
         if gate is not None and gate["i"] < len(gate["stages"]) - 1:
             gate["since"] += 1
             if gate["since"] >= args.gate_min_steps and (step + 1) % args.gate_every == 0:
@@ -232,6 +253,9 @@ def run(args):
     ckpt = HERE / "checkpoints" / args.run_id
     ckpt.mkdir(parents=True, exist_ok=True)
     model.save_weights(str(ckpt / "weights.safetensors"))
+    ph = hashlib.sha256()
+    for k, v in sorted(tree_flatten(model.parameters()), key=lambda kv: kv[0]):
+        ph.update(np.array(v).tobytes())
     (ckpt / "config.json").write_text(json.dumps(asdict(cfg), indent=2))
     (ckpt / "binding_meta.json").write_text(json.dumps({"pos": args.pos, "args": vars(args)}, indent=2))
 
@@ -264,6 +288,10 @@ def run(args):
         "loop_seconds_incl_periodic_eval": round(loop_seconds, 1),
         "wall_seconds": round(time.time() - t_start, 1),
         "target_n": target_n,
+        "device": args.device,
+        "batch_sha256": batch_hash.hexdigest(),
+        "param_sha256": ph.hexdigest(),
+        "loss_head": loss_head,
         "gate_transitions": None if gate is None else gate["transitions"],
         "final_stage_pairs": pairs_at(args.steps - 1),
         "alphabet": args.alphabet,
@@ -312,6 +340,8 @@ def main():
     ap.add_argument("--gate-every", type=int, default=250)
     ap.add_argument("--gate-min-steps", type=int, default=500)
     ap.add_argument("--mix-ns", default=None, help="mixed-length training: comma list of pair counts sampled per row (overrides --curriculum)")
+    ap.add_argument("--replay", type=float, default=0.0, help="prob. a row draws N ~ U{1..stage N} instead of the stage N")
+    ap.add_argument("--device", choices=["gpu", "cpu"], default="gpu")
     ap.add_argument("--init-from", default=None, help="warm-start checkpoint dir")
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--eval-sealed-test", action="store_true")

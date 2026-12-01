@@ -79,3 +79,7 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 73 | `G12k_s27` | E | budget 12k, GATED curriculum 1,2,4 @0.9 [added post-hoc] | 671365 | 27 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 158 | ok |
 | 74 | `N16_gated_60k_s17` | N16 | 16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9 | 671365 | 17 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 1405 | ok |
 | 75 | `N16_gated_60k_s27` | N16 | 16 pairs (alph 16) from scratch: gated curriculum 1,2,4,8,16 @0.9 | 671365 | 27 | 60000 | 0.870 | [0.848, 0.889] | 0.223 | 1.000 |  | 1610 | ok |
+| 76 | `D_gpu_300_s7_a` | D | determinism probe: 300 steps on gpu (repeat a) | 671365 | 7 | 300 | 0.253 | [0.227, 0.281] | 1.735 | 0.977 |  | 4 | ok |
+| 77 | `D_gpu_300_s7_b` | D | determinism probe: 300 steps on gpu (repeat b) | 671365 | 7 | 300 | 0.247 | [0.221, 0.275] | 1.748 | 0.994 |  | 4 | ok |
+| 78 | `D_cpu_300_s7_a` | D | determinism probe: 300 steps on cpu (repeat a) | 671365 | 7 | 300 | 0.236 | [0.211, 0.263] | 1.830 | 0.970 |  | 11 | ok |
+| 79 | `D_cpu_300_s7_b` | D | determinism probe: 300 steps on cpu (repeat b) | 671365 | 7 | 300 | 0.236 | [0.211, 0.263] | 1.830 | 0.970 |  | 12 | ok |
