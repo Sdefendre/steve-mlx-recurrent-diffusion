@@ -40,4 +40,5 @@ only for frozen final configs. Seeds are 7/17/27. Every run is logged in `runs.j
   Gated curriculum 1,2,4,8,16,24 @0.9 + replay 0.5, 60k steps. Clearly labelled as a pilot; no sealed test.
 
 ## Post-hoc changes
-(none yet)
+(see list below)
+* Post-hoc (09:42): A2_replay_s27_r{1,2,3} never started (disk full on the shared Mac at 09:38); logged as failed and rerun as *_rerun.

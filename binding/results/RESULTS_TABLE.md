@@ -103,3 +103,12 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 97 | `A1_cos_s27_r1` | A1 | E12k + warmup500/cosine (repeat 1) | 671365 | 27 | 12000 | 0.254 | [0.228, 0.282] | 1.393 | 1.000 |  | 169 | ok |
 | 98 | `A1_cos_s27_r2` | A1 | E12k + warmup500/cosine (repeat 2) | 671365 | 27 | 12000 | 0.253 | [0.227, 0.281] | 1.393 | 1.000 |  | 189 | ok |
 | 99 | `A1_cos_s27_r3` | A1 | E12k + warmup500/cosine (repeat 3) | 671365 | 27 | 12000 | 0.263 | [0.237, 0.291] | 1.394 | 1.000 |  | 169 | ok |
+| 100 | `A2_replay_s7_r1` | A2 | E12k + replay 0.5 (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 171 | ok |
+| 101 | `A2_replay_s7_r2` | A2 | E12k + replay 0.5 (repeat 2) | 671365 | 7 | 12000 | 0.995 | [0.988, 0.998] | 0.013 | 1.000 |  | 173 | ok |
+| 102 | `A2_replay_s7_r3` | A2 | E12k + replay 0.5 (repeat 3) | 671365 | 7 | 12000 | 0.244 | [0.218, 0.272] | 1.411 | 1.000 |  | 173 | ok |
+| 103 | `A2_replay_s17_r1` | A2 | E12k + replay 0.5 (repeat 1) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 175 | ok |
+| 104 | `A2_replay_s17_r2` | A2 | E12k + replay 0.5 (repeat 2) | 671365 | 17 | 12000 | 0.998 | [0.993, 0.999] | 0.014 | 1.000 |  | 171 | ok |
+| 105 | `A2_replay_s17_r3` | A2 | E12k + replay 0.5 (repeat 3) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.001 | 1.000 |  | 239 | ok |
+| 106 | `A2_replay_s27_r1` | A2 | E12k + replay 0.5 (repeat 1) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
+| 107 | `A2_replay_s27_r2` | A2 | E12k + replay 0.5 (repeat 2) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
+| 108 | `A2_replay_s27_r3` | A2 | E12k + replay 0.5 (repeat 3) |  | 27 | 12000 |  |  |  |  |  |  | **failed**: infrastructure: disk full (ENOSPC) at 09:38-09:39 on the shared Mac; the queue s |
