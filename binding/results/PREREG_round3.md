@@ -42,3 +42,4 @@ only for frozen final configs. Seeds are 7/17/27. Every run is logged in `runs.j
 ## Post-hoc changes
 (see list below)
 * Post-hoc (09:42): A2_replay_s27_r{1,2,3} never started (disk full on the shared Mac at 09:38); logged as failed and rerun as *_rerun.
+* Post-hoc (11:45): the shared Mac rebooted at 11:41; Breplay_gated16_60k_s17 was killed at ~42k/60k (logged as failed, partial curve kept) and is rerun from scratch as *_rerun; s27 and the C pilot had not started and are queued after it.
