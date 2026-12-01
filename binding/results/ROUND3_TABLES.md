@@ -54,6 +54,7 @@ All EM are val (N=1,000 per cell) unless the section says sealed. Params are 671
 | `Breplay_gated16_60k_s17_rerun` | B-replay | 17 | 60000 | 2770 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | yes |
 | `Breplay_gated16_60k_s27` | B-replay | 27 | 60000 | 2158 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | yes |
 | `Cpilot_N24_alph26_60k_s7` | C-pilot | | | | failed: bug: train_exp.py --alphabet choices were hard-coded to {8,1 |
+| `Cpilot_N24_alph26_60k_s7_rerun` | C-pilot | 7 | 60000 | 3277 | — | 1.000 | — | 1.000 | — | 1.000 | 1.000 | no; also N=24: 1.000 |
 
 ## Sealed test, frozen final (N=1,000 per cell, evaluated once)
 

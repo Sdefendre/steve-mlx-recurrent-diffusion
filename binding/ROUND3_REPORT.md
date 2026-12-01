@@ -10,7 +10,18 @@ All models are the RoPE variant of the unchanged ResearchModel, **671,365 params
 
 ## Verdict
 
-{{VERDICT}}
+| gap from round 2 | status now |
+| --- | --- |
+| **A. Escape stochasticity at ≤ 12k steps** | **Explained, not solved.** The cause is MLX GPU kernel nondeterminism: identical data, divergent weights from step 1. CPU runs are bit-identical. Same seed and config at 12k, 3 GPU repeats: seed 7 gave 1.000 / 0.413 / 0.261. Escape rate at 12k: reference 4/9, warmup+cosine 3/9, **replay 7/9**. No tested budget below 20k escapes on all seeds × repeats. |
+| **B. One model for all lengths** | **Solved (sealed).** Gated curriculum to 16 pairs + replay of shorter N gives **1.000 at every N ∈ {2, 4, 6, 8, 12, 16} on seeds 7/17/27** (18,000/18,000 sealed, 95% CI [0.99979, 1.0]). The off-grid N = 3, 5, 7 also score 1.000 (val). |
+| **C. 16-pair robustness** | **Solved (sealed).** 3/3 seeds at 1.000 at N=16, up from 1.000 / 1.000 / 0.867 in round 2. |
+| C pilot: N=24 (alphabet 26), seed 7 | **Val 1.000 at N = 4, 8, 16 and 24** after 60k steps. This is a single seed, val only, an exploratory pilot. |
+
+Still not robust or general:
+
+* **Cheap, reliable plateau escape.** The 4-pair stage still depends on the GPU lottery at small budgets. The 60k gated recipe absorbs this by waiting at the gate, which takes 4k–17.5k steps to reach 16 pairs.
+* **Zero-shot to unseen lengths or alphabets.** Untested beyond round 2's negative result. Every model here was trained on its own alphabet up to its own N_max.
+* **N=24 beyond one seed.**
 
 ## A. Escape stochasticity (4 pairs, alphabet 8)
 
@@ -86,10 +97,25 @@ the shorter lengths are never dropped afterwards.
 
 ## C. 16-pair robustness and the N=24 pilot
 
-{{C_SECTION}}
+**16-pair robustness.**
+
+* The pre-registered criterion was 3/3 seeds with val EM ≥ 0.95 at N=16. The frozen B-replay arm meets it on val (1.000 / 1.000 / 1.000) and on sealed (1.000 ×3).
+* The 90k fallback was therefore not run.
+* Round 2's weak seed 27 (0.867 sealed) is fixed by replay from scratch. The mixed-length fine-tune of the old checkpoint did not fix it (0.922 val).
+
+**Pilot: N = 24** (seed 7 only, val only, not frozen or sealed).
+
+* Task: alphabet 26 (keys `a–z`, values `A–Z`), so the in-prompt baseline is 1/24 and global chance is 1/26. Prompts are 100 bytes; `max_length` is 128, which adds no params for RoPE.
+* Recipe: the same gated curriculum + replay 0.5, extended to 1,2,4,8,16,24, with 60k steps.
+* Gate transitions: 2-pair stage at 500 steps, then 4 at 8,250, 8 at 11,250, 16 at 13,000, and 24 at 14,250.
+* Val EM at N=24: 0.911 at 15k, 0.989 at 21k, 0.995 at 36k, and **1.000 at 60k**. Final val is N=4 / 8 / 16 / 24 = **1.000 / 1.000 / 1.000 / 1.000**, with 95% CI [0.996, 1.0] per cell.
+* Training time: 3,277 s.
+* The pilot's first launch failed on an argparse bug (the alphabet choices were hard-coded); that failure is logged.
 
 ## Incidents (all logged)
 
 * **Disk full.** The shared Mac ran out of disk at 09:38. Three A2 runs never started: the shell could not create their log files. They are logged as failed and were rerun as `*_rerun`. My own footprint was small (about 270 MB of checkpoints).
 * **Deadlocked queue chaining.** Two of my queue-chaining waiters used `pgrep -f <pattern>`, which also matched their own shell, so they deadlocked. About 10 minutes of GPU time was lost and no runs were affected. Chaining now waits on a PID ([`queue_after.sh`](queue_after.sh)), and long chains run detached from the tool's 2-hour background limit.
+* **Machine reboot.** The Mac rebooted at 11:41 while `Breplay_gated16_60k_s17` was at step ~42k of 60k. It is logged as failed (partial curve kept in `logs/*_INTERRUPTED.log`) and was rerun from scratch as `*_rerun`, which is the checkpoint used for the final. After the reboot, the queue waited for the post-boot load to settle before starting.
+* **Pilot argparse bug.** `--alphabet` choices were hard-coded to {8, 16}. The first pilot launch exited before training; it is logged, fixed, and was rerun.
 * **Shared machine.** Another thread's training job and headless browsers ran at the same time, so wall times are approximate. My own training stayed strictly one job at a time.

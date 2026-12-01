@@ -1,1 +1,2 @@
 [13:19:46] load: 1.95 2.43 3.60 | start Cpilot_N24_alph26_60k_s7_rerun
+RESULT {"run_id": "Cpilot_N24_alph26_60k_s7_rerun", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.00041, "val_in_prompt": 1.0, "train_seconds": 3276.7, "sealed": null}
