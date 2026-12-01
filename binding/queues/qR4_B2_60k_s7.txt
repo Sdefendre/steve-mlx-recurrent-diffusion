@@ -1,0 +1,1 @@
+--run-id B2_N32_alph32_60k_s7 --group R4-B2 --factor "PROBE N=32 alphabet 32 (seed 7, val only): gated 1..32 + replay 0.5 (60k)" --steps 60000 --eval-every 3000 --gate 0.9 --replay 0.5 --pos rope --curriculum 1,2,4,8,16,24,32 --alphabet 32 --max-length 160 --eval-ns 2,4,8,16,24,32 --target-n 32 --seed 7
