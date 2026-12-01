@@ -102,10 +102,18 @@ def main():
                 if c["seed"] == p["seed"]:
                     cells[c["n_pairs"]] = c
             out.append(f"| {p['seed']} | `{p['checkpoint']}` | " + " | ".join(f"{cells[n]['em']:.3f} {ci(cells[n]['ci95'])}" for n in ns) + " |")
-        pooled = d.get("pooled_by_n")
-        if pooled:
-            out.append("")
-            out.append("Pooled over seeds: " + "; ".join(f"N={n}: {v['correct']}/{v['n']} {ci(v['ci95'])}" for n, v in pooled.items()))
+        import sys
+        sys.path.insert(0, str(HERE))
+        from common import prepare
+        out.append("")
+        tot_c = tot_n = 0
+        parts = []
+        for n in ns:
+            c = sum(p["correct"] for p in g["per_seed"]) if n == g["n_pairs"] else sum(x["correct"] for x in g["cross_length"] if x["n_pairs"] == n)
+            m = sum(p["n"] for p in g["per_seed"]) if n == g["n_pairs"] else sum(x["n"] for x in g["cross_length"] if x["n_pairs"] == n)
+            tot_c += c; tot_n += m
+            parts.append(f"N={n}: {c}/{m} {ci(prepare._wilson_ci(c, m))}")
+        out.append("Pooled over the 3 seeds: " + "; ".join(parts) + f". All cells: {tot_c}/{tot_n} {ci(prepare._wilson_ci(tot_c, tot_n))}.")
     (R / "ROUND4_TABLES.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
