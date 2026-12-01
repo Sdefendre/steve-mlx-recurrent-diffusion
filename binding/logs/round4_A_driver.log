@@ -12,3 +12,9 @@ RESULT {"run_id": "A2lr25_s17_r1", "status": "ok", "num_params": 671365, "val_em
 [15:55:32] A2b skipped (k=1)
 [15:55:32] A3
 [15:55:32] load: 6.62 5.81 4.64 | free: 25 GB | start A3clip_s7_r1
+RESULT {"run_id": "A3clip_s7_r1", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.000515, "val_in_prompt": 1.0, "train_seconds": 197.9, "sealed": null}
+[15:59:00] load: 6.28 6.49 5.24 | free: 25 GB | start A3clip_s17_r1
+RESULT {"run_id": "A3clip_s17_r1", "status": "ok", "num_params": 671365, "val_em": 0.261, "val_value_nll": 1.430177, "val_in_prompt": 1.0, "train_seconds": 198.6, "sealed": null}
+[16:02:33] ARM STOPPED EARLY after A3clip_s17_r1 (val_em=0.261 < 0.90): 9/9 no longer reachable
+[16:02:33] A4
+[16:02:33] load: 5.37 6.21 5.42 | free: 25 GB | start A4cpu_300_s7_a

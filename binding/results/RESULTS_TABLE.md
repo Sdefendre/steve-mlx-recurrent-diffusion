@@ -128,3 +128,5 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 122 | `A1cos_s7_r1` | R4-A1cos | replay 0.5 + warmup 500 + cosine @12k (repeat 1) | 671365 | 7 | 12000 | 0.239 | [0.214, 0.266] | 1.393 | 1.000 |  | 185 | ok |
 | 123 | `A2lr25_s7_r1` | R4-A2lr25 | replay 0.5 + lr 2.5e-4 @12k (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 183 | ok |
 | 124 | `A2lr25_s17_r1` | R4-A2lr25 | replay 0.5 + lr 2.5e-4 @12k (repeat 1) | 671365 | 17 | 12000 | 0.271 | [0.244, 0.299] | 1.401 | 1.000 |  | 188 | ok |
+| 125 | `A3clip_s7_r1` | R4-A3clip | replay 0.5 + grad clip 1.0 @12k (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.001 | 1.000 |  | 198 | ok |
+| 126 | `A3clip_s17_r1` | R4-A3clip | replay 0.5 + grad clip 1.0 @12k (repeat 1) | 671365 | 17 | 12000 | 0.261 | [0.235, 0.289] | 1.430 | 1.000 |  | 199 | ok |
