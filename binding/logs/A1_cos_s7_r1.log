@@ -1,0 +1,13 @@
+{"step": 1000, "train_loss_ema": 0.4186, "val_em": 0.256, "val_value_nll": 1.90209, "val_in_prompt": 0.993, "pairs": 2, "val_em_by_n": {"4": 0.256}, "t": 10.2}
+{"step": 2000, "train_loss_ema": 0.00886, "val_em": 0.359, "val_value_nll": 3.47778, "val_in_prompt": 0.998, "pairs": 2, "val_em_by_n": {"4": 0.359}, "t": 21.4}
+{"step": 3000, "train_loss_ema": 0.00057, "val_em": 0.372, "val_value_nll": 3.77685, "val_in_prompt": 0.997, "pairs": 2, "val_em_by_n": {"4": 0.372}, "t": 32.7}
+{"step": 4000, "train_loss_ema": 0.00662, "val_em": 1.0, "val_value_nll": 0.00191, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 48.5}
+{"step": 5000, "train_loss_ema": 0.00036, "val_em": 1.0, "val_value_nll": 0.00054, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 64.2}
+{"step": 6000, "train_loss_ema": 0.00023, "val_em": 1.0, "val_value_nll": 0.00033, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 79.6}
+{"step": 7000, "train_loss_ema": 0.00014, "val_em": 1.0, "val_value_nll": 0.00023, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 94.9}
+{"step": 8000, "train_loss_ema": 0.00011, "val_em": 1.0, "val_value_nll": 0.00018, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 110.2}
+{"step": 9000, "train_loss_ema": 8e-05, "val_em": 1.0, "val_value_nll": 0.00014, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 125.5}
+{"step": 10000, "train_loss_ema": 7e-05, "val_em": 1.0, "val_value_nll": 0.00012, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 140.8}
+{"step": 11000, "train_loss_ema": 7e-05, "val_em": 1.0, "val_value_nll": 0.00011, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 156.1}
+{"step": 12000, "train_loss_ema": 7e-05, "val_em": 1.0, "val_value_nll": 0.00011, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 171.4}
+RESULT {"run_id": "A1_cos_s7_r1", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.00011, "val_in_prompt": 1.0, "train_seconds": 169.2, "sealed": null}

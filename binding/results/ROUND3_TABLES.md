@@ -15,12 +15,22 @@ All EM are val (N=1,000 per cell) unless the section says sealed. Params are 671
 | A0 reference (E12k) | 27 | r1 | gpu | 0.244 | [0.218, 0.272] | no | — | 168 | a8fe7915 | 0fbc30d1 |
 | A0 reference (E12k) | 27 | r2 | gpu | 0.264 | [0.238, 0.292] | no | — | 168 | a8fe7915 | 775c0b00 |
 | A0 reference (E12k) | 27 | r3 | gpu | 0.262 | [0.236, 0.290] | no | — | 169 | a8fe7915 | d619cee7 |
+| A1 warmup+cosine | 7 | r1 | gpu | 1.000 | [0.996, 1.000] | yes | 4000 | 169 | 5591926a | d280d0cd |
+| A1 warmup+cosine | 7 | r2 | gpu | 1.000 | [0.996, 1.000] | yes | 4000 | 169 | 5591926a | b1715521 |
+| A1 warmup+cosine | 7 | r3 | gpu | 1.000 | [0.996, 1.000] | yes | 4000 | 168 | 5591926a | 4595690a |
+| A1 warmup+cosine | 17 | r1 | gpu | 0.240 | [0.215, 0.267] | no | — | 170 | 36ae1f26 | c4d1e45f |
+| A1 warmup+cosine | 17 | r2 | gpu | 0.249 | [0.223, 0.277] | no | — | 176 | 36ae1f26 | 300054c0 |
+| A1 warmup+cosine | 17 | r3 | gpu | 0.240 | [0.215, 0.267] | no | — | 169 | 36ae1f26 | 190c25ca |
+| A1 warmup+cosine | 27 | r1 | gpu | 0.254 | [0.228, 0.282] | no | — | 169 | a8fe7915 | bc134266 |
+| A1 warmup+cosine | 27 | r2 | gpu | 0.253 | [0.227, 0.281] | no | — | 189 | a8fe7915 | e07efb7b |
+| A1 warmup+cosine | 27 | r3 | gpu | 0.263 | [0.237, 0.291] | no | — | 169 | a8fe7915 | e6ab864a |
 | A0 reference on CPU | 7 | a | cpu | 0.999 | [0.994, 1.000] | yes | 8000 | 444 | 5591926a | d608a3f9 |
 | A0 reference on CPU | 7 | b | cpu | 0.999 | [0.994, 1.000] | yes | 8000 | 439 | 5591926a | d608a3f9 |
 
 | arm | runs escaped | min val EM | mean val EM |
 | --- | ---: | ---: | ---: |
 | A0 reference (E12k) | 4/9 | 0.244 | 0.605 |
+| A1 warmup+cosine | 3/9 | 0.240 | 0.500 |
 
 ## B/C. Per-N val grid (alphabet 16 unless noted)
 
