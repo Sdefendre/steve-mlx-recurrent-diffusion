@@ -575,5 +575,46 @@
     "est_train_pflop_total": 2.131,
     "est_train_pflop_to_0.95": 0.226,
     "note": ""
+  },
+  {
+    "family": "gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1)",
+    "N": 24,
+    "alphabet": "26",
+    "seed": 27,
+    "run_id": "B1_N24_alph26_60k_s27",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        11500,
+        4
+      ],
+      [
+        19250,
+        8
+      ],
+      [
+        30750,
+        16
+      ],
+      [
+        31750,
+        24
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 39000,
+    "total_steps": 60000,
+    "train_seconds": 2507.4,
+    "final_val_em": 0.974,
+    "est_train_pflop_total": 1.526,
+    "est_train_pflop_to_0.95": 0.637,
+    "note": ""
   }
 ]
