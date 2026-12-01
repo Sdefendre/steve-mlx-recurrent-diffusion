@@ -1,0 +1,6 @@
+[15:45:41] A1
+[15:45:41] load: 4.07 3.66 3.28 | free: 26 GB | start A1cos_s7_r1
+RESULT {"run_id": "A1cos_s7_r1", "status": "ok", "num_params": 671365, "val_em": 0.239, "val_value_nll": 1.393322, "val_in_prompt": 1.0, "train_seconds": 185.0, "sealed": null}
+[15:48:57] ARM STOPPED EARLY after A1cos_s7_r1 (val_em=0.239 < 0.90): 9/9 no longer reachable
+[15:48:58] A2
+[15:48:58] load: 4.86 4.33 3.64 | free: 26 GB | start A2lr25_s7_r1
