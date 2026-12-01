@@ -4,3 +4,11 @@ RESULT {"run_id": "A1cos_s7_r1", "status": "ok", "num_params": 671365, "val_em":
 [15:48:57] ARM STOPPED EARLY after A1cos_s7_r1 (val_em=0.239 < 0.90): 9/9 no longer reachable
 [15:48:58] A2
 [15:48:58] load: 4.86 4.33 3.64 | free: 26 GB | start A2lr25_s7_r1
+RESULT {"run_id": "A2lr25_s7_r1", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.000114, "val_in_prompt": 1.0, "train_seconds": 183.0, "sealed": null}
+[15:52:10] load: 6.25 5.38 4.24 | free: 26 GB | start A2lr25_s17_r1
+RESULT {"run_id": "A2lr25_s17_r1", "status": "ok", "num_params": 671365, "val_em": 0.271, "val_value_nll": 1.401247, "val_in_prompt": 1.0, "train_seconds": 188.4, "sealed": null}
+[15:55:32] ARM STOPPED EARLY after A2lr25_s17_r1 (val_em=0.271 < 0.90): 9/9 no longer reachable
+[15:55:32] A2 escapes: 1
+[15:55:32] A2b skipped (k=1)
+[15:55:32] A3
+[15:55:32] load: 6.62 5.81 4.64 | free: 25 GB | start A3clip_s7_r1

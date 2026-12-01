@@ -126,3 +126,5 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 120 | `Cpilot_N24_alph26_60k_s7_rerun` | C-pilot | PILOT (seed 7, val only): N=24, alphabet 26 (a-z / A-Z), gated 1,2,4,8,16,24 @0.9 + replay 0.5, 60k | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 3277 | ok |
 | 121 | `smoke_r4_clip_det` | smoke | smoke: clip 1.0 + det-embed + det-attn | 671365 | 7 | 200 | 0.267 | [0.241, 0.295] | 1.757 | 1.000 |  | 3 | ok |
 | 122 | `A1cos_s7_r1` | R4-A1cos | replay 0.5 + warmup 500 + cosine @12k (repeat 1) | 671365 | 7 | 12000 | 0.239 | [0.214, 0.266] | 1.393 | 1.000 |  | 185 | ok |
+| 123 | `A2lr25_s7_r1` | R4-A2lr25 | replay 0.5 + lr 2.5e-4 @12k (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 183 | ok |
+| 124 | `A2lr25_s17_r1` | R4-A2lr25 | replay 0.5 + lr 2.5e-4 @12k (repeat 1) | 671365 | 17 | 12000 | 0.271 | [0.244, 0.299] | 1.401 | 1.000 |  | 188 | ok |
