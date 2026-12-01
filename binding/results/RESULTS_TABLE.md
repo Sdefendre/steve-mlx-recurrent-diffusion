@@ -119,3 +119,5 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 113 | `A2_replay_s27_r2_rerun` | A2 | E12k + replay 0.5 (repeat 2) | 671365 | 27 | 12000 | 0.955 | [0.940, 0.966] | 0.126 | 1.000 |  | 162 | ok |
 | 114 | `A2_replay_s27_r3_rerun` | A2 | E12k + replay 0.5 (repeat 3) | 671365 | 27 | 12000 | 0.723 | [0.694, 0.750] | 0.559 | 1.000 |  | 162 | ok |
 | 115 | `Breplay_gated16_60k_s7` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2193 | ok |
+| 116 | `Breplay_gated16_60k_s17` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) |  | 17 | 60000 |  |  |  |  |  |  | **failed**: interrupted: the shared Mac rebooted at 11:41 while this run was at step ~42k/60 |
+| 117 | `Breplay_gated16_60k_s17_rerun` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) | 671365 | 17 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2770 | ok |
