@@ -1,0 +1,13 @@
+{"step": 1000, "train_loss_ema": 0.4165, "val_em": 0.25, "val_value_nll": 2.799, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.25}, "t": 30.3}
+{"step": 2000, "train_loss_ema": 0.36694, "val_em": 0.256, "val_value_nll": 2.88256, "val_in_prompt": 0.971, "pairs": 2, "val_em_by_n": {"4": 0.256}, "t": 65.3}
+{"step": 3000, "train_loss_ema": 0.10362, "val_em": 0.272, "val_value_nll": 3.95284, "val_in_prompt": 0.956, "pairs": 2, "val_em_by_n": {"4": 0.272}, "t": 100.6}
+{"step": 4000, "train_loss_ema": 0.7, "val_em": 0.413, "val_value_nll": 1.36451, "val_in_prompt": 0.998, "pairs": 4, "val_em_by_n": {"4": 0.413}, "t": 141.3}
+{"step": 5000, "train_loss_ema": 0.38657, "val_em": 0.652, "val_value_nll": 0.77084, "val_in_prompt": 0.998, "pairs": 4, "val_em_by_n": {"4": 0.652}, "t": 182.0}
+{"step": 6000, "train_loss_ema": 0.26079, "val_em": 0.735, "val_value_nll": 0.55534, "val_in_prompt": 0.998, "pairs": 4, "val_em_by_n": {"4": 0.735}, "t": 222.2}
+{"step": 7000, "train_loss_ema": 0.18032, "val_em": 0.834, "val_value_nll": 0.35972, "val_in_prompt": 0.999, "pairs": 4, "val_em_by_n": {"4": 0.834}, "t": 261.6}
+{"step": 8000, "train_loss_ema": 0.06309, "val_em": 0.948, "val_value_nll": 0.1211, "val_in_prompt": 0.998, "pairs": 4, "val_em_by_n": {"4": 0.948}, "t": 300.9}
+{"step": 9000, "train_loss_ema": 0.01128, "val_em": 0.996, "val_value_nll": 0.02875, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.996}, "t": 340.2}
+{"step": 10000, "train_loss_ema": 0.00095, "val_em": 1.0, "val_value_nll": 0.00075, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 1.0}, "t": 380.0}
+{"step": 11000, "train_loss_ema": 0.00117, "val_em": 0.999, "val_value_nll": 0.0036, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.999}, "t": 419.2}
+{"step": 12000, "train_loss_ema": 0.00212, "val_em": 0.999, "val_value_nll": 0.00383, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.999}, "t": 458.8}
+RESULT {"run_id": "A0cpu_E12k_s7_a", "status": "ok", "num_params": 671365, "val_em": 0.999, "val_value_nll": 0.003828, "val_in_prompt": 1.0, "train_seconds": 443.6, "sealed": null}
