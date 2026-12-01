@@ -1,3 +1,5 @@
 {"gate": {"step": 500, "from": 1, "to": 2, "probe_em": 1.0}}
 {"step": 3000, "train_loss_ema": 0.33903, "val_em": 0.062, "val_value_nll": 5.25577, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.248, "8": 0.129, "16": 0.056, "24": 0.062}, "t": 37.4}
 {"step": 6000, "train_loss_ema": 0.3151, "val_em": 0.039, "val_value_nll": 5.38125, "val_in_prompt": 1.0, "pairs": 2, "val_em_by_n": {"4": 0.251, "8": 0.114, "16": 0.048, "24": 0.039}, "t": 74.9}
+{"gate": {"step": 8250, "from": 2, "to": 4, "probe_em": 0.914}}
+{"step": 9000, "train_loss_ema": 0.44035, "val_em": 0.055, "val_value_nll": 4.56164, "val_in_prompt": 0.999, "pairs": 4, "val_em_by_n": {"4": 0.567, "8": 0.212, "16": 0.105, "24": 0.055}, "t": 112.5}
