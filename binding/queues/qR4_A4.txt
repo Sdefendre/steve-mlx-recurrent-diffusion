@@ -1,0 +1,14 @@
+--run-id A4cpu_300_s7_a --group R4-A4 --factor "determinism: CPU 300 steps (repeat a)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --device cpu
+--run-id A4cpu_300_s7_b --group R4-A4 --factor "determinism: CPU 300 steps (repeat b)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --device cpu
+--run-id A4cpu_300_s17_a --group R4-A4 --factor "determinism: CPU 300 steps (repeat a)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 17 --device cpu
+--run-id A4cpu_300_s17_b --group R4-A4 --factor "determinism: CPU 300 steps (repeat b)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 17 --device cpu
+--run-id A4cpu_300_s27_a --group R4-A4 --factor "determinism: CPU 300 steps (repeat a)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27 --device cpu
+--run-id A4cpu_300_s27_b --group R4-A4 --factor "determinism: CPU 300 steps (repeat b)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 27 --device cpu
+--run-id A4gpu_default_300_s7_a --group R4-A4 --factor "determinism: GPU 300 steps, default (repeat a)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 
+--run-id A4gpu_default_300_s7_b --group R4-A4 --factor "determinism: GPU 300 steps, default (repeat b)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 
+--run-id A4gpu_detembed_300_s7_a --group R4-A4 --factor "determinism: GPU 300 steps, detembed (repeat a)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --det-embed
+--run-id A4gpu_detembed_300_s7_b --group R4-A4 --factor "determinism: GPU 300 steps, detembed (repeat b)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --det-embed
+--run-id A4gpu_detattn_300_s7_a --group R4-A4 --factor "determinism: GPU 300 steps, detattn (repeat a)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --det-attn
+--run-id A4gpu_detattn_300_s7_b --group R4-A4 --factor "determinism: GPU 300 steps, detattn (repeat b)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --det-attn
+--run-id A4gpu_detboth_300_s7_a --group R4-A4 --factor "determinism: GPU 300 steps, detboth (repeat a)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --det-embed --det-attn
+--run-id A4gpu_detboth_300_s7_b --group R4-A4 --factor "determinism: GPU 300 steps, detboth (repeat b)" --steps 300 --eval-every 300 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --seed 7 --det-embed --det-attn

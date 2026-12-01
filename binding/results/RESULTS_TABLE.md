@@ -124,3 +124,4 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 118 | `Breplay_gated16_60k_s27` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) | 671365 | 27 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2158 | ok |
 | 119 | `Cpilot_N24_alph26_60k_s7` | C-pilot | PILOT N=24 alphabet 26 |  | 7 |  |  |  |  |  |  |  | **failed**: bug: train_exp.py --alphabet choices were hard-coded to {8,16}; argparse rejecte |
 | 120 | `Cpilot_N24_alph26_60k_s7_rerun` | C-pilot | PILOT (seed 7, val only): N=24, alphabet 26 (a-z / A-Z), gated 1,2,4,8,16,24 @0.9 + replay 0.5, 60k | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 3277 | ok |
+| 121 | `smoke_r4_clip_det` | smoke | smoke: clip 1.0 + det-embed + det-attn | 671365 | 7 | 200 | 0.267 | [0.241, 0.295] | 1.757 | 1.000 |  | 3 | ok |
