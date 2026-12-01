@@ -1,0 +1,299 @@
+{
+  "split": "sealed_test",
+  "decoder": "binding fast_eval (== prepare.generate_answer)",
+  "groups": [
+    {
+      "prefix": "Breplay_gated16_60k",
+      "n_pairs": 16,
+      "alphabet": "16",
+      "baseline_in_prompt": 0.0625,
+      "baseline_global_chance": 0.0625,
+      "per_seed": [
+        {
+          "seed": 7,
+          "checkpoint": "Breplay_gated16_60k_s7",
+          "num_params": 671365,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 17,
+          "checkpoint": "Breplay_gated16_60k_s17_rerun",
+          "num_params": 671365,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 27,
+          "checkpoint": "Breplay_gated16_60k_s27",
+          "num_params": 671365,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        }
+      ],
+      "em_mean": 1.0,
+      "em_sd": 0.0,
+      "em_mean_ci95_t_over_seeds": [
+        1.0,
+        1.0
+      ],
+      "pooled_correct": 3000,
+      "pooled_n": 3000,
+      "pooled_ci95": [
+        0.998721,
+        1.0
+      ],
+      "cross_length": [
+        {
+          "seed": 7,
+          "alphabet": "16",
+          "n_pairs": 2,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 9.332636185032827e-302,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 7,
+          "alphabet": "16",
+          "n_pairs": 4,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 7,
+          "alphabet": "16",
+          "n_pairs": 6,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 7,
+          "alphabet": "16",
+          "n_pairs": 8,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 7,
+          "alphabet": "16",
+          "n_pairs": 12,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 17,
+          "alphabet": "16",
+          "n_pairs": 2,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 9.332636185032827e-302,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 17,
+          "alphabet": "16",
+          "n_pairs": 4,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 17,
+          "alphabet": "16",
+          "n_pairs": 6,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 17,
+          "alphabet": "16",
+          "n_pairs": 8,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 17,
+          "alphabet": "16",
+          "n_pairs": 12,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 27,
+          "alphabet": "16",
+          "n_pairs": 2,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 9.332636185032827e-302,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 27,
+          "alphabet": "16",
+          "n_pairs": 4,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 27,
+          "alphabet": "16",
+          "n_pairs": 6,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 27,
+          "alphabet": "16",
+          "n_pairs": 8,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        },
+        {
+          "seed": 27,
+          "alphabet": "16",
+          "n_pairs": 12,
+          "em": 1.0,
+          "correct": 1000,
+          "n": 1000,
+          "ci95": [
+            0.996173,
+            1.0
+          ],
+          "p_vs_in_prompt": 0.0,
+          "in_prompt": 1.0,
+          "value_nll": 0.0
+        }
+      ]
+    }
+  ]
+}

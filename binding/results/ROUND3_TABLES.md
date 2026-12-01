@@ -52,3 +52,13 @@ All EM are val (N=1,000 per cell) unless the section says sealed. Params are 671
 | `Breplay_gated16_60k_s7` | B-replay | 7 | 60000 | 2193 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | yes |
 | `Breplay_gated16_60k_s17` | B-replay | | | | failed: interrupted: the shared Mac rebooted at 11:41 while this run |
 | `Breplay_gated16_60k_s17_rerun` | B-replay | 17 | 60000 | 2770 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | yes |
+| `Breplay_gated16_60k_s27` | B-replay | 27 | 60000 | 2158 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | yes |
+| `Cpilot_N24_alph26_60k_s7` | C-pilot | | | | failed: bug: train_exp.py --alphabet choices were hard-coded to {8,1 |
+
+## Sealed test, frozen final (N=1,000 per cell, evaluated once)
+
+| config | seed | N=2 | N=4 | N=6 | N=8 | N=12 | N=16 |
+| --- | ---: | --- | --- | --- | --- | --- | --- |
+| `Breplay_gated16_60k` | 7 | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] |
+| `Breplay_gated16_60k` | 17 | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] |
+| `Breplay_gated16_60k` | 27 | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] |
