@@ -1,0 +1,2 @@
+{"step": 300, "train_loss_ema": 0.78085, "val_em": 0.24, "val_value_nll": 1.80793, "val_in_prompt": 0.999, "pairs": 4, "val_em_by_n": {"4": 0.24}, "t": 6.1}
+RESULT {"run_id": "A4gpu_detattn_300_s7_a", "status": "ok", "num_params": 671365, "val_em": 0.24, "val_value_nll": 1.807932, "val_in_prompt": 0.999, "train_seconds": 5.8, "sealed": null}

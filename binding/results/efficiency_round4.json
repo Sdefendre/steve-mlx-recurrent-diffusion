@@ -1,0 +1,620 @@
+[
+  {
+    "family": "fixed curriculum 1->2->4 (R1, round 1)",
+    "N": 4,
+    "alphabet": "8",
+    "seed": 7,
+    "run_id": "R1_curric+rope_s7",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        1000,
+        2
+      ],
+      [
+        5000,
+        4
+      ]
+    ],
+    "eval_every": 1000,
+    "first_step_val_ge_0.95": 15000,
+    "total_steps": 20000,
+    "train_seconds": 275.8,
+    "final_val_em": 0.998,
+    "est_train_pflop_total": 0.156,
+    "est_train_pflop_to_0.95": 0.113,
+    "note": "train s INCLUDES periodic eval (round-1 logging)"
+  },
+  {
+    "family": "fixed curriculum 1->2->4 (R1, round 1)",
+    "N": 4,
+    "alphabet": "8",
+    "seed": 17,
+    "run_id": "R1_curric+rope_s17",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        1000,
+        2
+      ],
+      [
+        5000,
+        4
+      ]
+    ],
+    "eval_every": 1000,
+    "first_step_val_ge_0.95": 9000,
+    "total_steps": 20000,
+    "train_seconds": 274.6,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.156,
+    "est_train_pflop_to_0.95": 0.061,
+    "note": "train s INCLUDES periodic eval (round-1 logging)"
+  },
+  {
+    "family": "fixed curriculum 1->2->4 (R1, round 1)",
+    "N": 4,
+    "alphabet": "8",
+    "seed": 27,
+    "run_id": "R1_curric+rope_s27",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        1000,
+        2
+      ],
+      [
+        5000,
+        4
+      ]
+    ],
+    "eval_every": 1000,
+    "first_step_val_ge_0.95": 13000,
+    "total_steps": 20000,
+    "train_seconds": 278.0,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.156,
+    "est_train_pflop_to_0.95": 0.095,
+    "note": "train s INCLUDES periodic eval (round-1 logging)"
+  },
+  {
+    "family": "prop. curriculum + replay 0.5 @12k (round 3, repeat 1)",
+    "N": 4,
+    "alphabet": "8",
+    "seed": 7,
+    "run_id": "A2_replay_s7_r1",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        600,
+        2
+      ],
+      [
+        3000,
+        4
+      ]
+    ],
+    "eval_every": 1000,
+    "first_step_val_ge_0.95": 5000,
+    "total_steps": 12000,
+    "train_seconds": 170.9,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.094,
+    "est_train_pflop_to_0.95": 0.039,
+    "note": ""
+  },
+  {
+    "family": "prop. curriculum + replay 0.5 @12k (round 3, repeat 1)",
+    "N": 4,
+    "alphabet": "8",
+    "seed": 17,
+    "run_id": "A2_replay_s17_r1",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        600,
+        2
+      ],
+      [
+        3000,
+        4
+      ]
+    ],
+    "eval_every": 1000,
+    "first_step_val_ge_0.95": 4000,
+    "total_steps": 12000,
+    "train_seconds": 174.9,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.094,
+    "est_train_pflop_to_0.95": 0.031,
+    "note": ""
+  },
+  {
+    "family": "prop. curriculum + replay 0.5 @12k (round 3, repeat 1)",
+    "N": 4,
+    "alphabet": "8",
+    "seed": 27,
+    "run_id": "A2_replay_s27_r1_rerun",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        600,
+        2
+      ],
+      [
+        3000,
+        4
+      ]
+    ],
+    "eval_every": 1000,
+    "first_step_val_ge_0.95": 5000,
+    "total_steps": 12000,
+    "train_seconds": 162.3,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.094,
+    "est_train_pflop_to_0.95": 0.039,
+    "note": ""
+  },
+  {
+    "family": "gated 1,2,4,8 (round 2)",
+    "N": 8,
+    "alphabet": "8",
+    "seed": 7,
+    "run_id": "N8_gated_40k_s7",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        2750,
+        4
+      ],
+      [
+        6250,
+        8
+      ]
+    ],
+    "eval_every": 2000,
+    "first_step_val_ge_0.95": 14000,
+    "total_steps": 40000,
+    "train_seconds": 889.8,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.548,
+    "est_train_pflop_to_0.95": 0.16,
+    "note": ""
+  },
+  {
+    "family": "gated 1,2,4,8 (round 2)",
+    "N": 8,
+    "alphabet": "8",
+    "seed": 17,
+    "run_id": "N8_gated_40k_s17",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        4500,
+        4
+      ],
+      [
+        7250,
+        8
+      ]
+    ],
+    "eval_every": 2000,
+    "first_step_val_ge_0.95": 8000,
+    "total_steps": 40000,
+    "train_seconds": 860.2,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.537,
+    "est_train_pflop_to_0.95": 0.059,
+    "note": ""
+  },
+  {
+    "family": "gated 1,2,4,8 (round 2)",
+    "N": 8,
+    "alphabet": "8",
+    "seed": 27,
+    "run_id": "N8_gated_40k_s27",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        2500,
+        4
+      ],
+      [
+        9750,
+        8
+      ]
+    ],
+    "eval_every": 2000,
+    "first_step_val_ge_0.95": 10000,
+    "total_steps": 40000,
+    "train_seconds": 837.9,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.527,
+    "est_train_pflop_to_0.95": 0.08,
+    "note": ""
+  },
+  {
+    "family": "gated 1,2,4,8,16 (round 2)",
+    "N": 16,
+    "alphabet": "16",
+    "seed": 7,
+    "run_id": "N16_gated_60k_s7",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        2750,
+        4
+      ],
+      [
+        6250,
+        8
+      ],
+      [
+        10250,
+        16
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 18000,
+    "total_steps": 60000,
+    "train_seconds": 2399.1,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 1.506,
+    "est_train_pflop_to_0.95": 0.323,
+    "note": ""
+  },
+  {
+    "family": "gated 1,2,4,8,16 (round 2)",
+    "N": 16,
+    "alphabet": "16",
+    "seed": 17,
+    "run_id": "N16_gated_60k_s17",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        6250,
+        4
+      ],
+      [
+        40250,
+        8
+      ],
+      [
+        42000,
+        16
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 48000,
+    "total_steps": 60000,
+    "train_seconds": 1405.4,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 0.861,
+    "est_train_pflop_to_0.95": 0.523,
+    "note": ""
+  },
+  {
+    "family": "gated 1,2,4,8,16 (round 2)",
+    "N": 16,
+    "alphabet": "16",
+    "seed": 27,
+    "run_id": "N16_gated_60k_s27",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        11250,
+        4
+      ],
+      [
+        20000,
+        8
+      ],
+      [
+        39750,
+        16
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": null,
+    "total_steps": 60000,
+    "train_seconds": 1610.0,
+    "final_val_em": 0.87,
+    "est_train_pflop_total": 1.003,
+    "est_train_pflop_to_0.95": null,
+    "note": ""
+  },
+  {
+    "family": "gated 1..16 + replay 0.5 (round 3)",
+    "N": 16,
+    "alphabet": "16",
+    "seed": 7,
+    "run_id": "Breplay_gated16_60k_s7",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        6000,
+        4
+      ],
+      [
+        12000,
+        8
+      ],
+      [
+        17500,
+        16
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 21000,
+    "total_steps": 60000,
+    "train_seconds": 2192.6,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 1.364,
+    "est_train_pflop_to_0.95": 0.265,
+    "note": ""
+  },
+  {
+    "family": "gated 1..16 + replay 0.5 (round 3)",
+    "N": 16,
+    "alphabet": "16",
+    "seed": 17,
+    "run_id": "Breplay_gated16_60k_s17_rerun",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        2250,
+        4
+      ],
+      [
+        3000,
+        8
+      ],
+      [
+        4000,
+        16
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 15000,
+    "total_steps": 60000,
+    "train_seconds": 2769.8,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 1.61,
+    "est_train_pflop_to_0.95": 0.343,
+    "note": "seed 17 = rerun after the reboot"
+  },
+  {
+    "family": "gated 1..16 + replay 0.5 (round 3)",
+    "N": 16,
+    "alphabet": "16",
+    "seed": 27,
+    "run_id": "Breplay_gated16_60k_s27",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        6000,
+        4
+      ],
+      [
+        16000,
+        8
+      ],
+      [
+        16750,
+        16
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 24000,
+    "total_steps": 60000,
+    "train_seconds": 2158.3,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 1.348,
+    "est_train_pflop_to_0.95": 0.334,
+    "note": ""
+  },
+  {
+    "family": "gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1)",
+    "N": 24,
+    "alphabet": "26",
+    "seed": 7,
+    "run_id": "Cpilot_N24_alph26_60k_s7_rerun",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        8250,
+        4
+      ],
+      [
+        11250,
+        8
+      ],
+      [
+        13000,
+        16
+      ],
+      [
+        14250,
+        24
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 18000,
+    "total_steps": 60000,
+    "train_seconds": 3276.7,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 2.069,
+    "est_train_pflop_to_0.95": 0.291,
+    "note": ""
+  },
+  {
+    "family": "gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1)",
+    "N": 24,
+    "alphabet": "26",
+    "seed": 17,
+    "run_id": "B1_N24_alph26_60k_s17",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        4500,
+        4
+      ],
+      [
+        9250,
+        8
+      ],
+      [
+        12000,
+        16
+      ],
+      [
+        12500,
+        24
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 15000,
+    "total_steps": 60000,
+    "train_seconds": 3533.1,
+    "final_val_em": 0.922,
+    "est_train_pflop_total": 2.131,
+    "est_train_pflop_to_0.95": 0.226,
+    "note": ""
+  },
+  {
+    "family": "gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1)",
+    "N": 24,
+    "alphabet": "26",
+    "seed": 27,
+    "run_id": "B1_N24_alph26_60k_s27",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        11500,
+        4
+      ],
+      [
+        19250,
+        8
+      ],
+      [
+        30750,
+        16
+      ],
+      [
+        31750,
+        24
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 39000,
+    "total_steps": 60000,
+    "train_seconds": 2507.4,
+    "final_val_em": 0.974,
+    "est_train_pflop_total": 1.526,
+    "est_train_pflop_to_0.95": 0.637,
+    "note": ""
+  }
+]

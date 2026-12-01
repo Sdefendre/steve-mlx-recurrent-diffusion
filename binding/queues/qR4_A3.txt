@@ -1,0 +1,9 @@
+--run-id A3clip_s7_r1 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 7
+--run-id A3clip_s17_r1 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 17
+--run-id A3clip_s27_r1 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 27
+--run-id A3clip_s7_r2 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 7
+--run-id A3clip_s17_r2 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 17
+--run-id A3clip_s27_r2 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 27
+--run-id A3clip_s7_r3 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 7
+--run-id A3clip_s17_r3 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 17
+--run-id A3clip_s27_r3 --group R4-A3clip --factor "replay 0.5 + grad clip 1.0 @12k (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --clip 1.0 --seed 27

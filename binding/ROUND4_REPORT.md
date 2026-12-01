@@ -1,0 +1,109 @@
+# Round 4: reliable cheap escape, N=24 sealed, N=32 probe, efficiency per length
+
+Follow-up to [`ROUND3_REPORT.md`](ROUND3_REPORT.md).
+
+* Pre-registration, including the timestamped post-hoc log: [`results/PREREG_round4.md`](results/PREREG_round4.md).
+* Selection: [`results/SELECTION_round4.md`](results/SELECTION_round4.md).
+* Tables: [`results/ROUND4_TABLES.md`](results/ROUND4_TABLES.md) and [`results/EFFICIENCY_round4.md`](results/EFFICIENCY_round4.md).
+* Every run, including failures: [`results/RESULTS_TABLE.md`](results/RESULTS_TABLE.md).
+
+All models are the RoPE variant of the unchanged ResearchModel, **671,365 params**. `max_length` goes up to 160 (N=32); RoPE has no position table, so the count is unchanged. Seeds are 7/17/27. Decisions use val, and the sealed test is used only for frozen finals.
+
+## Verdict
+
+{{VERDICT}}
+
+## A. Escape stochasticity at 4 pairs (alphabet 8, 12k steps)
+
+**Pre-registered arms** (escape := final official val EM ≥ 0.90; an arm stops at its first non-escape):
+
+| arm (single factor vs replay 0.5) | runs | result | per run |
+| --- | ---: | --- | --- |
+| reference: replay 0.5 (round 3) | 9 | 7/9 | |
+| A1: + warmup 500 + cosine | 1 | **stopped, 0/1** | s7 r1 0.239 |
+| A2: + lr 2.5e-4 | 2 | **stopped, 1/2** | s7 r1 1.000, s17 r1 0.271 |
+| A2b: + lr 1e-4 | 0 | not run (pre-registered condition: A2 must escape ≥ 4 runs first; it escaped 1) | |
+| A3: + grad clip 1.0 | 2 | **stopped, 1/2** | s7 r1 1.000, s17 r1 0.261. Pre-clip norm mean about 1.0, max 28–94, clipped on 37–38% of steps |
+
+**Answer to "a budget ≤ 12k that escapes 9/9": no.** None of the three levers survived even two seeds.
+
+### A4. Determinism (pre-registered)
+
+Same seed and config, 2 repeats each. The batch-stream hash was identical across every pair.
+
+| variant | device | steps | weight hashes equal | first differing per-step loss |
+| --- | --- | ---: | --- | --- |
+| default | CPU (seeds 7, 17, 27) | 300 | **yes** (3/3 seeds) | none |
+| default kernels | GPU | 300 | no | step index 1 |
+| explicit attention (`--det-attn`) | GPU | 300 | no | step index 2 |
+| **one-hot embedding (`--det-embed`)** | GPU | 300 | **yes** | none |
+| both | GPU | 300 | yes | none |
+| **one-hot embedding, confirmation** | GPU | 3,000 | **yes** (val EM 0.267 and value NLL 1.453609 in both repeats) | none |
+
+* **The GPU nondeterminism comes from the embedding lookup's backward pass.** A gather's gradient is a scatter-add, which accumulates in nondeterministic order on Metal.
+* **The fix keeps the math identical.** Replacing the lookup with a one-hot × weight matmul produces the same forward outputs (max abs diff 0.0) and the same parameter tree (671,365 params). Training becomes bit-reproducible on GPU, with no measurable slowdown (300 steps: 4.7 s vs 4.8 s).
+* **The fused attention kernel is not the source.** Switching it to explicit attention alone does not help.
+* The CPU path is also deterministic, but about 2.8× slower.
+
+### A5. POST-HOC: replay + deterministic GPU at 12k (not pre-registered; not counted as the A success)
+
+| seed | val EM repeat a / b | weight hashes a == b | escape step (first 1k eval ≥ 0.9) |
+| ---: | --- | --- | ---: |
+| 7 | 1.000 / 1.000 | yes | 4,000 |
+| 17 | 1.000 / 1.000 | yes | 4,000 |
+| 27 | 0.977 / 0.977 | yes | 9,000 |
+
+* **6/6 runs escape, and each seed's repeats are bit-identical.** With the deterministic kernel, "escape" is a fixed property of the seed (initialisation + data order) rather than a lottery, and all three seeds escape at 12k.
+* **The honest reading is narrower than "reliable at 12k".**
+  * It does show that the run-to-run variance seen in rounds 3–4 came from kernel nondeterminism.
+  * It does **not** show that a fresh seed would escape. Under nondeterministic kernels, the same seeds escaped about 70% of the time with replay.
+  * Confirming "reliable" needs a pre-registered test on fresh seeds, for example 10 new seeds with replay + `--det-embed` at 12k.
+
+
+## B. Long lists
+
+### B1. N = 24 (alphabet 26)
+
+* **Alphabet 26:** keys `a–z`, values `A–Z`. The in-prompt baseline is 1/24 and global chance is 1/26.
+* **Length:** prompts are 100 bytes, with `max_length` 128. Params: 671,365.
+* **Recipe:** gated curriculum 1,2,4,8,16,24 @0.9 + replay 0.5, 60k steps.
+
+| seed | run | gate → 24 pairs at step | final val N=2 / 4 / 8 / 16 / 24 | val target | train s |
+| ---: | --- | ---: | --- | --- | ---: |
+| 7 | round-3 pilot `Cpilot_N24_alph26_60k_s7_rerun` | 14,250 | 0.998 / 1.000 / 1.000 / 1.000 / 1.000 | met | 3,277 |
+| 17 | `B1_N24_alph26_60k_s17` | 12,500 | 0.963 / 0.957 / 0.957 / **0.939** / **0.922** | **missed** | 3,533 |
+| 27 | `B1_N24_alph26_60k_s27` | 31,750 | 0.997 / 0.986 / 0.982 / 0.987 / 0.974 | met | 2,507 |
+
+**Seed 17 learned the task and then destabilized.**
+
+* It was at 1.000 on every N at 30k–36k steps. Two loss spikes (around 24k, and 39k onward) then left it at 0.96–0.97 on N=24, and the final eval at 60k caught a dip (0.922).
+* The constant learning rate is the likely culprit. A decaying LR, or checkpoint averaging at the end, would probably fix it, but that is untested here.
+* No mid-run checkpoint was saved or selected. The pre-registered frozen final is the 60k step.
+
+**Sealed** (frozen finals = final 60k checkpoints, N = 1,000 per cell, evaluated once):
+
+| seed | N=2 | N=4 | N=8 | N=16 | N=24 |
+| ---: | --- | --- | --- | --- | --- |
+| 7 | 0.999 [0.994, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] | 1.000 [0.996, 1.000] |
+| 17 | 0.967 [0.954, 0.976] | 0.968 [0.955, 0.977] | 0.956 [0.941, 0.967] | 0.929 [0.911, 0.943] | 0.927 [0.909, 0.942] |
+| 27 | 0.996 [0.990, 0.998] | 0.993 [0.986, 0.997] | 0.980 [0.969, 0.987] | 0.983 [0.973, 0.989] | 0.979 [0.968, 0.986] |
+
+* **Pooled over the 3 seeds:**
+  * N=2: 2962/3000 [0.983, 0.991]
+  * N=4: 2961/3000 [0.982, 0.990]
+  * N=8: 2936/3000 [0.973, 0.983]
+  * N=16: 2912/3000 [0.964, 0.976]
+  * N=24: 2906/3000 [0.962, 0.974]
+  * All 15 cells together: 14,677/15,000 [0.976, 0.981]
+* The in-prompt baselines run from 0.5 (N=2) to 0.042 (N=24).
+
+{{B2}}
+
+
+## C. Efficiency per length
+
+{{C_SECTION}}
+
+## Incidents
+
+{{INCIDENTS}}

@@ -1,0 +1,9 @@
+--run-id A2lr10_s7_r1 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 7
+--run-id A2lr10_s17_r1 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 17
+--run-id A2lr10_s27_r1 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 1)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 27
+--run-id A2lr10_s7_r2 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 7
+--run-id A2lr10_s17_r2 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 17
+--run-id A2lr10_s27_r2 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 2)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 27
+--run-id A2lr10_s7_r3 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 7
+--run-id A2lr10_s17_r3 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 17
+--run-id A2lr10_s27_r3 --group R4-A2lr10 --factor "replay 0.5 + lr 1e-4 @12k (repeat 3)" --steps 12000 --eval-every 1000 --curriculum 1:0.05,2:0.25,4 --pos rope --replay 0.5 --lr 1e-4 --seed 27
