@@ -196,6 +196,7 @@ seeds 7/17/27**: 18,000/18,000 correct, 95% CI [0.99979, 1.0].
 * Escaping the 4-pair plateau within ≤ 12k steps is still a lottery. The cause is MLX GPU kernel nondeterminism: same seed,
   same data, 3 repeats gave 1.000 / 0.413 / 0.261. CPU runs are bit-identical.
 * The best lever tested (replay) escapes on 7/9 runs at 12k, not 9/9.
+* An exploratory pilot at 24 pairs (alphabet `a–z`/`A–Z`; seed 7, val only) reached 1.000 at N = 4, 8, 16 and 24.
 
 Attention scales quadratically with total context; recurrent depth multiplies
 compute. Start small. The project does not set a memory cap or run a background
