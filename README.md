@@ -4,16 +4,17 @@
 [![Backend: Apple Silicon MLX + PyTorch Port](https://img.shields.io/badge/Backend-MLX%20%2B%20PyTorch%20Port-orange.svg)](colab/)
 [![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-A tiny, custom, randomly initialized research model for Apple Silicon. This is
-an implementation of the mechanisms in the proposed diagram, not a pretrained
+A tiny, custom, randomly initialized research model for Apple Silicon.
+
+This is an implementation of the mechanisms in the proposed diagram, not a pretrained
 chatbot or evidence that the combined architecture improves intelligence.
 Default dimensions give fewer than one million parameters. No model download,
 API service, or personal-data collection is involved.
 
 > **Open-Source Research Invitation:** This repository is open source under the
 > [MIT License](LICENSE). Negative results, single-factor ablations, and
-> further ablations of the associative-recall binding result are all welcome — see
-> [CONTRIBUTING.md](CONTRIBUTING.md) for open problems and verification rules.
+> further ablations of the associative-recall binding result are all welcome.
+> See [CONTRIBUTING.md](CONTRIBUTING.md) for open problems and verification rules.
 
 ## Run on your Mac
 
@@ -117,6 +118,8 @@ shape flow, not image/audio understanding.
 - `colab/`: separately validated PyTorch port and Google Colab notebook (not MLX on NVIDIA).
 - `RESEARCH_DIRECTIONS.md`: future research directions including JGAR (Jacobian-Guided Adaptive Recurrence; untested hypothesis).
 - `requirements.txt`: runtime dependencies.
+- `CONTRIBUTING.md`: verification rules, open problems, and how to report results.
+- `LICENSE`: MIT.
 - `EXPERIMENT_REPORT.md`: full technical report, architecture mapping, and measured Apple M4 Pro results.
 - `VALIDATION.md`: build-session sandbox failure record and native Metal verification summary.
 - `results/` and `checkpoints/`: raw training/evaluation logs, structured JSON outputs, and small (`2.6 MiB`) safetensors checkpoints.
@@ -224,3 +227,7 @@ encouraged! Key open challenges include:
   multimodal adapters, and GPU runs on [`colab/`](colab/).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE) to get started.
+
+## License
+
+[MIT](LICENSE) © Steve Defendre
