@@ -84,8 +84,8 @@ FAMILIES = [
      "seed 17 = rerun after the reboot"),
     ("gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1)", 24, "26",
      {7: "Cpilot_N24_alph26_60k_s7_rerun", 17: "B1_N24_alph26_60k_s17", 27: "B1_N24_alph26_60k_s27"}, ""),
-    ("gated 1..32 + replay 0.5 (round 4 B2 probe, 60k)", 32, "32", {s: f"B2_N32_alph32_60k_s{s}" for s in SEEDS}, "probe, val only"),
-    ("gated 1..32 + replay 0.5 (round 4 B2 probe, 90k retry)", 32, "32", {s: f"B2_N32_alph32_90k_s{s}" for s in SEEDS}, "probe, val only"),
+    ("gated 1..32 + replay 0.5 (round 4 B2 probe, 60k; rerun after worktree loss)", 32, "32", {s: f"B2_N32_alph32_60k_s{s}_rerun" for s in SEEDS}, "probe, val only"),
+    ("gated 1..32 + replay 0.5 (round 4 B2 probe, 90k retry)", 32, "32", {s: f"B2_N32_alph32_90k_s{s}_rerun" for s in SEEDS}, "probe, val only"),
 ]
 
 

@@ -616,5 +616,50 @@
     "est_train_pflop_total": 1.526,
     "est_train_pflop_to_0.95": 0.637,
     "note": ""
+  },
+  {
+    "family": "gated 1..32 + replay 0.5 (round 4 B2 probe, 60k; rerun after worktree loss)",
+    "N": 32,
+    "alphabet": "32",
+    "seed": 7,
+    "run_id": "B2_N32_alph32_60k_s7_rerun",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        4750,
+        4
+      ],
+      [
+        12000,
+        8
+      ],
+      [
+        14500,
+        16
+      ],
+      [
+        15000,
+        24
+      ],
+      [
+        15500,
+        32
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 21000,
+    "total_steps": 60000,
+    "train_seconds": 4479.0,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 2.714,
+    "est_train_pflop_to_0.95": 0.476,
+    "note": "probe, val only"
   }
 ]

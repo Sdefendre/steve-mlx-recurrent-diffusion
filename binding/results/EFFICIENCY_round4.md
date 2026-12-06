@@ -24,6 +24,7 @@
 | 24 | gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1) | 7 | 0→1, 500→2, 8250→4, 11250→8, 13000→16, 14250→24 | 3000 | 18000 | 60000 | 3277 | 1.000 | 0.291 | 2.069 |  |
 | 24 | gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1) | 17 | 0→1, 500→2, 4500→4, 9250→8, 12000→16, 12500→24 | 3000 | 15000 | 60000 | 3533 | 0.922 | 0.226 | 2.131 |  |
 | 24 | gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1) | 27 | 0→1, 500→2, 11500→4, 19250→8, 30750→16, 31750→24 | 3000 | 39000 | 60000 | 2507 | 0.974 | 0.637 | 1.526 |  |
+| 32 | gated 1..32 + replay 0.5 (round 4 B2 probe, 60k; rerun after worktree loss) | 7 | 0→1, 500→2, 4750→4, 12000→8, 14500→16, 15000→24, 15500→32 | 3000 | 21000 | 60000 | 4479 | 1.000 | 0.476 | 2.714 | probe, val only |
 
 ## Medians over the seeds that reached val ≥ 0.95 at N (steps / est. PFLOP to first reach)
 
@@ -35,3 +36,4 @@
 | gated 1,2,4,8,16 (round 2) | 16 | 2/3 | 33,000 | 0.423 | 1.00 |
 | gated 1..16 + replay 0.5 (round 3) | 16 | 3/3 | 21,000 | 0.334 | 1.00 |
 | gated 1..24 + replay 0.5 (round 3 pilot s7 + round 4 B1) | 24 | 3/3 | 18,000 | 0.291 | 1.50 |
+| gated 1..32 + replay 0.5 (round 4 B2 probe, 60k; rerun after worktree loss) | 32 | 1/1 | 21,000 | 0.476 | 2.04 |
