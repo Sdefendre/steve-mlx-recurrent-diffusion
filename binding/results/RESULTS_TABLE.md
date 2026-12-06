@@ -124,3 +124,33 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 118 | `Breplay_gated16_60k_s27` | B-replay | gated 1,2,4,8,16 @0.9 + replay 0.5 (60k) | 671365 | 27 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 2158 | ok |
 | 119 | `Cpilot_N24_alph26_60k_s7` | C-pilot | PILOT N=24 alphabet 26 |  | 7 |  |  |  |  |  |  |  | **failed**: bug: train_exp.py --alphabet choices were hard-coded to {8,16}; argparse rejecte |
 | 120 | `Cpilot_N24_alph26_60k_s7_rerun` | C-pilot | PILOT (seed 7, val only): N=24, alphabet 26 (a-z / A-Z), gated 1,2,4,8,16,24 @0.9 + replay 0.5, 60k | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 3277 | ok |
+| 121 | `smoke_r4_clip_det` | smoke | smoke: clip 1.0 + det-embed + det-attn | 671365 | 7 | 200 | 0.267 | [0.241, 0.295] | 1.757 | 1.000 |  | 3 | ok |
+| 122 | `A1cos_s7_r1` | R4-A1cos | replay 0.5 + warmup 500 + cosine @12k (repeat 1) | 671365 | 7 | 12000 | 0.239 | [0.214, 0.266] | 1.393 | 1.000 |  | 185 | ok |
+| 123 | `A2lr25_s7_r1` | R4-A2lr25 | replay 0.5 + lr 2.5e-4 @12k (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 183 | ok |
+| 124 | `A2lr25_s17_r1` | R4-A2lr25 | replay 0.5 + lr 2.5e-4 @12k (repeat 1) | 671365 | 17 | 12000 | 0.271 | [0.244, 0.299] | 1.401 | 1.000 |  | 188 | ok |
+| 125 | `A3clip_s7_r1` | R4-A3clip | replay 0.5 + grad clip 1.0 @12k (repeat 1) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.001 | 1.000 |  | 198 | ok |
+| 126 | `A3clip_s17_r1` | R4-A3clip | replay 0.5 + grad clip 1.0 @12k (repeat 1) | 671365 | 17 | 12000 | 0.261 | [0.235, 0.289] | 1.430 | 1.000 |  | 199 | ok |
+| 127 | `A4cpu_300_s7_a` | R4-A4 | determinism: CPU 300 steps (repeat a) | 671365 | 7 | 300 | 0.256 | [0.230, 0.284] | 1.813 | 0.998 |  | 13 | ok |
+| 128 | `A4cpu_300_s7_b` | R4-A4 | determinism: CPU 300 steps (repeat b) | 671365 | 7 | 300 | 0.256 | [0.230, 0.284] | 1.813 | 0.998 |  | 12 | ok |
+| 129 | `A4cpu_300_s17_a` | R4-A4 | determinism: CPU 300 steps (repeat a) | 671365 | 17 | 300 | 0.258 | [0.232, 0.286] | 1.705 | 0.982 |  | 12 | ok |
+| 130 | `A4cpu_300_s17_b` | R4-A4 | determinism: CPU 300 steps (repeat b) | 671365 | 17 | 300 | 0.258 | [0.232, 0.286] | 1.705 | 0.982 |  | 12 | ok |
+| 131 | `A4cpu_300_s27_a` | R4-A4 | determinism: CPU 300 steps (repeat a) | 671365 | 27 | 300 | 0.246 | [0.220, 0.274] | 1.817 | 0.978 |  | 13 | ok |
+| 132 | `A4cpu_300_s27_b` | R4-A4 | determinism: CPU 300 steps (repeat b) | 671365 | 27 | 300 | 0.246 | [0.220, 0.274] | 1.817 | 0.978 |  | 13 | ok |
+| 133 | `A4gpu_default_300_s7_a` | R4-A4 | determinism: GPU 300 steps, default (repeat a) | 671365 | 7 | 300 | 0.255 | [0.229, 0.283] | 1.838 | 1.000 |  | 5 | ok |
+| 134 | `A4gpu_default_300_s7_b` | R4-A4 | determinism: GPU 300 steps, default (repeat b) | 671365 | 7 | 300 | 0.254 | [0.228, 0.282] | 1.766 | 0.999 |  | 5 | ok |
+| 135 | `A4gpu_detembed_300_s7_a` | R4-A4 | determinism: GPU 300 steps, detembed (repeat a) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 5 | ok |
+| 136 | `A4gpu_detembed_300_s7_b` | R4-A4 | determinism: GPU 300 steps, detembed (repeat b) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 5 | ok |
+| 137 | `A4gpu_detattn_300_s7_a` | R4-A4 | determinism: GPU 300 steps, detattn (repeat a) | 671365 | 7 | 300 | 0.240 | [0.215, 0.267] | 1.808 | 0.999 |  | 6 | ok |
+| 138 | `A4gpu_detattn_300_s7_b` | R4-A4 | determinism: GPU 300 steps, detattn (repeat b) | 671365 | 7 | 300 | 0.270 | [0.243, 0.298] | 1.890 | 1.000 |  | 5 | ok |
+| 139 | `A4gpu_detboth_300_s7_a` | R4-A4 | determinism: GPU 300 steps, detboth (repeat a) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 4 | ok |
+| 140 | `A4gpu_detboth_300_s7_b` | R4-A4 | determinism: GPU 300 steps, detboth (repeat b) | 671365 | 7 | 300 | 0.243 | [0.217, 0.271] | 1.830 | 0.995 |  | 4 | ok |
+| 141 | `B1_N24_alph26_60k_s17` | R4-B1 | N=24 alphabet 26: gated 1,2,4,8,16,24 @0.9 + replay 0.5 (60k) | 671365 | 17 | 60000 | 0.922 | [0.904, 0.937] | 0.195 | 0.999 |  | 3533 | ok |
+| 142 | `B1_N24_alph26_60k_s27` | R4-B1 | N=24 alphabet 26: gated 1,2,4,8,16,24 @0.9 + replay 0.5 (60k) | 671365 | 27 | 60000 | 0.974 | [0.962, 0.982] | 0.127 | 1.000 |  | 2507 | ok |
+| 143 | `A4gpu_detembed_3000_s7_a` | R4-A4 | determinism confirm: GPU det-embed 3000 steps (repeat a) | 671365 | 7 | 3000 | 0.267 | [0.241, 0.295] | 1.454 | 1.000 |  | 47 | ok |
+| 144 | `A4gpu_detembed_3000_s7_b` | R4-A4 | determinism confirm: GPU det-embed 3000 steps (repeat b) | 671365 | 7 | 3000 | 0.267 | [0.241, 0.295] | 1.454 | 1.000 |  | 42 | ok |
+| 145 | `A5detemb_s7_a` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat a) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 146 | `A5detemb_s17_a` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat a) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 170 | ok |
+| 147 | `A5detemb_s27_a` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat a) | 671365 | 27 | 12000 | 0.977 | [0.966, 0.985] | 0.070 | 1.000 |  | 168 | ok |
+| 148 | `A5detemb_s7_b` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat b) | 671365 | 7 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 169 | ok |
+| 149 | `A5detemb_s17_b` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat b) | 671365 | 17 | 12000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 170 | ok |
+| 150 | `A5detemb_s27_b` | R4-A5 | POST-HOC: replay 0.5 + det-embed (deterministic GPU) @12k (repeat b) | 671365 | 27 | 12000 | 0.977 | [0.966, 0.985] | 0.070 | 1.000 |  | 169 | ok |

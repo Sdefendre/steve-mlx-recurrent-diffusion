@@ -1,0 +1,48 @@
+[15:45:41] A1
+[15:45:41] load: 4.07 3.66 3.28 | free: 26 GB | start A1cos_s7_r1
+RESULT {"run_id": "A1cos_s7_r1", "status": "ok", "num_params": 671365, "val_em": 0.239, "val_value_nll": 1.393322, "val_in_prompt": 1.0, "train_seconds": 185.0, "sealed": null}
+[15:48:57] ARM STOPPED EARLY after A1cos_s7_r1 (val_em=0.239 < 0.90): 9/9 no longer reachable
+[15:48:58] A2
+[15:48:58] load: 4.86 4.33 3.64 | free: 26 GB | start A2lr25_s7_r1
+RESULT {"run_id": "A2lr25_s7_r1", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.000114, "val_in_prompt": 1.0, "train_seconds": 183.0, "sealed": null}
+[15:52:10] load: 6.25 5.38 4.24 | free: 26 GB | start A2lr25_s17_r1
+RESULT {"run_id": "A2lr25_s17_r1", "status": "ok", "num_params": 671365, "val_em": 0.271, "val_value_nll": 1.401247, "val_in_prompt": 1.0, "train_seconds": 188.4, "sealed": null}
+[15:55:32] ARM STOPPED EARLY after A2lr25_s17_r1 (val_em=0.271 < 0.90): 9/9 no longer reachable
+[15:55:32] A2 escapes: 1
+[15:55:32] A2b skipped (k=1)
+[15:55:32] A3
+[15:55:32] load: 6.62 5.81 4.64 | free: 25 GB | start A3clip_s7_r1
+RESULT {"run_id": "A3clip_s7_r1", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.000515, "val_in_prompt": 1.0, "train_seconds": 197.9, "sealed": null}
+[15:59:00] load: 6.28 6.49 5.24 | free: 25 GB | start A3clip_s17_r1
+RESULT {"run_id": "A3clip_s17_r1", "status": "ok", "num_params": 671365, "val_em": 0.261, "val_value_nll": 1.430177, "val_in_prompt": 1.0, "train_seconds": 198.6, "sealed": null}
+[16:02:33] ARM STOPPED EARLY after A3clip_s17_r1 (val_em=0.261 < 0.90): 9/9 no longer reachable
+[16:02:33] A4
+[16:02:33] load: 5.37 6.21 5.42 | free: 25 GB | start A4cpu_300_s7_a
+RESULT {"run_id": "A4cpu_300_s7_a", "status": "ok", "num_params": 671365, "val_em": 0.256, "val_value_nll": 1.812765, "val_in_prompt": 0.998, "train_seconds": 12.9, "sealed": null}
+[16:03:01] load: 5.20 6.10 5.40 | free: 25 GB | start A4cpu_300_s7_b
+RESULT {"run_id": "A4cpu_300_s7_b", "status": "ok", "num_params": 671365, "val_em": 0.256, "val_value_nll": 1.812765, "val_in_prompt": 0.998, "train_seconds": 12.4, "sealed": null}
+[16:03:27] load: 5.22 6.03 5.40 | free: 25 GB | start A4cpu_300_s17_a
+RESULT {"run_id": "A4cpu_300_s17_a", "status": "ok", "num_params": 671365, "val_em": 0.258, "val_value_nll": 1.705162, "val_in_prompt": 0.982, "train_seconds": 12.5, "sealed": null}
+[16:03:53] load: 5.76 6.09 5.44 | free: 25 GB | start A4cpu_300_s17_b
+RESULT {"run_id": "A4cpu_300_s17_b", "status": "ok", "num_params": 671365, "val_em": 0.258, "val_value_nll": 1.705162, "val_in_prompt": 0.982, "train_seconds": 12.0, "sealed": null}
+[16:04:18] load: 5.74 6.05 5.44 | free: 25 GB | start A4cpu_300_s27_a
+RESULT {"run_id": "A4cpu_300_s27_a", "status": "ok", "num_params": 671365, "val_em": 0.246, "val_value_nll": 1.816725, "val_in_prompt": 0.978, "train_seconds": 13.0, "sealed": null}
+[16:04:45] load: 5.07 5.85 5.39 | free: 25 GB | start A4cpu_300_s27_b
+RESULT {"run_id": "A4cpu_300_s27_b", "status": "ok", "num_params": 671365, "val_em": 0.246, "val_value_nll": 1.816725, "val_in_prompt": 0.978, "train_seconds": 13.3, "sealed": null}
+[16:05:14] load: 6.00 6.01 5.46 | free: 25 GB | start A4gpu_default_300_s7_a
+RESULT {"run_id": "A4gpu_default_300_s7_a", "status": "ok", "num_params": 671365, "val_em": 0.255, "val_value_nll": 1.838499, "val_in_prompt": 1.0, "train_seconds": 4.8, "sealed": null}
+[16:05:31] load: 6.50 6.11 5.50 | free: 25 GB | start A4gpu_default_300_s7_b
+RESULT {"run_id": "A4gpu_default_300_s7_b", "status": "ok", "num_params": 671365, "val_em": 0.254, "val_value_nll": 1.766361, "val_in_prompt": 0.999, "train_seconds": 4.8, "sealed": null}
+[16:05:47] load: 5.73 5.95 5.46 | free: 25 GB | start A4gpu_detembed_300_s7_a
+RESULT {"run_id": "A4gpu_detembed_300_s7_a", "status": "ok", "num_params": 671365, "val_em": 0.243, "val_value_nll": 1.830165, "val_in_prompt": 0.995, "train_seconds": 4.7, "sealed": null}
+[16:06:04] load: 6.24 6.05 5.51 | free: 25 GB | start A4gpu_detembed_300_s7_b
+RESULT {"run_id": "A4gpu_detembed_300_s7_b", "status": "ok", "num_params": 671365, "val_em": 0.243, "val_value_nll": 1.830165, "val_in_prompt": 0.995, "train_seconds": 5.0, "sealed": null}
+[16:06:22] load: 6.54 6.12 5.54 | free: 24 GB | start A4gpu_detattn_300_s7_a
+RESULT {"run_id": "A4gpu_detattn_300_s7_a", "status": "ok", "num_params": 671365, "val_em": 0.24, "val_value_nll": 1.807932, "val_in_prompt": 0.999, "train_seconds": 5.8, "sealed": null}
+[16:06:42] load: 7.30 6.33 5.63 | free: 24 GB | start A4gpu_detattn_300_s7_b
+RESULT {"run_id": "A4gpu_detattn_300_s7_b", "status": "ok", "num_params": 671365, "val_em": 0.27, "val_value_nll": 1.890209, "val_in_prompt": 1.0, "train_seconds": 4.6, "sealed": null}
+[16:06:57] load: 6.78 6.27 5.62 | free: 24 GB | start A4gpu_detboth_300_s7_a
+RESULT {"run_id": "A4gpu_detboth_300_s7_a", "status": "ok", "num_params": 671365, "val_em": 0.243, "val_value_nll": 1.830165, "val_in_prompt": 0.995, "train_seconds": 4.4, "sealed": null}
+[16:07:12] load: 6.30 6.19 5.60 | free: 24 GB | start A4gpu_detboth_300_s7_b
+RESULT {"run_id": "A4gpu_detboth_300_s7_b", "status": "ok", "num_params": 671365, "val_em": 0.243, "val_value_nll": 1.830165, "val_in_prompt": 0.995, "train_seconds": 4.4, "sealed": null}
+[16:07:27] part A done

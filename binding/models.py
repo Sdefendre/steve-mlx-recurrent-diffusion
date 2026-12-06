@@ -19,6 +19,8 @@ import train as baseline_train  # autoresearch/train.py (on sys.path via common)
 from data import PAD
 
 Config = baseline_train.Config
+# Round-4 determinism-probe toggles (identical parameters and math; only the kernels differ).
+DET = {"embed": False, "attn": False}
 
 
 class RopeAttention(nn.MultiHeadAttention):
@@ -31,7 +33,14 @@ class RopeAttention(nn.MultiHeadAttention):
         k = mx.unflatten(self.key_proj(keys), -1, (self.num_heads, -1)).transpose(0, 2, 1, 3)
         v = mx.unflatten(self.value_proj(values), -1, (self.num_heads, -1)).transpose(0, 2, 1, 3)
         q, k = self.rope(q), self.rope(k)
-        o = mx.fast.scaled_dot_product_attention(q, k, v, scale=math.sqrt(1 / q.shape[-1]), mask=mask)
+        if DET["attn"]:
+            # explicit attention (no fused SDPA kernel): round-4 determinism probe
+            s = (q * math.sqrt(1 / q.shape[-1])) @ k.transpose(0, 1, 3, 2)
+            if mask is not None:
+                s = s + mask
+            o = mx.softmax(s, axis=-1) @ v
+        else:
+            o = mx.fast.scaled_dot_product_attention(q, k, v, scale=math.sqrt(1 / q.shape[-1]), mask=mask)
         return self.out_proj(o.transpose(0, 2, 1, 3).flatten(-2, -1))
 
 
@@ -50,7 +59,13 @@ class RopeResearchModel(baseline_train.ResearchModel):
     def __call__(self, ids, image=None, audio=None, adaptive=False, threshold=0.8, loops=None):
         c = self.config
         total_loops = c.loops if loops is None else loops
-        x = self.tokens(ids) + self.modality(mx.array(0))
+        if DET["embed"]:
+            # one-hot matmul instead of gather: its backward is a matmul, not a scatter-add (round-4 probe)
+            oh = (ids[..., None] == mx.arange(c.vocab)).astype(self.tokens.weight.dtype)
+            x = oh @ self.tokens.weight
+            x = x + (mx.array([1.0, 0.0, 0.0]) @ self.modality.weight)
+        else:
+            x = self.tokens(ids) + self.modality(mx.array(0))
         if image is not None or audio is not None:
             raise NotImplementedError("rope variant: text only")
         mask = mx.where((ids != PAD)[:, None, None, :], 0.0, -1e9)

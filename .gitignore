@@ -31,3 +31,9 @@ binding/checkpoints/*
 !binding/checkpoints/Breplay_gated16_60k_s7/
 !binding/checkpoints/Breplay_gated16_60k_s17_rerun/
 !binding/checkpoints/Breplay_gated16_60k_s27/
+!binding/checkpoints/B2_N32_alph32_60k_s7_rerun/
+!binding/checkpoints/B2_N32_alph32_90k_s7_rerun/
+!binding/checkpoints/B2_N32_alph32_60k_s17_rerun/
+!binding/checkpoints/B2_N32_alph32_60k_s27_rerun/
+!binding/checkpoints/B2_N32_alph32_90k_s17_rerun/
+!binding/checkpoints/B2_N32_alph32_90k_s27_rerun/

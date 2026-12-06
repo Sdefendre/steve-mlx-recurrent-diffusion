@@ -1,0 +1,4 @@
+{"step": 1000, "train_loss_ema": 0.70019, "val_em": 0.229, "val_value_nll": 1.69282, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.229}, "t": 12.1}
+{"step": 2000, "train_loss_ema": 0.60287, "val_em": 0.267, "val_value_nll": 1.47735, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.267}, "t": 27.4}
+{"step": 3000, "train_loss_ema": 0.58011, "val_em": 0.267, "val_value_nll": 1.45361, "val_in_prompt": 1.0, "pairs": 4, "val_em_by_n": {"4": 0.267}, "t": 42.7}
+RESULT {"run_id": "A4gpu_detembed_3000_s7_b", "status": "ok", "num_params": 671365, "val_em": 0.267, "val_value_nll": 1.453609, "val_in_prompt": 1.0, "train_seconds": 42.2, "sealed": null}

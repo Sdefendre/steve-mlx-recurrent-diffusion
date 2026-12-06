@@ -26,13 +26,16 @@ ALPHABETS = {
     "8": ("abcdefgh", "12345678"),
     "16": ("abcdefghijklmnop", "0123456789ABCDEF"),
     "26": ("abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),  # round 3: N=24 pilot only
+    # round 4: N=32 probe. Single ASCII bytes only; avoids the format characters ' ', '=', ';', '?'.
+    "32": ("abcdefghijklmnopqrstuvwxyz!#$%&*", "ABCDEFGHIJKLMNOPQRSTUVWXYZ012345"),
 }
 SPLIT_SIZE = 1000
 # every (N) that has val/sealed splits; training never emits these prompts
 # Round 2 used (3,4,5,6,7,8,16) for alphabets 8 and 16. Round 3 adds alphabet-16 N=2 and N=12
 # (one-model-for-all-lengths grid) and alphabet-26 splits for the N=24 pilot. Alphabet 8 is unchanged,
 # so the 4-pair recipes draw exactly the same training stream as in rounds 1-2.
-EVAL_NS = {"8": (3, 4, 5, 6, 7, 8), "16": (2, 3, 4, 5, 6, 7, 8, 12, 16), "26": (2, 4, 8, 16, 24)}
+EVAL_NS = {"8": (3, 4, 5, 6, 7, 8), "16": (2, 3, 4, 5, 6, 7, 8, 12, 16), "26": (2, 4, 8, 16, 24),
+           "32": (2, 4, 8, 16, 24, 32)}
 
 
 def make_row(rng: random.Random, n_pairs: int, alphabet: str = "8") -> dict:

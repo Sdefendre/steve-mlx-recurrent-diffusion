@@ -131,6 +131,7 @@ def run(args):
     t_start = time.time()
     if args.device == "cpu":
         mx.set_default_device(mx.cpu)
+    models.DET["embed"], models.DET["attn"] = args.det_embed, args.det_attn
     splits = prepare.build_splits()
     rng = random.Random(args.seed)
     mx.random.seed(args.seed)
@@ -169,7 +170,8 @@ def run(args):
     model.train()
     t_train = time.time()
     eval_seconds = 0.0
-    batch_hash = hashlib.sha256()  # identical across repeats <=> identical data order + corruption
+    batch_hash = hashlib.sha256()
+    gnorm_window, gnorm_all = [], []  # pre-clip grad norms (only when --clip)  # identical across repeats <=> identical data order + corruption
     loss_head = []  # exact per-step losses for the first 50 steps (repeat-divergence check)
     for step in range(args.steps):
         n_pairs = pairs_at(step)
@@ -207,7 +209,10 @@ def run(args):
         optimizer.learning_rate = lr_at(step, args)
         loss, grads = grad_fn(model, x, y, m)
         if args.clip:
-            grads, _ = optim.clip_grad_norm(grads, args.clip)
+            grads, gnorm = optim.clip_grad_norm(grads, args.clip)
+            gn = float(gnorm.item())  # PRE-clip global norm
+            gnorm_window.append(gn)
+            gnorm_all.append(gn)
         optimizer.update(model, grads)
         mx.eval(model.parameters(), optimizer.state, loss)
         lf = float(loss.item())
@@ -245,8 +250,13 @@ def run(args):
                           "val_em": round(fe["em"], 4), "val_value_nll": round(fe["value_nll"], 5),
                           "val_in_prompt": round(fe["in_prompt"], 4), "pairs": n_pairs,
                           "val_em_by_n": {str(n): round(v["em"], 4) for n, v in fes.items()},
+                          **({"preclip_gnorm_mean": round(sum(gnorm_window) / len(gnorm_window), 4),
+                              "preclip_gnorm_max": round(max(gnorm_window), 4),
+                              "frac_clipped": round(sum(g > args.clip for g in gnorm_window) / len(gnorm_window), 4)}
+                             if gnorm_window else {}),
                           "t": round(time.time() - t_train, 1)})
             print(json.dumps(curve[-1]), flush=True)
+            gnorm_window = []
     loop_seconds = time.time() - t_train
     train_seconds = loop_seconds - eval_seconds  # pure training time (periodic val evals excluded)
     model.eval()
@@ -289,6 +299,10 @@ def run(args):
         "wall_seconds": round(time.time() - t_start, 1),
         "target_n": target_n,
         "device": args.device,
+        "det_embed": args.det_embed, "det_attn": args.det_attn,
+        "preclip_gnorm": None if not gnorm_all else {
+            "mean": round(sum(gnorm_all) / len(gnorm_all), 4), "max": round(max(gnorm_all), 4),
+            "frac_clipped": round(sum(g > args.clip for g in gnorm_all) / len(gnorm_all), 4)},
         "batch_sha256": batch_hash.hexdigest(),
         "param_sha256": ph.hexdigest(),
         "loss_head": loss_head,
@@ -342,6 +356,8 @@ def main():
     ap.add_argument("--mix-ns", default=None, help="mixed-length training: comma list of pair counts sampled per row (overrides --curriculum)")
     ap.add_argument("--replay", type=float, default=0.0, help="prob. a row draws N ~ U{1..stage N} instead of the stage N")
     ap.add_argument("--device", choices=["gpu", "cpu"], default="gpu")
+    ap.add_argument("--det-embed", action="store_true", help="determinism probe: one-hot matmul embedding")
+    ap.add_argument("--det-attn", action="store_true", help="determinism probe: explicit (non-fused) attention")
     ap.add_argument("--init-from", default=None, help="warm-start checkpoint dir")
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--eval-sealed-test", action="store_true")
@@ -353,7 +369,8 @@ def main():
     try:
         record.update(run(args))
     except Exception as e:  # log failures too
-        record.update({"status": "failed", "error": repr(e), "traceback": traceback.format_exc()[-2000:]})
+        tb = traceback.format_exc()[-2000:].replace(str(HERE.parent), ".")  # repo-relative paths only
+        record.update({"status": "failed", "error": repr(e).replace(str(HERE.parent), "."), "traceback": tb})
         print(record["traceback"], file=sys.stderr)
     RUNS.parent.mkdir(parents=True, exist_ok=True)
     with RUNS.open("a") as f:
