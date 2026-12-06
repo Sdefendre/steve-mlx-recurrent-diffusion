@@ -21,6 +21,7 @@
 <circle cx="252.5" cy="71.25" r="4" fill="#2ca02c"><title>B1_N24_alph26_60k_s27: 39000</title></circle>
 <circle cx="320.0" cy="153.75" r="4" fill="#1f77b4"><title>B2_N32_alph32_60k_s7_rerun: 21000</title></circle>
 <circle cx="320.0" cy="126.25" r="4" fill="#d62728"><title>B2_N32_alph32_60k_s17_rerun: 27000</title></circle>
+<circle cx="320.0" cy="181.25" r="4" fill="#2ca02c"><title>B2_N32_alph32_60k_s27_rerun: 15000</title></circle>
 <text x="190" y="288" font-size="11" text-anchor="middle">N pairs (gated + replay family)</text>
 <text x="540" y="20" font-size="13" text-anchor="middle">train seconds (whole run, shared Mac)</text>
 <line x1="430" y1="250" x2="710" y2="250" stroke="#555"/>
@@ -31,18 +32,19 @@
 <text x="632.5" y="266" font-size="11" text-anchor="middle">24</text>
 <text x="700.0" y="266" font-size="11" text-anchor="middle">32</text>
 <text x="424" y="254.0" font-size="10" text-anchor="end">0</text>
-<text x="424" y="199.0" font-size="10" text-anchor="end">1,120</text>
-<text x="424" y="144.0" font-size="10" text-anchor="end">2,240</text>
-<text x="424" y="89.0" font-size="10" text-anchor="end">3,359</text>
-<text x="424" y="34.0" font-size="10" text-anchor="end">4,479</text>
-<circle cx="565.0" cy="142.30363920517973" r="4" fill="#1f77b4"><title>Breplay_gated16_60k_s7: 2192.6</title></circle>
-<circle cx="565.0" cy="113.95266800625137" r="4" fill="#d62728"><title>Breplay_gated16_60k_s17_rerun: 2769.8</title></circle>
-<circle cx="565.0" cy="143.9883902656843" r="4" fill="#2ca02c"><title>Breplay_gated16_60k_s27: 2158.3</title></circle>
-<circle cx="632.5" cy="89.05469970975665" r="4" fill="#1f77b4"><title>Cpilot_N24_alph26_60k_s7_rerun: 3276.7</title></circle>
-<circle cx="632.5" cy="76.46081714668452" r="4" fill="#d62728"><title>B1_N24_alph26_60k_s17: 3533.1</title></circle>
-<circle cx="632.5" cy="126.84125920964502" r="4" fill="#2ca02c"><title>B1_N24_alph26_60k_s27: 2507.4</title></circle>
-<circle cx="700.0" cy="30.0" r="4" fill="#1f77b4"><title>B2_N32_alph32_60k_s7_rerun: 4479.0</title></circle>
-<circle cx="700.0" cy="76.2987273945077" r="4" fill="#d62728"><title>B2_N32_alph32_60k_s17_rerun: 3536.4</title></circle>
+<text x="424" y="199.0" font-size="10" text-anchor="end">1,624</text>
+<text x="424" y="144.0" font-size="10" text-anchor="end">3,248</text>
+<text x="424" y="89.0" font-size="10" text-anchor="end">4,872</text>
+<text x="424" y="34.0" font-size="10" text-anchor="end">6,496</text>
+<circle cx="565.0" cy="175.74894173785884" r="4" fill="#1f77b4"><title>Breplay_gated16_60k_s7: 2192.6</title></circle>
+<circle cx="565.0" cy="156.2024166859078" r="4" fill="#d62728"><title>Breplay_gated16_60k_s17_rerun: 2769.8</title></circle>
+<circle cx="565.0" cy="176.9104902639883" r="4" fill="#2ca02c"><title>Breplay_gated16_60k_s27: 2158.3</title></circle>
+<circle cx="632.5" cy="139.03655814669438" r="4" fill="#1f77b4"><title>Cpilot_N24_alph26_60k_s7_rerun: 3276.7</title></circle>
+<circle cx="632.5" cy="130.3537289309628" r="4" fill="#d62728"><title>B1_N24_alph26_60k_s17: 3533.1</title></circle>
+<circle cx="632.5" cy="165.0884322327407" r="4" fill="#2ca02c"><title>B1_N24_alph26_60k_s27: 2507.4</title></circle>
+<circle cx="700.0" cy="98.32140383283306" r="4" fill="#1f77b4"><title>B2_N32_alph32_60k_s7_rerun: 4479.0</title></circle>
+<circle cx="700.0" cy="130.2419764488571" r="4" fill="#d62728"><title>B2_N32_alph32_60k_s17_rerun: 3536.4</title></circle>
+<circle cx="700.0" cy="30.0" r="4" fill="#2ca02c"><title>B2_N32_alph32_60k_s27_rerun: 6496.5</title></circle>
 <text x="570" y="288" font-size="11" text-anchor="middle">N pairs (gated + replay family)</text>
 <text x="380" y="292" font-size="10" text-anchor="middle">seed 7 blue · seed 17 red · seed 27 green</text>
 </svg>

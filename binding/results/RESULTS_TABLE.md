@@ -157,3 +157,4 @@ Every run is listed, including smoke tests and failures. **val** = frozen val sp
 | 151 | `B2_N32_alph32_60k_s7` | R4-B2 | PROBE N=32 alphabet 32 (seed 7, val only): gated 1..32 + replay 0.5 (60k) |  | 7 | 60000 |  |  |  |  |  |  | **failed**: LOST: the run started 2026-12-01 18:10; the machine later rebooted (2026-12-03 1 |
 | 152 | `B2_N32_alph32_60k_s7_rerun` | R4-B2 | PROBE N=32 alphabet 32 (seed 7, val only): gated 1..32 + replay 0.5 (60k) | 671365 | 7 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 4479 | ok |
 | 153 | `B2_N32_alph32_60k_s17_rerun` | R4-B2 | PROBE N=32 (val only), seed 17 at the budget that bound seed 7 (60k) | 671365 | 17 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 3536 | ok |
+| 154 | `B2_N32_alph32_60k_s27_rerun` | R4-B2 | PROBE N=32 (val only), seed 27 at the budget that bound seed 7 (60k) | 671365 | 27 | 60000 | 1.000 | [0.996, 1.000] | 0.000 | 1.000 |  | 6496 | ok |

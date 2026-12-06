@@ -4,3 +4,6 @@ remote:
 [21:52:53] committed: Round 4 B2 (rerun) N=32 probe seed 7 @60k: final val@32 = 1.0
 [21:52:53] load: 8.22 15.31 10.66 | free: 14 GB | start B2_N32_alph32_60k_s17_rerun
 RESULT {"run_id": "B2_N32_alph32_60k_s17_rerun", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 5e-05, "val_in_prompt": 1.0, "train_seconds": 3536.4, "sealed": null}
+[22:53:33] committed: Round 4 B2 (rerun) N=32 probe seed 17 @60k (val only): final val@32 = 1.0
+[22:53:33] load: 7.58 4.56 3.89 | free: 14 GB | start B2_N32_alph32_60k_s27_rerun
+RESULT {"run_id": "B2_N32_alph32_60k_s27_rerun", "status": "ok", "num_params": 671365, "val_em": 1.0, "val_value_nll": 0.0, "val_in_prompt": 1.0, "train_seconds": 6496.5, "sealed": null}
