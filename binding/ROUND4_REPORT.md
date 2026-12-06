@@ -106,4 +106,21 @@ Same seed and config, 2 repeats each. The batch-stream hash was identical across
 
 ## Incidents
 
-{{INCIDENTS}}
+* **Worktree loss (major).** The B2 N=32 probe (seed 7, 60k) was running when the shared Mac rebooted (2026-12-03 12:19). On 2026-12-05 20:33 the worktree was recreated from the pushed branch, deleting everything uncommitted:
+  * the probe's log and result;
+  * the driver logs;
+  * all git-ignored checkpoints, including the frozen B1 finals (`B1_N24_alph26_60k_s17`, `_s27`, and the seed-7 pilot `Cpilot_N24_alph26_60k_s7_rerun`).
+
+  What survived and what was done about it:
+  * The B1 **sealed numbers** had already been committed (`results/sealed_round4_B1.json`), so the result stands, but its weights are not reproducible.
+  * The lost probe is logged as failed. Its partial curve, read from the live log during the session, is attached in `runs.jsonl` and labelled as transcribed.
+  * B2 was rerun from scratch under the same pre-registered rules.
+  * From then on, every finished run is committed and pushed immediately by the driver (`commit_unit.sh`), and the probe checkpoints are tracked in git.
+* **PR state.** PR #4 was switched to "ready for review" at 2026-12-05 20:33, coinciding with the worktree recreation; I did not do it. It triggered a Codex review. Per the brief, I set it back to draft.
+* **Driver mistakes (no effect on results):**
+  * A stray placeholder waiter process was launched and killed within a minute.
+  * The first split of the part-B driver would have rerun B1; this was caught and fixed before the chain reached it.
+* **Disk guard (new this round).** Free space stayed between 12 and 26 GB, and the guard never paused a run.
+* **Shared machine.** The JGAR thread's training job ran during parts of A and B, so wall times are approximate. My own training stayed strictly one job at a time.
+* **Commit identity.** The configured git email is personal. All round-4 commits use the GitHub noreply identity, and a grep guard blocks personal paths and emails before each commit.
+  * Earlier-round branches on the remote still carry the personal email in 22 of my commits (`exp/break-recall-baseline`, `exp/scale-and-efficiency`, `exp/robust-length-general`; already squash-merged). This is flagged to the owner; nothing was rewritten or deleted.
