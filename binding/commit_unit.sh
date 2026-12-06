@@ -11,5 +11,5 @@ git add binding/logs binding/results binding/checkpoints 2>/dev/null
 if git diff --cached -U0 | grep -E '^\+' | grep -qiE '/Users/|stevesmacmini|@gmail|/private/(tmp|var)'; then
   echo "[$(date +%T)] commit_unit BLOCKED: personal detail in staged diff"; git reset -q; exit 1; fi
 NR=$(git log -1 --format=%ae e17a933)
-GIT_AUTHOR_NAME=Sdefendre GIT_AUTHOR_EMAIL="$NR" GIT_COMMITTER_NAME=Sdefendre GIT_COMMITTER_EMAIL="$NR" git commit -q -m "$1" && git push -q 2>&1 | tail -1
+GIT_AUTHOR_NAME=Sdefendre GIT_AUTHOR_EMAIL="$NR" GIT_COMMITTER_NAME=Sdefendre GIT_COMMITTER_EMAIL="$NR" git commit -q -m "$1" && git push -q origin "HEAD:$(git branch --show-current)" 2>&1 | tail -1
 echo "[$(date +%T)] committed: $1"
