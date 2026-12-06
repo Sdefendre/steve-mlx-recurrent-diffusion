@@ -99,3 +99,10 @@
 * 16:08: in A4, two GPU variants were bit-identical across 2 × 300-step repeats: `--det-embed` alone, and `--det-embed --det-attn`. `--det-attn` alone and the default were not. Per the pre-registration, the confirmation (2 × 3,000 steps, `--det-embed`, seed 7) runs next.
 * 16:10, **POST-HOC (not pre-registered):** **A5** = replay 0.5 + `--det-embed` at 12k, seeds 7/17/27 × 2 repeats (6 runs, no early stop). It measures whether *deterministic* GPU training escapes on every seed, and whether the repeat hashes match at full length. A5 is reported as a post-hoc finding. It does **not** count as the pre-registered A success, and nothing from A5 gets sealed.
 * 16:10, ordering: the part-B driver was split. B1 (seeds 17, 27) was already running and continues unchanged. After it, the A4 confirmation and A5 run, then B2 (`binding/round4_chain2.sh`, `round4_B2.sh`). This keeps one training job at a time. A bug in the first split, which would have rerun B1, was caught and fixed before the chain reached it.
+* 2026-12-05 20:35: **Worktree loss.** The B2 N=32 probe (seed 7, 60k) was running when the machine rebooted (2026-12-03 12:19). The worktree was then recreated from the pushed branch (2026-12-05 20:33).
+  * Everything uncommitted was deleted: the probe's log and result, driver logs, and the git-ignored checkpoints.
+  * The lost checkpoints include the frozen B1 finals for seeds 17 and 27 and the seed-7 pilot. Their sealed results had already been committed.
+  * The lost run is logged as failed. Its partial curve, read from the live log during the session, is attached and labelled as transcribed.
+  * **B2 is rerun from scratch** with the same pre-registered logic (`round4_B2_rerun.sh`, `*_rerun` ids).
+  * Every finished run is now committed and pushed immediately by the driver (`commit_unit.sh`), and the B2 checkpoints are tracked.
+* 2026-12-05 20:35: PR #4 had been switched from draft to "ready" at 2026-12-05 20:33 (not by me; it coincided with the worktree recreation). I switched it back to draft per the brief.
