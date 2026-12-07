@@ -616,5 +616,140 @@
     "est_train_pflop_total": 1.526,
     "est_train_pflop_to_0.95": 0.637,
     "note": ""
+  },
+  {
+    "family": "gated 1..32 + replay 0.5 (round 4 B2 probe, 60k; rerun after worktree loss)",
+    "N": 32,
+    "alphabet": "32",
+    "seed": 7,
+    "run_id": "B2_N32_alph32_60k_s7_rerun",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        4750,
+        4
+      ],
+      [
+        12000,
+        8
+      ],
+      [
+        14500,
+        16
+      ],
+      [
+        15000,
+        24
+      ],
+      [
+        15500,
+        32
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 21000,
+    "total_steps": 60000,
+    "train_seconds": 4479.0,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 2.714,
+    "est_train_pflop_to_0.95": 0.476,
+    "note": "probe, val only"
+  },
+  {
+    "family": "gated 1..32 + replay 0.5 (round 4 B2 probe, 60k; rerun after worktree loss)",
+    "N": 32,
+    "alphabet": "32",
+    "seed": 17,
+    "run_id": "B2_N32_alph32_60k_s17_rerun",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        17750,
+        4
+      ],
+      [
+        24000,
+        8
+      ],
+      [
+        24750,
+        16
+      ],
+      [
+        25250,
+        24
+      ],
+      [
+        25750,
+        32
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 27000,
+    "total_steps": 60000,
+    "train_seconds": 3536.4,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 2.164,
+    "est_train_pflop_to_0.95": 0.27,
+    "note": "probe, val only"
+  },
+  {
+    "family": "gated 1..32 + replay 0.5 (round 4 B2 probe, 60k; rerun after worktree loss)",
+    "N": 32,
+    "alphabet": "32",
+    "seed": 27,
+    "run_id": "B2_N32_alph32_60k_s27_rerun",
+    "stages": [
+      [
+        0,
+        1
+      ],
+      [
+        500,
+        2
+      ],
+      [
+        3250,
+        4
+      ],
+      [
+        9750,
+        8
+      ],
+      [
+        12250,
+        16
+      ],
+      [
+        12750,
+        24
+      ],
+      [
+        13250,
+        32
+      ]
+    ],
+    "eval_every": 3000,
+    "first_step_val_ge_0.95": 15000,
+    "total_steps": 60000,
+    "train_seconds": 6496.5,
+    "final_val_em": 1.0,
+    "est_train_pflop_total": 2.828,
+    "est_train_pflop_to_0.95": 0.246,
+    "note": "probe, val only"
   }
 ]
