@@ -11,7 +11,24 @@ All models are the RoPE variant of the unchanged ResearchModel, **671,365 params
 
 ## Verdict
 
-{{VERDICT}}
+| part | pre-registered question | answer |
+| --- | --- | --- |
+| **A** | Does some single lever escape the 4-pair plateau on **9/9** runs (3 seeds × 3 GPU repeats) at ≤ 12k? | **No.** A1 (replay + warmup/cosine) 0/1, A2 (replay + lr 2.5e-4) 1/2, A3 (replay + clip 1.0) 1/2. Each stopped at its first non-escape. A2b was not triggered. |
+| **A4** | Can training be made deterministic? | **Yes, on GPU too.** A one-hot-matmul embedding (in place of the gather, whose scatter-add backward was the nondeterministic op) gives bit-identical weights over 2 × 3,000 GPU steps. There is no speed cost and no parameter change. CPU is also bit-identical, but about 2.8× slower. |
+| A5 (post-hoc) | Replay + deterministic GPU at 12k | 6/6 escapes (3 seeds × 2 bit-identical repeats). Not the pre-registered success: it shows the variance was kernel nondeterminism, not that fresh seeds escape. |
+| **B1** | N=24 (alphabet 26): val ≥ 0.95 at every N ∈ {2, 4, 8, 16, 24} on 3/3 seeds, then sealed once | **Val target met on 2/3** (seed 17: 0.922 at N=24 after late instability; it was 1.000 at 30–36k). **Sealed N=24: 1.000 / 0.927 / 0.979**, pooled 2906/3000 [0.962, 0.974]. All 15 cells together: 14,677/15,000 [0.976, 0.981]. |
+| **B2** | N=32 probe (alphabet 32; val only) | **Binds on 3/3 seeds at 60k:** val 1.000 at every N ∈ {2, 4, 8, 16, 24, 32} for seeds 7, 17 and 27. Not sealed (not pre-registered). Note: the first seed-7 attempt was lost in the worktree incident and rerun. |
+| **C** | How does cost scale with N? | **Roughly linear.** Per-step compute is about linear in N (the attention share is ≤ 14% at N=32). Steps to first val ≥ 0.95 stay flat: medians 21k / 18k / 21k at N = 16 / 24 / 32. They are dominated by the seed-dependent early-gate wait. |
+
+**Now solved:**
+* A single gated + replay recipe, unchanged except for the alphabet and the final stage, learns associative recall up to 32 pairs (val 1.000 on 3/3 seeds) with under 1M params.
+* Training can be made bit-reproducible on Apple GPU.
+
+**Not solved:**
+* A *reliable* small-budget (≤ 12k) escape under nondeterministic kernels.
+* A pre-registered test of the deterministic recipe on fresh seeds.
+* Late-training stability at long N with a constant LR (B1 seed 17).
+* Sealed evidence at N=32.
 
 ## A. Escape stochasticity at 4 pairs (alphabet 8, 12k steps)
 
@@ -97,12 +114,60 @@ Same seed and config, 2 repeats each. The batch-stream hash was identical across
   * All 15 cells together: 14,677/15,000 [0.976, 0.981]
 * The in-prompt baselines run from 0.5 (N=2) to 0.042 (N=24).
 
-{{B2}}
+### B2. N = 32 probe (val only; never sealed)
+
+* **Alphabet 32.**
+  * Keys: `a–z` plus `! # $ % & *`.
+  * Values: `A–Z` plus `0–5`.
+  * All are single ASCII bytes that avoid the format characters.
+* **Baselines and length.** In-prompt baseline 1/32; global chance 1/32. Prompts are 132 bytes (135 tokens). `max_length` 160 is the largest used this round; RoPE adds no parameters, and the count is 671,365.
+* **Recipe.** Gated curriculum 1,2,4,8,16,24,32 @0.9 + replay 0.5, 60k steps.
+* **The first seed-7 run was lost** in the worktree loss (see Incidents). Its partial curve was transcribed: 32 pairs at 21.75k steps, val 0.949 at N=32 at 27k. Everything below is the from-scratch rerun.
+
+| seed | gate → 32 pairs at step | first val ≥ 0.95 at N=32 | final val N=2 / 4 / 8 / 16 / 24 / 32 | binds (≥ 0.95 at N=32) | train s |
+| ---: | ---: | ---: | --- | --- | ---: |
+| 7 | 15,500 | 21,000 | 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 | yes | 4,479 |
+| 17 | 25,750 | 27,000 | 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 | yes | 3,536 |
+| 27 | 13,250 | 15,000 | 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 | yes | 6,496 (overnight; heavier machine load) |
+
+* **Seed 7 bound at 60k, so the 90k retry was not needed.** Per the pre-registration, seeds 17 and 27 then ran on val. N=32 sealed was not pre-registered and was not run.
+
 
 
 ## C. Efficiency per length
 
-{{C_SECTION}}
+Full table: [`results/EFFICIENCY_round4.md`](results/EFFICIENCY_round4.md). Chart: [`results/efficiency_round4.svg`](results/efficiency_round4.svg), drawn as pure-python SVG with no plotting dependency.
+
+**How the numbers are measured.**
+* Steps are taken from logged eval curves (cadence 1k–3k), so "first ≥ 0.95" is quantised to the eval cadence.
+* Train seconds exclude periodic evaluation. The exception is round-1 `R1`, where they include it.
+* FLOPs are an **estimate**: 3 × forward × batch 32, on the padded stage length L = 4N+7. A forward pass is 9 block applications plus 4 output heads, and dense 12·d² per token per block plus 2·L²·d attention per block. The stage schedule is taken from the logged gate transitions.
+* All runs were on the shared, loaded Mac mini, so seconds are approximate.
+
+**Per-step cost:**
+
+| N | tokens L | est. GFLOP / training step | attention share of FLOPs |
+| ---: | ---: | ---: | ---: |
+| 4 | 23 | 8.6 | 2.7% |
+| 8 | 39 | 14.9 | 4.5% |
+| 16 | 71 | 28.2 | 7.9% |
+| 24 | 103 | 42.3 | 11.1% |
+| 32 | 135 | 57.4 | 14.1% |
+
+**Steps to first val ≥ 0.95 at the target N** (gated curriculum + replay 0.5; per seed 7 / 17 / 27):
+
+| N | steps | train s for the full 60k run |
+| ---: | --- | --- |
+| 16 (alphabet 16, round 3) | 21k / 15k / 24k | 2,193 / 2,770 / 2,158 |
+| 24 (alphabet 26) | 18k / 15k / 39k | 3,277 / 3,533 / 2,507 |
+| 32 (alphabet 32, B2 probe) | 21k / 27k / 15k | 4,479 / 3,536 / 6,496 |
+
+**Reading.**
+* **Per-step compute grows roughly linearly in N.** The dense part dominates, and the quadratic attention term is still under 15% at N=32. Per-step FLOPs at N=32 are 2.0× those at N=16.
+* **Steps-to-0.95 do not grow with N.** The median is 21k at N=16, 18k at N=24 and 21k at N=32. Step counts are dominated by the seed-dependent wait for the early (2- and 4-pair) gates. Once a stage binds, the longer stages pass their gates within a few hundred to a few thousand steps.
+* **Total cost to reach 0.95 therefore scales roughly linearly in N** (time and FLOPs), with large seed variance on top. It is neither quadratic nor worse in this range.
+* Wall-clock for a full 60k run grew from 2.2–2.8k s (N=16, 3 seeds) to 3.5–6.5k s (N=32, 3 seeds). The 6.5k s seed-27 run ran overnight under heavier machine load, so wall-clock is a noisy proxy here. The FLOP estimate gives 2.0× per step from N=16 to N=32.
+
 
 ## Incidents
 
