@@ -19,6 +19,9 @@ class ViewTests(unittest.TestCase):
         cls.forbidden = tasks.forbidden_prompts()
         cls.frozen = prepare.build_splits()["train"]
 
+    def test_frozen_four_pair_pool_excludes_all_forbidden_prompts(self):
+        self.assertTrue(self.forbidden.isdisjoint(row["prompt"] for row in self.frozen))
+
     def test_bijection_answers_and_held_out_exclusion(self):
         rows_rng = random.Random(99)
         views_rng = random.Random(4_000_136)

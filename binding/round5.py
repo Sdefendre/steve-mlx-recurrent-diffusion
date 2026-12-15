@@ -66,6 +66,8 @@ def completed(job):
     cfg = row["config"]
     if (row["status"] != "ok" or row["run_id"] != run_id or row["target_n"] != n
             or cfg["seed"] != seed or cfg["round5_arm"] != arm or cfg["steps"] != 12000
+            or cfg["batch"] != 32 or cfg["lr"] != 5e-4 or cfg["wd"] != 0.01
+            or cfg["bias_correction"] or cfg["warmup"] != 0 or cfg["schedule"] != "const"
             or row["alphabet"] != ("16" if n == 16 else "8") or row["sealed"] is not None
             or row["checkpoint"] != f"binding/checkpoints/{run_id}"
             or cfg["curriculum"] != STAGES[n] or cfg["gate"] != 0.9 or cfg["replay"] != 0.5

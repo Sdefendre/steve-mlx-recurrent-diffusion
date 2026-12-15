@@ -46,7 +46,7 @@ def score_round5():
         row = json.loads((round5.RESULTS / f"{run_id}.json").read_text())
         model = models.load(round5.ROOT / row["checkpoint"])
         digest = hashlib.sha256()
-        for _, value in sorted(tree_flatten(model.parameters())):
+        for _, value in sorted(tree_flatten(model.parameters()), key=lambda kv: kv[0]):
             digest.update(np.array(value).tobytes())
         if digest.hexdigest() != row["param_sha256"] or model.causal != (arm == "B"):
             raise SystemExit(f"Wrong weights or decoder for {run_id}")
