@@ -16,7 +16,7 @@ import mlx.core as mx
 import mlx.nn as nn
 
 import train as baseline_train  # autoresearch/train.py (on sys.path via common)
-from data import PAD
+from data import PAD, SEP
 
 Config = baseline_train.Config
 # Round-4 determinism-probe toggles (identical parameters and math; only the kernels differ).
@@ -56,7 +56,7 @@ class RopeResearchModel(baseline_train.ResearchModel):
         del self.positions  # relative positions only
         self.prelude, self.core, self.coda = RopeBlock(c), RopeBlock(c), RopeBlock(c)
 
-    def __call__(self, ids, image=None, audio=None, adaptive=False, threshold=0.8, loops=None):
+    def __call__(self, ids, image=None, audio=None, adaptive=False, threshold=0.8, loops=None, *, latent=False):
         c = self.config
         total_loops = c.loops if loops is None else loops
         if DET["embed"]:
@@ -74,7 +74,12 @@ class RopeResearchModel(baseline_train.ResearchModel):
         answer = (ids == 257).astype(mx.float32)
         for depth in range(total_loops):
             x = self.core(x, mask)
+            if latent and depth + 1 < total_loops:
+                continue
             z = self.norm(self.coda(x, mask))
+            if latent:
+                # One SEP per row. Avoid a gather/scatter backward on Metal.
+                return mx.sum(z * (ids == SEP)[..., None], axis=1)
             logits = self.output(z)
             pooled = mx.sum(z * answer[..., None], axis=1) / mx.maximum(answer.sum(axis=1, keepdims=True), 1)
             q = mx.sigmoid(self.controller(pooled)).squeeze(-1)
