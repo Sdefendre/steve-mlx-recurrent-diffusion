@@ -1,11 +1,48 @@
 """Render binding/results/runs.jsonl (every run, including failures) to binding/results/RESULTS_TABLE.md."""
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
 
+def round5_table():
+    """Render the new per-run JSON files without touching earlier tables."""
+    from round5 import RESULTS, grid
+
+    sealed_path = RESULTS / "sealed.jsonl"
+    sealed = {r["run_id"]: r for r in map(json.loads, sealed_path.read_text().splitlines())} if sealed_path.exists() else {}
+    order = [f"R5_smoke_N4_s99_{arm}" for arm in "ABC"] + ["R5_pilot_N4_s99_C"]
+    order += [job[0] for job in grid()]
+    lines = ["# Round 5 runs", "", "Seed 99 is for checks only. Wall time includes setup and validation. "
+             "The first gate requires 500 steps, so all 300-step smokes train on one pair.", "",
+             "| Run | Parameters | Steps | Wall s | Wall s / 1k | Final val EM | Escape | First ≥0.95 | Sealed EM [95% Wilson] |",
+             "| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |"]
+    for name in order:
+        path = RESULTS / f"{name}.json"
+        if not path.exists():
+            continue
+        row = json.loads(path.read_text())
+        if row["status"] != "ok":
+            lines.append(f"| [{name}]({path.name}) | failed | | | | | | | |")
+            continue
+        steps, wall, em = row["config"]["steps"], row["wall_seconds"], row["val_em"]
+        escape = first = score = "—"
+        if row["config"]["seed"] != 99:
+            escape = "yes" if em >= 0.90 else "no"
+            first = next((p["step"] for p in row["curve"] if p["val_em"] >= 0.95), "not reached")
+        if name in sealed:
+            low, high = sealed[name]["wilson_ci_95"]
+            score = f"{sealed[name]['em']:.3f} [{low:.4f}, {high:.4f}]"
+        lines.append(f"| [{name}]({path.name}) | {row['num_params']:,} | {steps:,} | {wall:.1f} | "
+                     f"{1000 * wall / steps:.1f} | {em:.3f} | {escape} | {first} | {score} |")
+    (RESULTS / "TABLE.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 def main():
+    if sys.argv[1:] == ["--round5"]:
+        return round5_table()
     rows = [json.loads(l) for l in (HERE / "results" / "runs.jsonl").read_text().splitlines() if l.strip()]
     sealed_by_run = {}
     sp = HERE / "results" / "sealed_test.json"

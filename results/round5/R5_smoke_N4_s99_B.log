@@ -1,0 +1,2 @@
+{"step": 300, "train_loss_ema": 0.002, "val_em": 0.248, "val_value_nll": 5.98192, "val_in_prompt": 1.0, "pairs": 1, "val_em_by_n": {"4": 0.248}, "preclip_gnorm_mean": 0.1854, "preclip_gnorm_max": 12.1681, "frac_clipped": 0.0533, "t": 3.4}
+RESULT {"run_id": "R5_smoke_N4_s99_B", "status": "ok", "num_params": 671365, "val_em": 0.248, "val_value_nll": 5.98192, "val_in_prompt": 1.0, "train_seconds": 3.3, "sealed": null}
