@@ -34,8 +34,18 @@ class RunnerTests(unittest.TestCase):
             self.assertNotIn("--eval-sealed-test", args)
             self.assertEqual(args[args.index("--clip") + 1], "1.0")
 
+    def test_sealed_gate_before_any_data_access(self):
+        import eval_sealed
+        with patch("round5.completed", side_effect=[True] * 26 + [False]), \
+                patch("tasks.split") as split, patch("models.load") as load:
+            with self.assertRaisesRegex(SystemExit, "all 27"):
+                eval_sealed.score_round5()
+            split.assert_not_called()
+            load.assert_not_called()
+
     def test_disk_and_training_lock(self):
-        with patch("round5.shutil.disk_usage") as disk:
+        with tempfile.TemporaryDirectory() as tmp, patch("round5.tempfile.gettempdir", return_value=tmp), \
+                patch("round5.shutil.disk_usage") as disk:
             disk.return_value.free = 3 * 1024**3 - 1
             with self.assertRaises(SystemExit):
                 round5.check_disk()
