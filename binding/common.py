@@ -92,6 +92,31 @@ def generate_batch(model, prompts: list[str], loops: int | None = None):
     return answers
 
 
+def next_token_batch(rows):
+    """Teacher force the value. Only SEP -> value and value -> EOS carry loss."""
+    prompts = [row["prompt"] for row in rows]
+    values = [encode(row["answer"]) for row in rows]
+    ids, ctx = batch_ids(prompts, values)
+    labels = [[PAD] * (c - 1) + v + [EOS] + [PAD] * (ids.shape[1] - c - 1)
+              for c, v in zip(ctx, values)]
+    labels = mx.array(labels)
+    return ids, labels, (labels != PAD).astype(mx.float32)
+
+
+def greedy_batch(model, prompts, loops=None):
+    """Arm B. Read SEP, then feed only the prediction back for the EOS step."""
+    ids, ctx = batch_ids(prompts, [[] for _ in prompts])
+    bi, c = mx.arange(len(prompts)), mx.array(ctx)
+    outputs, _ = model(ids, loops=loops)
+    logits = outputs[-1][bi, c - 1]
+    first = mx.argmax(restrict(logits), axis=-1).tolist()
+    ids, _ = batch_ids(prompts, [[t] for t in first])
+    outputs, _ = model(ids, loops=loops)
+    second = mx.argmax(restrict(outputs[-1][bi, c]), axis=-1).tolist()
+    answers = ["" if a == EOS else chr(a) + ("" if b == EOS else chr(b)) for a, b in zip(first, second)]
+    return answers, logits
+
+
 def value_logits(model, prompts: list[str], loops: int | None = None, depth: int = -1):
     """Logits at the value position for [prompt, SEP, MASK, MASK]."""
     ids, ctx = batch_ids(prompts)
@@ -107,11 +132,14 @@ def fast_eval(model, rows: list[dict], bs: int = 250, loops: int | None = None) 
     for s in range(0, len(rows), bs):
         chunk = rows[s : s + bs]
         prompts = [r["prompt"] for r in chunk]
-        preds = generate_batch(model, prompts, loops=loops)
+        if getattr(model, "causal", False):
+            preds, vl = greedy_batch(model, prompts, loops=loops)
+        else:
+            preds = generate_batch(model, prompts, loops=loops)
+            vl = value_logits(model, prompts, loops=loops)
         for r, p in zip(chunk, preds):
             correct += int(p == r["answer"])
             inp += int(p in parse(r["prompt"])[1])
-        vl = value_logits(model, prompts, loops=loops)
         y = mx.array([encode(r["answer"])[0] for r in chunk])
         l = nn.losses.cross_entropy(vl, y, reduction="sum")
         mx.eval(l)
