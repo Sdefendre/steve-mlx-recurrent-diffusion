@@ -1,0 +1,2 @@
+{"step": 200, "train_loss_ema": 0.01942, "val_em": 0.039, "val_value_nll": 6.14832, "val_in_prompt": 0.15, "pairs": 1, "val_em_by_n": {"4": 0.039}, "preclip_gnorm_mean": 0.7132, "preclip_gnorm_max": 22.5846, "frac_clipped": 0.125, "t": 2.4}
+RESULT {"run_id": "R5_parity_A", "status": "ok", "num_params": 671365, "val_em": 0.039, "val_value_nll": 6.14832, "val_in_prompt": 0.15, "train_seconds": 2.2, "sealed": null}
