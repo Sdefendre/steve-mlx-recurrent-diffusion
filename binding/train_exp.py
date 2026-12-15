@@ -35,7 +35,7 @@ import mlx.optimizers as optim
 from mlx.utils import tree_flatten
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import EOS, MASK, PAD, SEP, encode, fast_eval, prepare  # noqa: E402
+from common import EOS, MASK, PAD, SEP, encode, fast_eval, next_token_batch, prepare  # noqa: E402
 import train as baseline_train  # autoresearch/train.py  # noqa: E402
 import models  # noqa: E402
 import tasks  # noqa: E402
@@ -129,6 +129,7 @@ def lr_at(step, args):
 
 def run(args):
     t_start = time.time()
+    arm = getattr(args, "round5_arm", None)
     if args.device == "cpu":
         mx.set_default_device(mx.cpu)
     models.DET["embed"], models.DET["attn"] = args.det_embed, args.det_attn
@@ -136,6 +137,8 @@ def run(args):
     rng = random.Random(args.seed)
     mx.random.seed(args.seed)
     cfg, model = build_model(args)
+    if arm == "B":
+        model.causal = True
     if args.init_from:
         # warm start (same variant/config); the init checkpoint's own steps are NOT counted in --steps
         model.load_weights(str(Path(args.init_from) / "weights.safetensors"))
@@ -163,7 +166,12 @@ def run(args):
     offset_rng = random.Random(args.seed + 2_000_003)
 
     optimizer = optim.AdamW(learning_rate=args.lr, weight_decay=args.wd, bias_correction=args.bias_correction)
-    grad_fn = nn.value_and_grad(model, baseline_train.loss_fn)
+    objective = baseline_train.loss_fn
+    if arm == "C":
+        import jepa
+        view_rng = random.Random(args.seed + 4_000_037)
+        objective = jepa.loss_fn
+    grad_fn = nn.value_and_grad(model, objective)
     val = splits["val"]
     curve = []
     smooth = 0.0
@@ -205,9 +213,16 @@ def run(args):
                     continue
                 batch_rows.append(r)
         x, y, m = make_batch(batch_rows, rng, args.loss, offset_rng, args.pos_offset)
+        # Fingerprint the common draw, including the corruption B discards.
         batch_hash.update(np.array(x).tobytes())
         optimizer.learning_rate = lr_at(step, args)
-        loss, grads = grad_fn(model, x, y, m)
+        if arm == "B":
+            x, y, m = next_token_batch(batch_rows)
+        if arm == "C":
+            views = jepa.masked_views(batch_rows, args.alphabet, view_rng, forbidden)
+            (loss, supervised, j, v, k), grads = grad_fn(model, x, y, m, *views)
+        else:
+            loss, grads = grad_fn(model, x, y, m)
         if args.clip:
             grads, gnorm = optim.clip_grad_norm(grads, args.clip)
             gn = float(gnorm.item())  # PRE-clip global norm
@@ -255,29 +270,33 @@ def run(args):
                               "frac_clipped": round(sum(g > args.clip for g in gnorm_window) / len(gnorm_window), 4)}
                              if gnorm_window else {}),
                           "t": round(time.time() - t_train, 1)})
+            if arm == "C":
+                curve[-1]["last_batch"] = dict(supervised=supervised.item(), j=j.item(), v=v.item(), k=k.item())
             print(json.dumps(curve[-1]), flush=True)
             gnorm_window = []
     loop_seconds = time.time() - t_train
     train_seconds = loop_seconds - eval_seconds  # pure training time (periodic val evals excluded)
     model.eval()
     ckpt = HERE / "checkpoints" / args.run_id
-    ckpt.mkdir(parents=True, exist_ok=True)
-    model.save_weights(str(ckpt / "weights.safetensors"))
+    save = not arm or args.steps == 12000
+    if save:
+        ckpt.mkdir(parents=True, exist_ok=not arm)
+        model.save_weights(str(ckpt / "weights.safetensors"))
+        (ckpt / "config.json").write_text(json.dumps(asdict(cfg), indent=2))
+        (ckpt / "binding_meta.json").write_text(json.dumps({"pos": args.pos, "args": vars(args)}, indent=2))
     ph = hashlib.sha256()
     for k, v in sorted(tree_flatten(model.parameters()), key=lambda kv: kv[0]):
         ph.update(np.array(v).tobytes())
-    (ckpt / "config.json").write_text(json.dumps(asdict(cfg), indent=2))
-    (ckpt / "binding_meta.json").write_text(json.dumps({"pos": args.pos, "args": vars(args)}, indent=2))
 
     # Per-N val (batched decoder, verified identical to prepare.generate_answer).
     val_by_n = {}
     for n, rows in val_sets.items():
-        fe = fast_eval(model, rows)
+        fe = fes[n] if arm else fast_eval(model, rows)
         k = int(round(fe["em"] * len(rows)))
         val_by_n[str(n)] = {"em": round(fe["em"], 4), "ci95": prepare._wilson_ci(k, len(rows)), "n": len(rows),
                             "value_nll": round(fe["value_nll"], 5), "in_prompt": round(fe["in_prompt"], 4),
                             **{f"baseline_{b}": round(v, 4) for b, v in tasks.baselines(n, args.alphabet).items()}}
-    if target_n == 4 and args.alphabet == "8":
+    if not arm and target_n == 4 and args.alphabet == "8":
         # Official frozen harness on VAL (fixed-depth decoding is the headline EM).
         vm = prepare.evaluate_candidate(model, val, "val", eval_depths=False)
         head = {"val_em": vm["fixed"]["exact_match"], "val_em_ci95": vm["fixed"]["wilson_ci_95"],
@@ -319,7 +338,7 @@ def run(args):
             "p_vs_25": sealed["fixed"]["exact_binomial_p_vs_25pct"],
         },
         "curve": curve,
-        "checkpoint": str(ckpt.relative_to(HERE.parent)),
+        "checkpoint": str(ckpt.relative_to(HERE.parent)) if save else None,
     }
 
 
@@ -361,20 +380,43 @@ def main():
     ap.add_argument("--init-from", default=None, help="warm-start checkpoint dir")
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--eval-sealed-test", action="store_true")
+    ap.add_argument("--round5-arm", choices=("A", "B", "C"), default=argparse.SUPPRESS)
     args = ap.parse_args()
+    arm = getattr(args, "round5_arm", None)
+    if arm:
+        import round5
+        if (args.eval_sealed_test or args.device != "gpu" or args.pos != "rope" or not args.det_embed
+                or args.clip != 1.0 or not mx.metal.is_available()):
+            ap.error("round 5 requires Metal, RoPE, --det-embed, --clip 1.0 and validation only")
+        dest = round5.RESULTS / f"{args.run_id}.json"
+        if dest.exists():
+            ap.error("round 5 result already exists")
 
     record = {"run_id": args.run_id, "group": args.group, "factor": args.factor,
               "config": {k: v for k, v in vars(args).items() if k not in ("run_id", "group", "factor")},
               "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     try:
-        record.update(run(args))
+        if arm:
+            with round5.training_slot():
+                record.update(run(args))
+            record["mlx_version"] = mx.__version__
+            if arm == "C":
+                import jepa
+                record.update(jepa_lambda=jepa.LAMBDA, reg_weight=jepa.REG_WEIGHT)
+        else:
+            record.update(run(args))
     except Exception as e:  # log failures too
         tb = traceback.format_exc()[-2000:].replace(str(HERE.parent), ".")  # repo-relative paths only
         record.update({"status": "failed", "error": repr(e).replace(str(HERE.parent), "."), "traceback": tb})
         print(record["traceback"], file=sys.stderr)
-    RUNS.parent.mkdir(parents=True, exist_ok=True)
-    with RUNS.open("a") as f:
-        f.write(json.dumps(record) + "\n")
+    if arm:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with dest.open("x") as f:
+            f.write(json.dumps(record, indent=2) + "\n")
+    else:
+        RUNS.parent.mkdir(parents=True, exist_ok=True)
+        with RUNS.open("a") as f:
+            f.write(json.dumps(record) + "\n")
     summ = {k: record.get(k) for k in ("run_id", "status", "num_params", "val_em", "val_value_nll", "val_in_prompt", "train_seconds", "sealed")}
     print("RESULT", json.dumps(summ), flush=True)
     if record["status"] != "ok":
