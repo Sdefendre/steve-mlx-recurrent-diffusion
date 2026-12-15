@@ -1,0 +1,2 @@
+{"step": 300, "train_loss_ema": 0.02875, "val_em": 0.0, "val_value_nll": 6.35138, "val_in_prompt": 0.0, "pairs": 1, "val_em_by_n": {"4": 0.0}, "preclip_gnorm_mean": 0.302, "preclip_gnorm_max": 14.8216, "frac_clipped": 0.08, "t": 5.5, "last_batch": {"supervised": 0.000577634375076741, "j": 0.0030150115489959717, "v": 0.34553295373916626, "k": 4.2549848556518555}}
+RESULT {"run_id": "R5_smoke_N4_s99_C", "status": "ok", "num_params": 671365, "val_em": 0.0, "val_value_nll": 6.35138, "val_in_prompt": 0.0, "train_seconds": 5.3, "sealed": null}
