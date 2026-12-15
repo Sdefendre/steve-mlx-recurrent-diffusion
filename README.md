@@ -126,8 +126,15 @@ shape flow, not image/audio understanding.
 
 ## Validation and measured baseline results (Apple M4 Pro)
 
+Run the portable data tests from the repository root. They cover byte encoding, synthetic examples, and SQLite memory without importing MLX.
+
 ```sh
 python3 -m unittest discover -s . -v
+```
+
+For the model smoke test and benchmark, use the Apple Silicon environment from the setup above.
+
+```sh
 python run.py smoke
 python benchmark.py
 ```
