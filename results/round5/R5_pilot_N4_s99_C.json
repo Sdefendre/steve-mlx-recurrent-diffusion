@@ -1,0 +1,275 @@
+{
+  "run_id": "R5_pilot_N4_s99_C",
+  "group": "round5",
+  "factor": "baseline",
+  "config": {
+    "seed": 99,
+    "steps": 3000,
+    "batch": 32,
+    "lr": 0.0005,
+    "min_lr": 0.0,
+    "schedule": "const",
+    "warmup": 0,
+    "wd": 0.01,
+    "bias_correction": false,
+    "clip": 1.0,
+    "loss": "masked",
+    "curriculum": "1,2,4",
+    "fresh": false,
+    "loops": 4,
+    "width": 128,
+    "heads": 4,
+    "pos": "rope",
+    "pos_offset": 0,
+    "alphabet": "8",
+    "max_length": 64,
+    "eval_ns": "4",
+    "target_n": 4,
+    "gate": 0.9,
+    "gate_every": 250,
+    "gate_min_steps": 500,
+    "mix_ns": null,
+    "replay": 0.5,
+    "device": "gpu",
+    "det_embed": true,
+    "det_attn": false,
+    "init_from": null,
+    "eval_every": 500,
+    "eval_sealed_test": false,
+    "round5_arm": "C"
+  },
+  "started": "2026-12-14 19:04:46",
+  "status": "ok",
+  "num_params": 671365,
+  "train_seconds": 54.5,
+  "loop_seconds_incl_periodic_eval": 55.9,
+  "wall_seconds": 57.0,
+  "target_n": 4,
+  "device": "gpu",
+  "det_embed": true,
+  "det_attn": false,
+  "preclip_gnorm": {
+    "mean": 0.8051,
+    "max": 41.6037,
+    "frac_clipped": 0.2277
+  },
+  "batch_sha256": "4b865c79990e88660dbd2fefedcc75b99ede333e92d6826b99025f89cf5e5969",
+  "param_sha256": "592e4127b017b0bec0e36d67115a2e30f163cf249af6e098b7ef1bccf1e19da0",
+  "loss_head": [
+    6.025644302368164,
+    3.655942678451538,
+    2.9885687828063965,
+    2.4915618896484375,
+    2.647209405899048,
+    2.661007881164551,
+    2.435832977294922,
+    1.9885438680648804,
+    1.881836175918579,
+    1.8236075639724731,
+    1.7905597686767578,
+    1.7994484901428223,
+    1.5788053274154663,
+    1.3619880676269531,
+    1.0702584981918335,
+    1.127541184425354,
+    0.6668933629989624,
+    1.1271153688430786,
+    0.480339914560318,
+    0.4501422345638275,
+    0.4476499557495117,
+    0.33048656582832336,
+    0.2237929403781891,
+    0.20646366477012634,
+    0.13687551021575928,
+    0.14519935846328735,
+    0.12970097362995148,
+    0.09542229771614075,
+    0.08724930882453918,
+    0.08227679878473282,
+    0.08793476223945618,
+    0.07181475311517715,
+    0.06541662663221359,
+    0.06479281932115555,
+    0.06434637308120728,
+    0.054390039294958115,
+    0.05024844780564308,
+    0.04921989515423775,
+    0.04674452543258667,
+    0.0463058203458786,
+    0.04542656987905502,
+    0.04351527988910675,
+    0.04466944932937622,
+    0.04576250910758972,
+    0.04894687607884407,
+    0.04300307482481003,
+    0.048764511942863464,
+    0.045306362211704254,
+    0.04222466051578522,
+    0.041792675852775574
+  ],
+  "gate_transitions": [
+    {
+      "step": 500,
+      "from": 1,
+      "to": 2,
+      "probe_em": 1.0
+    }
+  ],
+  "final_stage_pairs": 2,
+  "alphabet": "8",
+  "val_em": 0.253,
+  "val_em_ci95": [
+    0.227036,
+    0.280855
+  ],
+  "val_value_nll": 2.11643,
+  "val_in_prompt": 1.0,
+  "val_harness": "binding fast_eval, N=4, alphabet 8",
+  "val_by_n": {
+    "4": {
+      "em": 0.253,
+      "ci95": [
+        0.227036,
+        0.280855
+      ],
+      "n": 1000,
+      "value_nll": 2.11643,
+      "in_prompt": 1.0,
+      "baseline_in_prompt": 0.25,
+      "baseline_global_chance": 0.125
+    }
+  },
+  "sealed": null,
+  "curve": [
+    {
+      "step": 500,
+      "train_loss_ema": 0.02589,
+      "val_em": 0.0,
+      "val_value_nll": 6.67021,
+      "val_in_prompt": 0.0,
+      "pairs": 1,
+      "val_em_by_n": {
+        "4": 0.0
+      },
+      "preclip_gnorm_mean": 0.1855,
+      "preclip_gnorm_max": 14.8216,
+      "frac_clipped": 0.048,
+      "t": 8.2,
+      "last_batch": {
+        "supervised": 0.0003701857349369675,
+        "j": 0.004030153155326843,
+        "v": 0.31364962458610535,
+        "k": 4.401318550109863
+      }
+    },
+    {
+      "step": 1000,
+      "train_loss_ema": 0.33321,
+      "val_em": 0.244,
+      "val_value_nll": 2.05636,
+      "val_in_prompt": 1.0,
+      "pairs": 2,
+      "val_em_by_n": {
+        "4": 0.244
+      },
+      "preclip_gnorm_mean": 1.2656,
+      "preclip_gnorm_max": 41.6037,
+      "frac_clipped": 0.548,
+      "t": 17.7,
+      "last_batch": {
+        "supervised": 0.22116923332214355,
+        "j": 0.014858085662126541,
+        "v": 0.3170608878135681,
+        "k": 4.5180816650390625
+      }
+    },
+    {
+      "step": 1500,
+      "train_loss_ema": 0.32528,
+      "val_em": 0.152,
+      "val_value_nll": 1.95555,
+      "val_in_prompt": 0.571,
+      "pairs": 2,
+      "val_em_by_n": {
+        "4": 0.152
+      },
+      "preclip_gnorm_mean": 0.8924,
+      "preclip_gnorm_max": 2.4316,
+      "frac_clipped": 0.266,
+      "t": 27.3,
+      "last_batch": {
+        "supervised": 0.24479910731315613,
+        "j": 0.012132696807384491,
+        "v": 0.27233004570007324,
+        "k": 7.321336269378662
+      }
+    },
+    {
+      "step": 2000,
+      "train_loss_ema": 0.30912,
+      "val_em": 0.173,
+      "val_value_nll": 2.05074,
+      "val_in_prompt": 0.702,
+      "pairs": 2,
+      "val_em_by_n": {
+        "4": 0.173
+      },
+      "preclip_gnorm_mean": 0.8354,
+      "preclip_gnorm_max": 1.6268,
+      "frac_clipped": 0.168,
+      "t": 36.8,
+      "last_batch": {
+        "supervised": 0.290100634098053,
+        "j": 0.013027602806687355,
+        "v": 0.31762516498565674,
+        "k": 4.806324005126953
+      }
+    },
+    {
+      "step": 2500,
+      "train_loss_ema": 0.31384,
+      "val_em": 0.224,
+      "val_value_nll": 1.92742,
+      "val_in_prompt": 1.0,
+      "pairs": 2,
+      "val_em_by_n": {
+        "4": 0.224
+      },
+      "preclip_gnorm_mean": 0.8508,
+      "preclip_gnorm_max": 1.722,
+      "frac_clipped": 0.212,
+      "t": 46.3,
+      "last_batch": {
+        "supervised": 0.2584621012210846,
+        "j": 0.009908312931656837,
+        "v": 0.29282325506210327,
+        "k": 5.055514335632324
+      }
+    },
+    {
+      "step": 3000,
+      "train_loss_ema": 0.3053,
+      "val_em": 0.253,
+      "val_value_nll": 2.11643,
+      "val_in_prompt": 1.0,
+      "pairs": 2,
+      "val_em_by_n": {
+        "4": 0.253
+      },
+      "preclip_gnorm_mean": 0.8011,
+      "preclip_gnorm_max": 1.4326,
+      "frac_clipped": 0.124,
+      "t": 55.9,
+      "last_batch": {
+        "supervised": 0.2436271458864212,
+        "j": 0.007232580333948135,
+        "v": 0.3391513228416443,
+        "k": 4.0329179763793945
+      }
+    }
+  ],
+  "checkpoint": null,
+  "mlx_version": "0.30.3",
+  "jepa_lambda": 0.1,
+  "reg_weight": 0.05
+}

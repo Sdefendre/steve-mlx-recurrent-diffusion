@@ -16,7 +16,7 @@ import mlx.core as mx
 import mlx.nn as nn
 
 import train as baseline_train  # autoresearch/train.py (on sys.path via common)
-from data import PAD
+from data import MASK, PAD, SEP
 
 Config = baseline_train.Config
 # Round-4 determinism-probe toggles (identical parameters and math; only the kernels differ).
@@ -51,12 +51,14 @@ class RopeBlock(baseline_train.Block):
 
 
 class RopeResearchModel(baseline_train.ResearchModel):
+    causal = False
+
     def __init__(self, c):
         super().__init__(c)
         del self.positions  # relative positions only
         self.prelude, self.core, self.coda = RopeBlock(c), RopeBlock(c), RopeBlock(c)
 
-    def __call__(self, ids, image=None, audio=None, adaptive=False, threshold=0.8, loops=None):
+    def __call__(self, ids, image=None, audio=None, adaptive=False, threshold=0.8, loops=None, *, latent=False):
         c = self.config
         total_loops = c.loops if loops is None else loops
         if DET["embed"]:
@@ -69,12 +71,20 @@ class RopeResearchModel(baseline_train.ResearchModel):
         if image is not None or audio is not None:
             raise NotImplementedError("rope variant: text only")
         mask = mx.where((ids != PAD)[:, None, None, :], 0.0, -1e9)
+        if self.causal:
+            positions = mx.arange(ids.shape[1])
+            mask = mask + mx.where(positions[:, None] >= positions[None, :], 0.0, -1e9)
         x = self.prelude(x, mask)
         outputs, quality = [], []
-        answer = (ids == 257).astype(mx.float32)
+        answer = (ids == (SEP if self.causal else MASK)).astype(mx.float32)
         for depth in range(total_loops):
             x = self.core(x, mask)
+            if latent and depth + 1 < total_loops:
+                continue
             z = self.norm(self.coda(x, mask))
+            if latent:
+                # One SEP per row. Avoid a gather/scatter backward on Metal.
+                return mx.sum(z * (ids == SEP)[..., None], axis=1)
             logits = self.output(z)
             pooled = mx.sum(z * answer[..., None], axis=1) / mx.maximum(answer.sum(axis=1, keepdims=True), 1)
             q = mx.sigmoid(self.controller(pooled)).squeeze(-1)
@@ -97,8 +107,10 @@ def load(ckpt) -> nn.Module:
     ckpt = Path(ckpt)
     cfg = Config(**json.loads((ckpt / "config.json").read_text()))
     meta_p = ckpt / "binding_meta.json"
-    variant = json.loads(meta_p.read_text()).get("pos", "abs") if meta_p.exists() else "abs"
-    m = build(variant, cfg)
+    meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+    m = build(meta.get("pos", "abs"), cfg)
+    if meta.get("args", {}).get("round5_arm") == "B":
+        m.causal = True
     m.load_weights(str(ckpt / "weights.safetensors"))
     m.eval()
     return m

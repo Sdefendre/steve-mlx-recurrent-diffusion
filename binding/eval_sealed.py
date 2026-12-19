@@ -24,11 +24,53 @@ HERE = Path(__file__).resolve().parent
 T95 = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776}
 
 
+def score_round5():
+    """One fixed-depth pass per final checkpoint, only after the whole grid."""
+    import hashlib
+    import numpy as np
+    from common import fast_eval, wilson
+    import round5
+    import tasks
+
+    jobs = list(round5.grid())
+    if not all(round5.completed(job) for job in jobs):
+        raise SystemExit("Round 5 requires all 27 completed runs before sealed evaluation")
+    dest = round5.RESULTS / "sealed.jsonl"
+    if dest.exists():
+        raise SystemExit("Round 5 sealed evaluation already started")
+    round5.check_disk()
+    models.DET.update(embed=True, attn=False)
+    # Check every checkpoint and decoder before touching any test split.
+    finals = []
+    for run_id, n, seed, arm in jobs:
+        row = json.loads((round5.RESULTS / f"{run_id}.json").read_text())
+        model = models.load(round5.ROOT / row["checkpoint"])
+        digest = hashlib.sha256()
+        for _, value in sorted(tree_flatten(model.parameters()), key=lambda kv: kv[0]):
+            digest.update(np.array(value).tobytes())
+        if digest.hexdigest() != row["param_sha256"] or model.causal != (arm == "B"):
+            raise SystemExit(f"Wrong weights or decoder for {run_id}")
+        finals.append((model, run_id, n, row["alphabet"]))
+    with dest.open("x") as output:
+        for model, run_id, n, alphabet in finals:
+            rows = tasks.split("sealed_test", n, alphabet)
+            em = fast_eval(model, rows)["em"]
+            correct = round(em * len(rows))
+            result = dict(run_id=run_id, n=len(rows), correct=correct, em=em,
+                          wilson_ci_95=wilson(correct, len(rows)))
+            print(json.dumps(result), file=output, flush=True)
+            print(json.dumps(result), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--group", action="append", required=True, help="label=run_prefix (checkpoint binding/checkpoints/<prefix>_s<seed>)")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--group", action="append", help="label=run_prefix (checkpoint binding/checkpoints/<prefix>_s<seed>)")
+    mode.add_argument("--round5", action="store_true", help="all 27 final round 5 checkpoints, once")
     ap.add_argument("--seeds", type=int, nargs="+", default=[7, 17, 27])
     args = ap.parse_args()
+    if args.round5:
+        return score_round5()
     splits = prepare.build_splits()
     out = {"split": "sealed_test", "n": len(splits["sealed_test"]), "prepare_sha256": prepare.harness_sha256(), "groups": {}}
     for g in args.group:
