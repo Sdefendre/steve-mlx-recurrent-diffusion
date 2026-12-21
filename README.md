@@ -114,7 +114,7 @@ shape flow, not image/audio understanding.
 - `test_data.py`: portable checks without importing MLX.
 - `benchmark.py`: reproducible disjoint evaluation (`N=500`), depth/threshold sweeps, calibration, and functional checks.
 - `autoresearch/`: bounded Karpathy-style MLX hill-climb (`prepare.py`, `train.py`, `program.md`, `results.tsv`, `logs/`), credited to [`karpathy/autoresearch`](https://github.com/karpathy/autoresearch/commit/228791fb499afffb54b46200aca536f79142f117) and [`trevin-creator/autoresearch-mlx`](https://github.com/trevin-creator/autoresearch-mlx/commit/766a25ff22afa799efd8d0aa450a4348e4749df2).
-- `binding/`: key→value binding study (diagnosis, single-factor experiments, results table, sealed-test evaluation; `REPORT.md`), plus the scale-up, length-generalization and compute study (`SCALE_REPORT.md`, `tasks.py`) the robustness / all-lengths round (`ROUND3_REPORT.md`), and round 4: escape reliability, a deterministic GPU path, N=24/32 and cost per length (`ROUND4_REPORT.md`).
+- `binding/`: key→value binding study (diagnosis, single-factor experiments, results table, sealed-test evaluation; `REPORT.md`), plus the scale-up, length-generalization and compute study (`SCALE_REPORT.md`, `tasks.py`), the robustness / all-lengths round (`ROUND3_REPORT.md`), round 4: escape reliability, a deterministic GPU path, N=24/32 and cost per length (`ROUND4_REPORT.md`), and round 5: the pre-registered JEPA views objective (`docs/ROUND5_JEPA_PREREG.md`, `docs/ROUND5_JEPA_REPORT.md`, `binding/jepa.py`, `binding/round5.py`, `results/round5/TABLE.md`).
 - `colab/`: separately validated PyTorch port and Google Colab notebook (not MLX on NVIDIA).
 - `RESEARCH_DIRECTIONS.md`: future research directions including JGAR (Jacobian-Guided Adaptive Recurrence; untested hypothesis).
 - `requirements.txt`: runtime dependencies.
@@ -216,6 +216,12 @@ seeds 7/17/27**: 18,000/18,000 correct, 95% CI [0.99979, 1.0].
 * **N=24 (sealed, 3 seeds):** 0.999–1.000 / 0.927–0.968 / 0.979–0.996 per seed across N = 2…24. Pooled N=24 is 2906/3000. Seed 17 destabilized late.
 * **N=32 probe (alphabet 32, val only):** val 1.000 at every N ∈ {2…32} on all 3 seeds at 60k steps.
 * **Cost per length:** cost per step grows about linearly in N, while steps to 0.95 stay flat, so total cost grows roughly linearly in N.
+
+**Round 5 · JEPA views objective ([`docs/ROUND5_JEPA_REPORT.md`](docs/ROUND5_JEPA_REPORT.md), [pre-registration](docs/ROUND5_JEPA_PREREG.md)).**
+Pre-registered 27-run grid comparing masked diffusion (**A**), a causal next-token reference (**B**, excluded from the win test), and masked diffusion plus a JEPA second-view cosine objective (**C**) at 12,000 steps across N ∈ {4, 8, 16} and seeds 7/17/27 (671,365 params, deterministic Metal embedding, gated replay curriculum).
+
+* **Outcome:** **C lost under the pre-registered rule.** C produced the only escape (N=4, seed 17: val EM 0.928, sealed EM 0.925), and improved mean sealed EM at N=4 (0.6300 vs 0.2943) and N=8 (0.4267 vs 0.1190), but trailed A at N=16 by **8.03 pp on validation and 9.03 pp on sealed prompts** (0.0467 vs 0.1370), exceeding the 1 pp loss limit. No run reached 0.95 within 12,000 steps.
+* **Caveat:** Only 6/27 runs received updates at their target stage (0/9 at N=16), so N=16 measures length transfer rather than direct 16-pair training. Raw records and the full run table are in [`results/round5/TABLE.md`](results/round5/TABLE.md).
 
 Attention scales quadratically with total context; recurrent depth multiplies
 compute. Start small. The project does not set a memory cap or run a background
