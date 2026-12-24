@@ -31,7 +31,12 @@ def synthetic(count, seed):
 
 def read_rows(path):
     rows = [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
-    if not rows or any(not isinstance(r.get('prompt'), str) or not isinstance(r.get('answer'), str) for r in rows):
+    if not rows or any(
+        not isinstance(r, dict)
+        or not isinstance(r.get('prompt'), str)
+        or not isinstance(r.get('answer'), str)
+        for r in rows
+    ):
         raise ValueError('JSONL requires string prompt and answer fields')
     return rows
 
