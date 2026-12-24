@@ -2,9 +2,8 @@
 Improved sealed_value_nll (1.7360 -> 1.4012), throughput (~2.3x), and peak VRAM
 (496 -> 197 MB), but FAILED the 3-seed val_exact_match guardrail (0.2523 -> 0.2387,
 regressing on seeds 17 and 27). Not promoted over conservative baseline (3079d75).
-"""
 
-"""Mutable candidate training script for steve_mlx Karpathy-style autoresearch.
+Mutable candidate training script for steve_mlx Karpathy-style autoresearch.
 
 Candidate 1:
 - Dynamic batch padding (pad to max sequence length in batch rather than 64)
@@ -31,7 +30,7 @@ import mlx.nn as nn
 import mlx.optimizers as optim
 from mlx.utils import tree_flatten
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import prepare  # noqa: E402
 from data import EOS, MASK, PAD, SEP, encode  # noqa: E402
 
