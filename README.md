@@ -73,7 +73,7 @@ matching records. The checkpoint must have been trained on similarly formatted
 prompts to make productive use of those records. The tiny default context may
 need increasing at training time for memory-augmented prompts.
 
-Create a JSONL file with one example per line:
+Create a JSONL file with at least one example. Each nonblank line must be a JSON object with string values for both `prompt` and `answer`. Put each example on its own line instead of wrapping the examples in a JSON array.
 
 ```json
 {"prompt":"Steve likes blue. What color does Steve like?","answer":"blue"}
